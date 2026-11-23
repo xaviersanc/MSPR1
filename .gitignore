@@ -1,0 +1,55 @@
+# Dépendances
+node_modules/
+.pnp.*
+.yarn/
+
+# Builds
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Secrets et configuration locale (ne jamais versionner)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Stockage local de PULSE V1 (données générées à l'exécution)
+*.sqlite
+*.sqlite3
+*.db
+pulse/backend/data/*.json
+!pulse/backend/data/*.example.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Caches et temporaires
+.cache/
+.tmp/
+tmp/
+.eslintcache
+
+# IDE / OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers Office temporaires
+~$*
+
+# Outils d'assistance locaux
+.claude/settings.local.json

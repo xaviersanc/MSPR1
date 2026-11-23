@@ -1,0 +1,21 @@
+{
+  "name": "mspr1-pulse-v1",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PULSE V1 - Coach & Challenges (MSPR TPRE501)",
+  "workspaces": [
+    "simulator",
+    "pulse/backend",
+    "pulse/frontend"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sim": "npm run dev -w simulator",
+    "backend": "npm run dev -w pulse/backend",
+    "frontend": "npm run dev -w pulse/frontend",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}

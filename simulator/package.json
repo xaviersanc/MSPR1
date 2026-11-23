@@ -1,0 +1,13 @@
+{
+  "name": "simulator",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Simulateur local du service d'authentification HealthAI Coach (HAC-API-001)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

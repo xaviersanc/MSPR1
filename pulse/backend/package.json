@@ -1,0 +1,13 @@
+{
+  "name": "pulse-backend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PULSE V1 - API métier Coach & Challenges",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
