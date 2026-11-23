@@ -11,7 +11,7 @@ Source des scénarios : HAC-ACC-001 §11. Mettre à jour à chaque exécution.
 | REC-05 | Vérification de session `/me` | M1 | À faire | | |
 | REC-06 | Modifier les préférences (pref-001) | M2 | À faire | | |
 | REC-07 | Créer un objectif puis changer son état ou sa progression | M2 | À faire | | |
-| REC-08 | Rejoindre un défi OPEN (chl-001 ou chl-002) | M2 | À faire | | |
+| REC-08 | Rejoindre un défi OPEN (Alex : chl-005, ou chl-002 après LEFT ; chl-001 = doublon refusé) | M2 | À faire | | |
 | REC-09 | Refus sur défi CLOSED (chl-004) | M2 | À faire | | |
 | REC-10 | Synthèse de progression | M2 | À faire | | |
 | REC-11 | Accès admin (Léa Bernard) | M4 | À faire | | |
