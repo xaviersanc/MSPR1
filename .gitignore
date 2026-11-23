@@ -48,8 +48,9 @@ tmp/
 Thumbs.db
 desktop.ini
 
-# Fichiers Office temporaires
+# Fichiers Office et LibreOffice temporaires
 ~$*
+.~lock.*#
 
 # Outils d'assistance locaux
 .claude/settings.local.json
