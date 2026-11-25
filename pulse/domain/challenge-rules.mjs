@@ -115,6 +115,12 @@ export function validateChallenge(input) {
   };
 }
 
+// Un défi CLOSED est en lecture seule dans l'administration : HAC-UX-001 p. 10 ne propose
+// que « Consulter » sur la ligne CLOSED, « Modifier » sur OPEN et UPCOMING.
+export function isChallengeEditable(challenge) {
+  return Boolean(challenge) && challenge.status !== 'CLOSED';
+}
+
 // Modification : on part du défi existant, on applique uniquement les champs éditables reçus,
 // puis on revalide l'ensemble (un champ vidé redevient une erreur).
 export function validateChallengeUpdate(existing, patch) {

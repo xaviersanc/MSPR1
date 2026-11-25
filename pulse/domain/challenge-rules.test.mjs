@@ -5,6 +5,7 @@ import {
   validateChallenge,
   validateChallengeUpdate,
   toAdminChallengeView,
+  isChallengeEditable,
   parseIsoDate,
   parseTarget,
 } from './challenge-rules.mjs';
@@ -149,6 +150,13 @@ test('modification : l\'identifiant et l\'auteur ne peuvent pas être changés',
   assert.equal(result.ok, true);
   assert.equal('challengeId' in result.value, false);
   assert.equal('createdBy' in result.value, false);
+});
+
+test('un défi CLOSED n\'est plus modifiable, OPEN et UPCOMING le sont (HAC-UX-001 p. 10)', () => {
+  assert.equal(isChallengeEditable({ ...chl006, status: 'CLOSED' }), false);
+  assert.equal(isChallengeEditable({ ...chl006, status: 'OPEN' }), true);
+  assert.equal(isChallengeEditable(chl006), true);
+  assert.equal(isChallengeEditable(null), false);
 });
 
 test('la vue admin ne contient que les champs du défi (RG-ADM-06)', () => {
