@@ -7,3 +7,4 @@
 | | Ré-inscription après LEFT : nouvelle participation ou réactivation | Choix imposé par RG-CHAL, à documenter | |
 | | Méthode de déclenchement du 503 | Interrupteur en base (`app_settings`) proposé, sans redéploiement | |
 | | Réactivation d'un objectif SUSPENDED | Optionnelle (RG-GOAL-06) | |
+| 2026-11-25 | Next.js (App Router, JavaScript) à la racine, routes API dans le même projet ; `@supabase/supabase-js` côté serveur uniquement (`lib/supabase.js`, `server-only`) ; schéma versionné dans `db/schema.sql` avec RLS sans policy | Un seul projet à déployer sur Vercel, clé `service_role` jamais exposée | Xavier |
