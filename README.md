@@ -17,8 +17,10 @@
 
 Livrer une **application web responsive réellement exécutable** (pas une maquette), avec :
 
-1. un **simulateur local du service d'authentification** (le vrai service est inaccessible), conforme à HAC-API-001 ;
-2. **PULSE V1**, qui consomme ce simulateur uniquement via son API HTTP/JSON.
+1. un **service d'authentification** conforme à HAC-API-001 (le vrai service est inaccessible), isolé dans le code ;
+2. **PULSE V1**, qui le consomme uniquement via son API HTTP/JSON (URL configurable).
+
+**Choix d'équipe** : vrai site déployé sur **Vercel**, base **Supabase** (voir `docs/decisions.md`). Tâches et responsables : `TODO.md`.
 
 ### Périmètre fonctionnel (F1–F6, obligatoire)
 
@@ -56,7 +58,7 @@ Livrer une **application web responsive réellement exécutable** (pas une maque
 
 IAM/SSO/OAuth2/MFA, application mobile native, architecture microservices ou cible, modèle de base cible, NoSQL, Docker industriel, CI/CD, Kubernetes, entraînement d'IA, nouvelles études UX ou personas.
 
-## 3. Contrat du simulateur d'authentification (HAC-API-001)
+## 3. Contrat du service d'authentification (HAC-API-001)
 
 | Endpoint | Rôle | Réponses |
 |---|---|---|
@@ -141,12 +143,10 @@ REC-01 connexion Alex → REC-02 mauvais identifiants → REC-03 compte DISABLED
 
 ```
 README.md                ← ce fichier
+TODO.md                  Seul fichier de tâches : équipe (noms), tâches par membre, décisions
 CONTRIBUTING.md          Branches, commits, revues, checklist sécurité, lancement
-.env.example             Ports, AUTH_SERVICE_URL, SIM_FORCE_UNAVAILABLE (à copier en .env)
-package.json             Monorepo npm (workspaces) : npm run sim | backend | frontend
-simulator/               Simulateur d'authentification HAC-API-001 (séparé de PULSE)
-pulse/backend/           API métier : seul appelant du simulateur (src/auth/), contrôle des droits
-pulse/frontend/          Interface web responsive (n'appelle que le backend)
+.env.example             Supabase, AUTH_SERVICE_URL (à copier en .env.local)
+simulator/, pulse/       Squelette initial, à remplacer par l'init de M1 (Next.js)
 docs/                    L1, L2, L6, L5, L7 et journal des décisions
 Doc public/
 ├─ 2026-2027 CDA Sujet MSPR TPRE501 - PULSE V1.pdf   Cahier des charges (mission, périmètre, livrables, notation)
@@ -164,20 +164,13 @@ Doc public/
 
 ## 10. État actuel et prochaines étapes
 
-**Squelette en place, aucun code applicatif.** La structure du monorepo, la configuration, les règles d'équipe et les modèles de documents existent. Les scripts `npm run sim` et `npm run backend` échoueront tant que `src/server.js` n'existe pas. Le frontend reste à initialiser. La procédure de lancement est dans `CONTRIBUTING.md` (Node.js ≥ 20).
-
-1. ~~Lire les documents~~, compléter L1 (`docs/01-prise-en-charge.md`) avec ambiguïtés, hypothèses et risques.
-2. ~~Stack et structure~~ (fait : monorepo Node.js, voir `docs/decisions.md`). Attribuer les rôles Membre 1 à 4 et créer le tableau de suivi (L2, `docs/02-pilotage.md`).
-3. Développer **le simulateur d'abord** (endpoints, 5 codes HTTP, mécanisme 503 documenté), puis le client auth isolé dans PULSE.
-4. Dérouler F1 → F6, en traitant la sécurité (contrôle des droits côté serveur) au fil de l'eau.
-5. Passer REC-01..13, corriger les anomalies critiques, rédiger L5, L6, L7.
-6. Préparer le support (L8) et répéter la démo, avec chacun capable d'expliquer le code.
+**Aucun code applicatif pour l'instant.** M1 (Xavier) initialise le projet, Supabase et Vercel, puis les autres membres démarrent. Toutes les tâches, par membre, sont dans **`TODO.md`**. Les règles de travail sont dans `CONTRIBUTING.md` (Node.js ≥ 20).
 
 ### Décisions laissées à l'équipe (à consigner dans `docs/decisions.md`)
 
-- Stockage simple de V1 (JSON ou SQLite).
+- ~~Stockage~~ : Supabase (PostgreSQL).
 - Statut des défis : stocké, et non calculé depuis les dates (voir §4, pièges des données).
 - Rejoindre à nouveau un défi après LEFT : nouvelle participation ou réactivation (**à documenter**).
 - Réactivation d'un objectif SUSPENDED (optionnelle).
-- Méthode de déclenchement du 503.
+- Méthode de déclenchement du 503 (proposition : interrupteur en base).
 - Contenus admin : à faire ou non.

@@ -1,6 +1,6 @@
 # L1 – Note de prise en charge
 
-> Responsable : Membre 4. Maximum 5 pages avec L2.
+> Responsable : M4 (voir `TODO.md`). Maximum 5 pages avec L2.
 
 ## Éléments reçus
 

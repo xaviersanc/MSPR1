@@ -5,15 +5,15 @@
 - `main` : toujours démontrable. Pas de commit direct, merge par Pull Request uniquement.
 - `develop` : intégration (à créer au premier commit de code).
 - Branches de travail : `feature/<zone>-<sujet>`, `fix/<sujet>`, `docs/<sujet>`.
-  Exemples : `feature/sim-login`, `feature/goals-crud`, `feature/ui-challenges`.
+  Exemples : `feature/auth-login`, `feature/goals-crud`, `feature/ui-challenges`.
 
 ## Commits
 
 Format : `type(zone): message court à l'impératif`.
 
 - Types : `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
-- Zones : `sim`, `backend`, `frontend`, `docs`.
-- Exemple : `feat(sim): ajouter le code 403 pour un compte DISABLED`.
+- Zones : `auth`, `backend`, `frontend`, `db`, `docs`.
+- Exemple : `feat(auth): ajouter le code 403 pour un compte DISABLED`.
 - Petits commits fréquents, un sujet par commit, chacun signé de son auteur réel (l'historique prouve la contribution de chacun).
 
 ## Pull Requests et revues
@@ -32,12 +32,12 @@ Format : `type(zone): message court à l'impératif`.
 ## Environnement
 
 ```bash
-cp .env.example .env
+cp .env.example .env.local
 npm install
-npm run sim        # terminal 1
-npm run backend    # terminal 2
-npm run frontend   # terminal 3
+npm run dev
 ```
+
+Les commandes exactes sont fixées par M1 à l'init (voir `TODO.md`). Déploiement : Vercel (`main`), base : Supabase.
 
 Prérequis : Node.js 20 ou plus.
 
