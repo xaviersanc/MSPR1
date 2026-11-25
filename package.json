@@ -1,6 +1,7 @@
 {
   "name": "mspr1-pulse-v1",
   "private": true,
+  "type": "module",
   "version": "0.1.0",
   "description": "PULSE V1 - Coach & Challenges (MSPR TPRE501)",
   "engines": {
@@ -11,7 +12,8 @@
     "build": "next build",
     "start": "next start",
     "test": "node --test",
-    "db:seed": "node --env-file=.env.local scripts/seed.mjs"
+    "db:seed": "node --env-file=.env.local scripts/seed.mjs",
+    "auth:503": "node --env-file=.env.local scripts/toggle-503.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",

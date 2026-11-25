@@ -32,8 +32,8 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 
 ### Initialisation
 - [x] Créer le projet Next.js à la racine, mettre à jour `package.json` racine
-- [ ] Supprimer le squelette obsolète `simulator/` et `pulse/` (plus référencé par le `package.json` racine)
-- [ ] Créer le projet Supabase, relever URL, clé anon, clé `service_role`
+- [x] Supprimer le squelette obsolète `simulator/` et `pulse/` (plus référencé par le `package.json` racine)
+- [x] Créer le projet Supabase, relever URL et clé secrète
 - [ ] Créer le projet Vercel relié au dépôt GitHub, déploiement automatique de `main` + previews de PR
 - [ ] Variables d'environnement (Vercel + `.env.local`) et mise à jour de `.env.example` : `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `AUTH_SERVICE_URL`
 - [ ] Brancher `develop`, protéger `main` (PR obligatoire)
@@ -46,20 +46,20 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [ ] Donner à M2, M3 et M4 le schéma et les accès (clé `service_role` en privé, jamais dans Git)
 
 ### Authentification (HAC-API-001)
-- [ ] `POST /api/v1/auth/login` : 200 (`userId, email, displayName, role, accountStatus, accessToken, tokenType:"Bearer", expiresIn:3600`), 400 (champ absent **ou chaîne vide**), 401 (sans révéler si l'email existe), 403 (compte DISABLED, **uniquement si email et mot de passe sont corrects**)
-- [ ] `GET /api/v1/auth/me` : 200 sans token dans la réponse, 401 `AUTH_INVALID_TOKEN`
-- [ ] Erreurs au format `{code, message}`, JSON camelCase, dates ISO 8601 UTC
-- [ ] Jeton **opaque** (aléatoire, stocké haché dans `sessions`, avec expiration)
-- [ ] Mécanisme **503** `AUTH_SERVICE_UNAVAILABLE` : proposition = interrupteur dans la table `app_settings` (pas besoin de redéployer sur Vercel). Le documenter ici et dans le README (REC-04)
-- [ ] Aucun mot de passe renvoyé ni journalisé
-- [ ] Tests `node:test` sur les 5 codes
+- [x] `POST /api/v1/auth/login` : 200 (`userId, email, displayName, role, accountStatus, accessToken, tokenType:"Bearer", expiresIn:3600`), 400 (champ absent **ou chaîne vide**), 401 (sans révéler si l'email existe), 403 (compte DISABLED, **uniquement si email et mot de passe sont corrects**)
+- [x] `GET /api/v1/auth/me` : 200 sans token dans la réponse, 401 `AUTH_INVALID_TOKEN`
+- [x] Erreurs au format `{code, message}`, JSON camelCase, dates ISO 8601 UTC
+- [x] Jeton **opaque** (aléatoire, stocké haché dans `sessions`, avec expiration)
+- [x] Mécanisme **503** `AUTH_SERVICE_UNAVAILABLE` : proposition = interrupteur dans la table `app_settings` (pas besoin de redéployer sur Vercel). **Fait** : `npm run auth:503 -- on|off`, documenté dans `docs/deploiement.md` et `docs/04-note-technique.md` (REC-04)
+- [x] Aucun mot de passe renvoyé ni journalisé
+- [x] Tests `node:test` sur les 5 codes
 
 ### Client auth et sécurité côté PULSE
-- [ ] Client auth unique `auth/authClient` : seul appelant du service, URL via `AUTH_SERVICE_URL`, réponses **contrôlées avant usage**, réponse invalide ou inattendue gérée comme une indisponibilité (HAC-TECH-001 §4.5)
-- [ ] Middleware `requireAuth` et `requireRole` : l'identité vient du jeton validé, jamais d'un id fourni par le client
-- [ ] Gestionnaire d'erreurs commun : pas de stack trace, pas de détail technique
-- [ ] Journaux sans mot de passe, sans token, sans donnée individuelle sensible
-- [ ] Livrer REC-01 à 05 et REC-12 (USER refusé sur l'admin par accès direct)
+- [x] Client auth unique `auth/authClient` : seul appelant du service, URL via `AUTH_SERVICE_URL`, réponses **contrôlées avant usage**, réponse invalide ou inattendue gérée comme une indisponibilité (HAC-TECH-001 §4.5)
+- [x] Middleware `requireAuth` et `requireRole` : l'identité vient du jeton validé, jamais d'un id fourni par le client
+- [x] Gestionnaire d'erreurs commun : pas de stack trace, pas de détail technique
+- [x] Journaux sans mot de passe, sans token, sans donnée individuelle sensible
+- [x] Livrer REC-01 à 05 et REC-12 (USER refusé sur l'admin par accès direct)
 
 ---
 
