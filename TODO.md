@@ -10,9 +10,9 @@ Remplacer uniquement la colonne **Nom**. Partout ailleurs, on écrit `M1`, `M2`,
 | Code | Nom | Rôle | Relecteur |
 |---|---|---|---|
 | **M1** | Xavier | Socle et backend : init du projet, Supabase, Vercel, authentification, sécurité | M2 |
-| **M2** | Membre 2 | Backend métier : préférences, objectifs, défis, progression | M1 |
-| **M3** | Membre 3 | Frontend : écrans utilisateur, responsive, accessibilité | M4 |
-| **M4** | Membre 4 | Admin (F6), recette, documents, pilotage | M3 |
+| **M2** | Emma | Backend métier : préférences, objectifs, défis, progression | M1 |
+| **M3** | Kilian | Frontend : écrans utilisateur, responsive, accessibilité | M4 |
+| **M4** | Alexandre | Admin (F6), recette, documents, pilotage | M3 |
 
 Tout le monde contribue au code, relit un autre membre, et doit savoir expliquer le projet entier et sa propre part à la soutenance.
 
