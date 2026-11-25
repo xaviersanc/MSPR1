@@ -32,12 +32,12 @@ Format : `type(zone): message court à l'impératif`.
 ## Environnement
 
 ```bash
-cp .env.example .env.local
+cp .env.example .env.local   # renseigner Supabase (docs/deploiement.md)
 npm install
-npm run dev
+npm run db:seed              # une fois, après avoir appliqué db/schema.sql
+npm run dev                  # http://localhost:3000, santé : /api/health
 ```
-
-Les commandes exactes sont fixées par M1 à l'init (voir `TODO.md`). Déploiement : Vercel (`main`), base : Supabase.
+ Déploiement : Vercel (`main`), base : Supabase.
 
 Prérequis : Node.js 20 ou plus.
 

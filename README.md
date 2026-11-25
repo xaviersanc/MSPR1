@@ -146,8 +146,11 @@ README.md                ← ce fichier
 TODO.md                  Seul fichier de tâches : équipe (noms), tâches par membre, décisions
 CONTRIBUTING.md          Branches, commits, revues, checklist sécurité, lancement
 .env.example             Supabase, AUTH_SERVICE_URL (à copier en .env.local)
-simulator/, pulse/       Squelette initial, à remplacer par l'init de M1 (Next.js)
-docs/                    L1, L2, L6, L5, L7 et journal des décisions
+app/, lib/               Next.js (pages + routes API), client Supabase serveur
+db/                      schema.sql, seed-data.json (HAC-DATA-001), reset.sql
+scripts/seed.mjs         Chargement des données de démo dans Supabase
+simulator/, pulse/       Squelette obsolète, à supprimer
+docs/                    L1, L2, L6, L5, L7, journal des décisions, deploiement.md
 Doc public/
 ├─ 2026-2027 CDA Sujet MSPR TPRE501 - PULSE V1.pdf   Cahier des charges (mission, périmètre, livrables, notation)
 └─ Annexe/
@@ -164,7 +167,7 @@ Doc public/
 
 ## 10. État actuel et prochaines étapes
 
-**Aucun code applicatif pour l'instant.** M1 (Xavier) initialise le projet, Supabase et Vercel, puis les autres membres démarrent. Toutes les tâches, par membre, sont dans **`TODO.md`**. Les règles de travail sont dans `CONTRIBUTING.md` (Node.js ≥ 20).
+**Socle prêt** (Next.js, schéma Supabase, seed, config Vercel) : procédure dans `docs/deploiement.md`. Reste à M1 : créer les projets Supabase/Vercel, puis l'authentification. Les autres membres démarrent ensuite. Toutes les tâches, par membre, sont dans **`TODO.md`**. Les règles de travail sont dans `CONTRIBUTING.md` (Node.js ≥ 20).
 
 ### Décisions laissées à l'équipe (à consigner dans `docs/decisions.md`)
 

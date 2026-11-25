@@ -31,17 +31,18 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 **Bloquant pour les autres : à livrer en premier (itération 1).**
 
 ### Initialisation
-- [ ] Créer le projet Next.js à la racine (ou dans `pulse/`), remplacer les `package.json` du squelette (`simulator/`, `pulse/*`) devenus obsolètes, mettre à jour `package.json` racine
+- [x] Créer le projet Next.js à la racine, mettre à jour `package.json` racine
+- [ ] Supprimer le squelette obsolète `simulator/` et `pulse/` (plus référencé par le `package.json` racine)
 - [ ] Créer le projet Supabase, relever URL, clé anon, clé `service_role`
 - [ ] Créer le projet Vercel relié au dépôt GitHub, déploiement automatique de `main` + previews de PR
-- [ ] Variables d'environnement (Vercel + `.env.local`) et mise à jour de `.env.example` : `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AUTH_SERVICE_URL`
+- [ ] Variables d'environnement (Vercel + `.env.local`) et mise à jour de `.env.example` : `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `AUTH_SERVICE_URL`
 - [ ] Brancher `develop`, protéger `main` (PR obligatoire)
 
 ### Base de données
-- [ ] Script SQL versionné `db/schema.sql` : users, sessions, preferences, goals, challenges, participations, metrics, contents, app_settings
-- [ ] Contrainte « une seule participation ACTIVE par (user, défi) » en base (index unique partiel)
-- [ ] RLS activé sur toutes les tables, accès uniquement via le serveur
-- [ ] Script de seed `db/seed` depuis HAC-DATA-001 : décimales à virgule (`7,5`) et booléens `VRAI/FAUX` à convertir, statuts de défis **stockés** (ne pas les calculer depuis les dates), mots de passe **hachés** (bcrypt/argon2), jamais en clair
+- [x] Script SQL versionné `db/schema.sql` : users, sessions, preferences, goals, challenges, participations, metrics, contents, app_settings
+- [x] Contrainte « une seule participation ACTIVE par (user, défi) » en base (index unique partiel)
+- [x] RLS activé sur toutes les tables, accès uniquement via le serveur
+- [x] Script de seed `db/seed` depuis HAC-DATA-001 : décimales à virgule (`7,5`) et booléens `VRAI/FAUX` à convertir, statuts de défis **stockés** (ne pas les calculer depuis les dates), mots de passe **hachés** (bcrypt/argon2), jamais en clair
 - [ ] Donner à M2, M3 et M4 le schéma et les accès (clé `service_role` en privé, jamais dans Git)
 
 ### Authentification (HAC-API-001)
