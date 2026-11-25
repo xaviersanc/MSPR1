@@ -122,7 +122,7 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [ ] Livrer REC-11 et 13
 
 ### Documents et pilotage
-- [ ] **L1** `docs/01-prise-en-charge.md` : hypothèses et risques (signaler au Produit RG-CHAL-09 / ACC-CHAL-09 inexistants)
+- [x] **L1** `docs/01-prise-en-charge.md` : hypothèses et risques (signaler au Produit RG-CHAL-09 / ACC-CHAL-09 inexistants)
 - [ ] **L2** `docs/02-pilotage.md` : itérations réelles, arbitrages
 - [ ] **L5** `docs/04-note-technique.md` : à remplir au fil de l'eau avec M1
 - [ ] **L6** `docs/03-recette.md` : exécuter REC-01 à 13, consigner résultats et anomalies
