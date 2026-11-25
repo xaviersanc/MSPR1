@@ -13,7 +13,7 @@
 | HAC-API-001 API d'authentification | 1.2 | Contrat `/login` et `/me` à simuler puis consommer | Lu |
 | HAC-BACKLOG-001 Backlog initial | 1.2 | 20 user stories (19 MUST, 1 SHOULD) | Lu |
 | HAC-DATA-001 Données fictives | 1.2 | 6 comptes, 7 onglets de données synthétiques | Lu |
-| HAC-UX-001 Parcours et écrans | – | Maquettes (PDF composé d'images) | À consulter à l'écran par M3 et M4 |
+| HAC-UX-001 Parcours et écrans | Janv. 2026 | 11 pages : écrans de référence P1 à P6, états d'interface (PDF d'images) | Lu à l'écran |
 | HAC-ACC-001 Critères d'acceptation | – | Critères ACC-*, scénarios REC-01 à 13, conditions bloquantes | Lu |
 
 En cas de doute, une seule source fait foi par sujet (HAC-TECH-001 §9) : l'ordre de mission pour le périmètre, HAC-API-001 pour l'authentification, HAC-DATA-001 pour les données, HAC-ACC-001 pour la validation.
@@ -47,7 +47,7 @@ En cas de doute, une seule source fait foi par sujet (HAC-TECH-001 §9) : l'ordr
 | A4 | « Statut cohérent » d'un défi créé ou modifié par l'admin (RG-ADM-03) n'est pas défini. | PROD §6.6 | Hypothèse H5 ci-dessous ; à confirmer par le Produit. |
 | A5 | Aucune règle ne dit **quand** une participation devient COMPLETED, ni ce que deviennent les participations ACTIVE quand l'admin passe un défi à CLOSED. | PROD §6.4, DATA 05 | Hypothèse H6 ci-dessous. |
 | A6 | La pile « validée par la Direction Technique » (PROD §9) n'est décrite nulle part pour PULSE ; seul l'existant (Java/Spring, PostgreSQL) est connu. | PROD §9, TECH §6 | Choix de la Squad, justifié dans L5 ; PostgreSQL (Supabase) reste aligné avec la trajectoire. **À valider avec la Direction Technique.** |
-| A7 | HAC-UX-001 est un PDF d'images : les écrans admin et les libellés exacts ne sont pas extractibles. | UX | Lecture à l'écran ; les écarts de détail sont tracés dans L6. |
+| A7 | L'écran admin de HAC-UX-001 (p. 10) ne propose que « Consulter » sur un défi CLOSED, alors qu'aucune règle écrite n'interdit de le modifier. | UX p. 10, PROD §6.6 | Un défi CLOSED est en lecture seule dans l'admin (H5). La maquette fait foi pour les écrans (TECH §9). |
 | A8 | Petites incohérences de données : goal-006 dépasse sa cible (165/150) ; goal-007 « Se coucher avant 23 h 30 » a pour unité jours/semaine. | DATA 03 | Données reprises telles quelles ; une progression supérieure à la cible est acceptée. |
 
 ## 5. Hypothèses de travail
@@ -56,7 +56,7 @@ En cas de doute, une seule source fait foi par sujet (HAC-TECH-001 §9) : l'ordr
 - **H2 – Simulateur** : le service d'authentification de la Squad *est* le simulateur exigé (ACC-AUTH-01). Il vit dans une zone de code séparée (`auth/`), **se lance en local** depuis le dépôt et peut aussi être déployé. PULSE l'appelle par `AUTH_SERVICE_URL`, jamais par import direct.
 - **H3 – Séparation des données** : les tables du simulateur (`users`, `sessions`, `app_settings`) ne sont lues que par le code du simulateur. PULSE ne connaît d'un utilisateur que ce que renvoie `/me` (ACC-AUTH-10, condition bloquante).
 - **H4 – 503** : interrupteur dans `app_settings`, basculé sans redéploiement (proposition M1, à documenter dans le README).
-- **H5 – Défi administré** : champs obligatoires = titre, catégorie (les 5 thèmes de RG-PREF-02), description, date de début ≤ date de fin, cible > 0, unité, statut ∈ {OPEN, UPCOMING, CLOSED}. Le statut est choisi par l'admin et n'est pas contrôlé par rapport à la date du jour (cohérence avec A3).
+- **H5 – Défi administré** : champs obligatoires = titre, catégorie (les 5 thèmes de RG-PREF-02), description, date de début ≤ date de fin, cible > 0, unité, statut ∈ {OPEN, UPCOMING, CLOSED}. Le statut est choisi par l'admin et n'est pas contrôlé par rapport à la date du jour (cohérence avec A3). Un défi OPEN ou UPCOMING est modifiable, y compris pour le fermer ; un défi CLOSED ne l'est plus (A7).
 - **H6 – Participations** : COMPLETED n'existe que dans les données fournies ; V1 ne crée aucune transition automatique vers COMPLETED. La fermeture d'un défi par l'admin ne modifie pas les participations existantes ; on ne peut simplement plus le rejoindre.
 - **H7 – Session** : jeton valable 3 600 s, sans renouvellement (non demandé par HAC-API-001 §9). À expiration, PULSE renvoie vers la connexion avec un message clair.
 - **H8 – Admin et données personnelles** : l'espace admin ne montre que des défis (et des contenus si le SHOULD est fait), jamais de participant nominatif ni de progression individuelle (RG-ADM-06).

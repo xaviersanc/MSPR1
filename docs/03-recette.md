@@ -90,7 +90,7 @@ Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
 
 **REC-11 – Accès administrateur** · ACC-AUTH-14, ACC-ADM-01, 03
 - Étapes : se connecter en Léa / `AdminDemo!`, ouvrir l'espace d'administration.
-- Attendu : rôle FUNCTIONAL_ADMIN, espace admin distinct et identifiable ; liste chl-001 à chl-006 ; **aucune donnée personnelle** (ni participant nominatif, ni progression individuelle).
+- Attendu : rôle FUNCTIONAL_ADMIN, espace « Administration PULSE » distinct (en-tête « Léa Bernard • FUNCTIONAL_ADMIN », HAC-UX-001 p. 10) ; liste chl-001 à chl-006 avec titre, catégorie, statut et période ; action « Modifier » sur OPEN et UPCOMING, « Consulter » sur CLOSED ; **aucune donnée personnelle** (ni participant nominatif, ni progression individuelle).
 
 **REC-12 – Refus d'administration à un USER** · ACC-AUTH-13, 15, ACC-ADM-02
 - Étapes : en Alex, (a) saisir directement l'URL de l'espace admin ; (b) appeler l'API admin de création de défi avec le jeton d'Alex ; (c) la même requête sans jeton.
@@ -112,7 +112,7 @@ Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
 | REC-S6 | Alex lit puis modifie goal-003 (Samira) en changeant l'identifiant dans l'URL ou la requête | 403 ou 404, aucune donnée de Samira renvoyée | ACC-GOAL-09 | M2 |
 | REC-S7 | Alex modifie les préférences d'un autre utilisateur ; envoie le thème `YOGA` | Refus dans les deux cas, pref-002 et pref-001 inchangées | ACC-PREF-05, 06 | M2 |
 | REC-S8 | Création d'objectif avec cible 0, -5, vide ; progression négative ; modification de goal-009 (CLOSED) | Refus avec message près du champ, rien d'enregistré | ACC-GOAL-04, RG-GOAL-07, 08 | M2 |
-| REC-S9 | Léa crée un défi sans titre, avec cible 0, avec fin avant début, avec statut `ARCHIVED` | Refus champ par champ, rien d'enregistré | ACC-ADM-05 | M4 |
+| REC-S9 | Léa crée un défi sans titre, avec cible 0, avec fin avant début, avec statut `ARCHIVED` ; puis tente de modifier chl-004 (CLOSED) | Refus champ par champ, rien d'enregistré ; chl-004 consultable mais non modifiable | ACC-ADM-05, L1 A7 | M4 |
 | REC-S10 | Jeton expiré (ou supprimé) pendant la navigation | Retour à la connexion avec un message, sans erreur technique | H7 de L1 | M3 |
 | REC-S11 | Revue des journaux serveur (local et Vercel) après une campagne complète | Aucun mot de passe, aucun jeton, aucune donnée de bien-être individuelle | ACC-SEC-02, condition bloquante | M4 |
 | REC-S12 | Contenus (si le SHOULD est fait) : Léa crée un contenu FICHE en DRAFT | Visible dans l'admin, absent côté utilisateur tant qu'il n'est pas PUBLISHED | ACC-ADM-07, RG-ADM-05 | M4 |
