@@ -15,7 +15,7 @@
 | Exécutant | M4, avec le responsable du scénario en cas d'échec |
 | Preuves | Capture d'écran ou sortie `curl` dans `docs/recette/REC-xx.png` ou `.txt` |
 | Automatisation | Côté API, REC-01 à 03, 05, S1 et le rôle de Léa : `AUTH_SERVICE_URL=… node scripts/recette-auth.mjs` (48 vérifications du contrat HAC-API-001) ; REC-04 : même commande avec `--indisponible`, après activation du 503. Les écrans restent à vérifier à la main. |
-| Tests unitaires F6 | `node --test "pulse/domain/*.test.mjs"` (règles et service admin) |
+| Tests unitaires F6 | `node --test "lib/domain/*.test.mjs"` (règles et service admin) |
 
 Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
 

@@ -38,7 +38,7 @@ Travaux transverses (hors stories) : initialisation, Supabase, Vercel et seed (M
 
 Charge MUST estimée : ≈ 42 h de stories + ≈ 36 h de transverse (6 + 4 + 10 + 16 h de revues), soit ≈ 78 h pour ≈ 84 h disponibles (4 × 21 h). **La marge n'est que de ≈ 6 h** : le SHOULD (US-ADM-04) n'est lancé que si l'itération 2 est terminée dans les temps, et toute story qui dépasse son estimation de plus de 50 % est signalée au point d'itération.
 
-**Chemin critique** : socle M1 (schéma, simulateur, `requireAuth`, `requireRole`) → parcours M2/M3 et admin M4 → recette. Pour ne pas attendre, M2 et M4 écrivent d'abord leurs règles en modules purs testés (fait pour F6 : `pulse/domain/challenge-rules.mjs`), M3 monte les écrans sur des données factices.
+**Chemin critique** : socle M1 (schéma, simulateur, `requireAuth`, `requireRole`) → parcours M2/M3 et admin M4 → recette. Pour ne pas attendre, M2 et M4 écrivent d'abord leurs règles en modules purs testés (fait pour F6 : `lib/domain/challenge-rules.mjs`), M3 monte les écrans sur des données factices.
 
 ## 3. Itérations
 

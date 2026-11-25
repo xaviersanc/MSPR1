@@ -30,7 +30,7 @@ Limites choisies et documentées dès le cadrage :
 
 Thèmes imposés par le cahier des charges (§5.7) ; contenu à préciser après la recette.
 
-- **Architecture applicative** : <!-- ex. séparer nettement couches métier / accès aux données / routes, à partir des modules de `pulse/domain/` -->
+- **Architecture applicative** : <!-- ex. séparer nettement couches métier / accès aux données / routes, à partir des modules de `lib/domain/` -->
 - **Persistance et modélisation des données** : <!-- modèle relationnel cible, place éventuelle de MongoDB, migrations versionnées -->
 - **Organisation des services et API** : <!-- contrat OpenAPI des API PULSE, comme HAC-API-001 pour l'authentification -->
 - **Évolution du frontend** : <!-- composants, accessibilité mesurée, tests d'interface -->
