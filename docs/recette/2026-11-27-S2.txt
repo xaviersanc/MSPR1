@@ -1,0 +1,5 @@
+OK  REC-S2  html → 503 AUTH_SERVICE_UNAVAILABLE, message « Le service d'authentification est momentanément indisponible. »
+OK  REC-S2  sansJeton → 503 AUTH_SERVICE_UNAVAILABLE, message « Le service d'authentification est momentanément indisponible. »
+OK  REC-S2  codeIncoherent → 503 AUTH_SERVICE_UNAVAILABLE, message « Le service d'authentification est momentanément indisponible. »
+OK  REC-S2  erreur500 → 503 AUTH_SERVICE_UNAVAILABLE, message « Le service d'authentification est momentanément indisponible. »
+OK  REC-S2  service injoignable → 503 AUTH_SERVICE_UNAVAILABLE

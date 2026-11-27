@@ -1,0 +1,14 @@
+OK  REC-11  liste admin Léa → 200, 6 défis : chl-001:OPEN chl-002:OPEN chl-003:UPCOMING chl-004:CLOSED chl-005:OPEN chl-006:UPCOMING
+OK  REC-11  champs renvoyés : challengeId, title, category, description, startDate, endDate, targetValue, unit, status, createdBy
+OK  REC-11  chl-004 (CLOSED) → 200, editable=false
+OK  REC-12  création par Alex → 403 FORBIDDEN
+OK  REC-12  liste admin par Alex → 403 FORBIDDEN
+OK  REC-12  création sans jeton → 401 AUTH_INVALID_TOKEN
+OK  REC-12  création avec faux jeton → 401 AUTH_INVALID_TOKEN
+OK  REC-12  page /admin sans session → 200, aucun défi affiché
+OK  REC-S9  sans titre → 400 VALIDATION_ERROR [{"field":"title","code":"REQUIRED","message":"Ce champ est obligatoire."}]
+OK  REC-S9  cible 0 → 400 VALIDATION_ERROR [{"field":"targetValue","code":"NOT_POSITIVE","message":"La cible doit être strictement positive."}]
+OK  REC-S9  fin avant début → 400 VALIDATION_ERROR [{"field":"endDate","code":"END_BEFORE_START","message":"La date de fin doit être postérieure ou égale à la date de début."}]
+OK  REC-S9  statut ARCHIVED → 400 VALIDATION_ERROR [{"field":"status","code":"INVALID_STATUS","message":"Statut attendu : OPEN, UPCOMING, CLOSED."}]
+OK  REC-S9  modifier chl-004 (CLOSED) → 409 CHALLENGE_CLOSED
+OK  REC-S9  nombre de défis avant/après : 6/6 (rien d'enregistré)

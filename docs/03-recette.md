@@ -7,13 +7,13 @@
 
 | Élément | Valeur |
 |---|---|
-| Version testée | Commit `……` de `main` (à noter à chaque campagne) |
+| Version testée | Commit `……` de `main` (à noter à chaque campagne). **Campagne 1 (27/11)** : `dev` ad0f44f (code), en local |
 | Environnement | Local (`npm run dev`, procédure du README) **et** déploiement Vercel |
 | URL du service d'authentification | Valeur de `AUTH_SERVICE_URL` utilisée |
-| Données | Seed HAC-DATA-001 **rejoué juste avant la campagne** (REC-07, 08 et 13 modifient les données) |
+| Données | Seed HAC-DATA-001 **rejoué juste avant la campagne** (REC-07, 08 et 13 modifient les données). Campagne 1 : base Supabase de l'équipe, non rejouée, aucun scénario qui écrit des données |
 | Navigateurs | Un navigateur de bureau + un affichage mobile (outils de développement, 375 px) |
 | Exécutant | M4, avec le responsable du scénario en cas d'échec |
-| Preuves | Capture d'écran ou sortie `curl` dans `docs/recette/REC-xx.png` ou `.txt` |
+| Preuves | Capture d'écran ou sortie de script dans `docs/recette/` (campagne 1 : `2026-11-27-auth.txt`, `-admin.txt`, `-S2.txt`) |
 | Automatisation | Côté API, REC-01 à 03, 05, S1 et le rôle de Léa : `AUTH_SERVICE_URL=… node scripts/recette-auth.mjs` (48 vérifications du contrat HAC-API-001) ; REC-04 : même commande avec `--indisponible`, après activation du 503. Les écrans restent à vérifier à la main. |
 | Tests unitaires F6 | `node --test "lib/domain/*.test.mjs"` (règles et service admin) |
 
@@ -31,20 +31,26 @@ Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
 
 | ID | Scénario | Resp. | Résultat | Date | Anomalie |
 |---|---|---|---|---|---|
-| REC-01 | Connexion Alex Martin (USER) | M1 | À faire | | |
-| REC-02 | Mauvais identifiants (401, sans fuite d'existence) | M1 | À faire | | |
-| REC-03 | Compte DISABLED Thomas Roy (403) | M1 | À faire | | |
-| REC-04 | Service indisponible (503) | M1 | À faire | | |
-| REC-05 | Vérification de session `/me` | M1 | À faire | | |
-| REC-06 | Modifier les préférences (pref-001) | M2 | À faire | | |
-| REC-07 | Créer un objectif puis changer son état ou sa progression | M2 | À faire | | |
-| REC-08 | Rejoindre un défi OPEN (chl-005) | M2 | À faire | | |
-| REC-09 | Refus sur défi CLOSED (chl-004) | M2 | À faire | | |
-| REC-10 | Synthèse de progression | M2 | À faire | | |
-| REC-11 | Accès admin (Léa Bernard) | M4 | À faire | | |
-| REC-12 | USER refusé en admin (accès direct) | M1 | À faire | | |
-| REC-13 | Créer ou modifier un défi | M4 | À faire | | |
-| REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | À faire | | |
+| REC-01 | Connexion Alex Martin (USER) | M1 | OK (API) | 27/11 |  |
+| REC-02 | Mauvais identifiants (401, sans fuite d'existence) | M1 | OK (API) | 27/11 |  |
+| REC-03 | Compte DISABLED Thomas Roy (403) | M1 | OK (API) | 27/11 |  |
+| REC-04 | Service indisponible (503) | M1 | Non exécuté |  |  |
+| REC-05 | Vérification de session `/me` | M1 | OK (API) | 27/11 |  |
+| REC-06 | Modifier les préférences (pref-001) | M2 | Bloqué |  |  |
+| REC-07 | Créer un objectif puis changer son état ou sa progression | M2 | Bloqué |  |  |
+| REC-08 | Rejoindre un défi OPEN (chl-005) | M2 | Bloqué |  |  |
+| REC-09 | Refus sur défi CLOSED (chl-004) | M2 | Bloqué |  |  |
+| REC-10 | Synthèse de progression | M2 | Bloqué |  | ANO-02 |
+| REC-11 | Accès admin (Léa Bernard) | M4 | OK (API), KO (écran) | 27/11 | ANO-01 |
+| REC-12 | USER refusé en admin (accès direct) | M1 | OK (API) ; écran à revérifier après ANO-01 | 27/11 |  |
+| REC-13 | Créer ou modifier un défi | M4 | Bloqué (écran), non exécuté (API) | 27/11 | ANO-01 |
+| REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | S1, S2, S9 OK ; S11 OK en local (Vercel à faire) ; autres à faire | 27/11 |  |
+
+Campagne 1 (27/11, M4, en local) : 48 vérifications du contrat d'authentification et 14 vérifications de l'API admin, toutes conformes ; 62 tests unitaires verts. **Pas encore de passe dans l'interface.** Scénarios en attente :
+
+- **REC-04** et **REC-13 (API)** : non exécutés volontairement. L'interrupteur du 503 est en base, donc il rendrait aussi la production indisponible ; REC-13 crée un défi dans la base commune. À faire sur une base rejouée, au moment convenu avec l'équipe.
+- **REC-06 à 10** : bloqués tant que les routes de M2 ne sont pas livrées (les écrans F2 à F5 utilisent un backend simulé dans le navigateur, voir L5).
+- **REC-11 et 13 à l'écran** : bloqués par ANO-01.
 
 ## 3. Scénarios
 
@@ -123,7 +129,9 @@ Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
 
 | ID | Scénario | Description | Critique ? | Statut | Correctif (PR / commit) |
 |---|---|---|---|---|---|
-| ANO-01 | | | | Ouverte | |
+| ANO-01 | REC-11, REC-13 | Espace admin inaccessible à l'écran, même pour Léa : « session expirée ». Les pages `app/admin`, rendues côté serveur, ne reçoivent pas le jeton (rangé en `sessionStorage`) ; `lib/admin/identity.js` renvoie `null`. L'API admin fonctionne. Jira KAN-7 | Oui (empêche REC-11 et 13 à l'écran) | Ouverte | Choix du mécanisme de session à faire avec M1 et M3 (voir L5, Limites) |
+| ANO-02 | REC-10 | Aucune métrique affichée dans la synthèse : `services/api/demoData.js` contient `WEEKLY_ACT` et `STREAK_DAY` au lieu de `WEEKLY_ACTIVE_DAYS` et `STREAK_DAYS` (attendus par l'écran et présents dans `db/seed-data.json`) | Oui (REC-10 attend met-001 et met-002) | Ouverte | |
+| ANO-03 | Revue §6 | `app/api/health` lit les tables `users` et `app_settings` du simulateur (comptage seulement, aucune donnée renvoyée). Écart avec « PULSE ne lit jamais les tables du simulateur » | Non (route technique, aucune donnée exposée) | Ouverte | À arbitrer avec M1 : déplacer le contrôle dans le service d'auth, ou consigner l'écart |
 
 Statuts : Ouverte → Corrigée → Vérifiée (scénario rejoué OK). Toute anomalie critique doit être **Vérifiée** avant la revue de version.
 
@@ -143,14 +151,16 @@ Statuts : Ouverte → Corrigée → Vérifiée (scénario rejoué OK). Toute ano
 
 ## 6. Vérifications par revue de code
 
-Certains critères ne se voient pas à l'écran ; ils sont vérifiés une fois, sur le commit testé :
+Certains critères ne se voient pas à l'écran ; ils sont vérifiés une fois, sur le commit testé (campagne 1 : `dev` ad0f44f, 27/11) :
 
-- [ ] Aucun secret dans le dépôt : `git grep -nE "service_role|eyJ|sk_|password\s*[:=]"` ne trouve que des exemples ou les mots de passe de démonstration (ACC-SEC-01).
-- [ ] Un seul module appelle le service d'authentification, via `AUTH_SERVICE_URL` (ACC-AUTH-10, 11, ACC-QUAL-02).
-- [ ] Le code de PULSE ne lit jamais les tables du simulateur (`users`, `sessions`, `app_settings`) (ACC-AUTH-10, condition bloquante).
-- [ ] Code de PULSE et code du simulateur dans des dossiers distincts (ACC-QUAL-01).
-- [ ] Chaque route admin appelle `requireRole('FUNCTIONAL_ADMIN')` côté serveur (ACC-SEC-04).
+- [x] Aucun secret dans le dépôt : `git grep -nE "service_role|eyJ|sk_|password\s*[:=]"` ne trouve que des exemples ou les mots de passe de démonstration (ACC-SEC-01).
+- [x] Un seul module appelle le service d'authentification, via `AUTH_SERVICE_URL` (ACC-AUTH-10, 11, ACC-QUAL-02).
+- [ ] **Écart ANO-03** (`app/api/health`). Le code de PULSE ne lit jamais les tables du simulateur (`users`, `sessions`, `app_settings`) (ACC-AUTH-10, condition bloquante).
+- [x] Code de PULSE et code du simulateur dans des dossiers distincts (ACC-QUAL-01).
+- [x] Chaque route admin appelle `requireRole('FUNCTIONAL_ADMIN')` côté serveur (ACC-SEC-04).
 
 ## 7. Écarts restants et limites
 
-<!-- À remplir en fin de campagne : écarts acceptés (non critiques), limites connues de V1, renvoi vers L7. -->
+<!-- À compléter en fin de campagne : écarts acceptés (non critiques), limites connues de V1, renvoi vers L7. -->
+
+Au 27/11 (campagne 1) : deux anomalies critiques ouvertes (ANO-01, ANO-02), à corriger et à **vérifier** avant la revue de version. Limites connues de V1 : voir L5 (note technique, « Limites connues ») et L7.
