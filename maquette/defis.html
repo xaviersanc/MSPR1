@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Défis – PULSE</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="brand" href="dashboard.html">PULSE<small>HealthAI Coach</small></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="dashboard.html">Mon espace</a>
+    <a href="objectifs.html">Objectifs</a>
+    <a href="defis.html" aria-current="page">Défis</a>
+    <a href="progression.html">Progression</a>
+    <a href="preferences.html">Préférences</a>
+  </nav>
+  <div class="user"><span class="avatar" aria-hidden="true">AM</span><span class="user__name">Alex Martin</span><a class="logout" href="login.html">Déconnexion</a></div>
+</div></header>
+
+<main class="main" id="contenu">
+  <div class="page-head">
+    <div><h1>Défis collectifs</h1><p>Participation volontaire. Vous pouvez quitter un défi à tout moment.</p></div>
+  </div>
+
+  <div class="split split--wide">
+    <section aria-labelledby="t-list" class="stack">
+      <h2 id="t-list" class="sr-only">Liste des défis</h2>
+
+      <article class="card list-item">
+        <div class="row between"><h3>10 000 pas ensemble</h3><span class="badge badge--open">Ouvert</span></div>
+        <p class="cat">Activité · 1 → 28 févr. 2026</p>
+        <div class="row between">
+          <span class="badge badge--active" style="background:none;padding-left:0">Vous participez</span>
+          <button class="btn btn--ghost btn--sm" type="button">Quitter le défi</button>
+        </div>
+      </article>
+
+      <article class="card list-item">
+        <div class="row between"><h3>Défi hydratation 7 jours</h3><span class="badge badge--open">Ouvert</span></div>
+        <p class="cat">Hydratation · 10 → 16 févr. 2026</p>
+        <div class="row between">
+          <span class="small muted">Vous avez quitté ce défi.</span>
+          <button class="btn btn--secondary btn--sm" type="button">Rejoindre à nouveau</button>
+        </div>
+      </article>
+
+      <a class="card list-item is-selected" href="#detail" aria-current="true">
+        <div class="row between"><h3>5 fruits et légumes</h3><span class="badge badge--open">Ouvert</span></div>
+        <p class="cat">Nutrition · 15 → 28 févr. 2026</p>
+      </a>
+
+      <article class="card list-item">
+        <div class="row between"><h3>Semaine sommeil régulier</h3><span class="badge badge--upcoming">À venir</span></div>
+        <p class="cat">Sommeil · 2 → 8 mars 2026</p>
+        <p class="small muted">Les inscriptions ouvriront au lancement du défi.</p>
+      </article>
+
+      <article class="card list-item">
+        <div class="row between"><h3>Bouger 30 minutes</h3><span class="badge badge--upcoming">À venir</span></div>
+        <p class="cat">Activité · 15 → 21 mars 2026</p>
+      </article>
+
+      <article class="card list-item">
+        <div class="row between"><h3>Pause respiration</h3><span class="badge badge--closed">Terminé</span></div>
+        <p class="cat">Stress · 12 → 18 janv. 2026</p>
+        <span class="badge badge--completed" style="background:none;padding-left:0">Vous l’avez complété</span>
+      </article>
+    </section>
+
+    <section class="card card--panel stack" id="detail" aria-labelledby="t-detail">
+      <div class="row between"><h2 id="t-detail" style="font-size:1.5rem">5 fruits et légumes</h2><span class="badge badge--open">Ouvert</span></div>
+      <dl class="dl">
+        <div><dt>Objectif</dt><dd style="font-size:1.125rem">5 portions / jour</dd></div>
+        <div><dt>Période</dt><dd>15 → 28 février 2026</dd></div>
+        <div><dt>Catégorie</dt><dd>Nutrition</dd></div>
+      </dl>
+      <p>Atteindre cinq portions de fruits et légumes par jour.</p>
+      <button class="btn btn--primary btn--block" type="button">Rejoindre le défi</button>
+      <p class="xs muted">Seule votre progression personnelle est affichée. Aucun classement entre salariés.</p>
+    </section>
+  </div>
+</main>
+
+<p class="privacy-foot">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+  Vos données restent personnelles : votre employeur n’y a pas accès.
+</p>
+
+<nav class="tabbar" aria-label="Navigation mobile">
+  <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="objectifs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Objectifs</a>
+  <a href="defis.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V4h12l-2 4 2 4H5"/></svg>Défis</a>
+  <a href="progression.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg>Progression</a>
+  <a href="preferences.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration – PULSE</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="brand" href="admin.html">Administration PULSE<small>HealthAI Coach</small></a>
+  <div class="user"><span class="avatar" aria-hidden="true">LB</span><span class="user__name">Léa Bernard</span><span class="role-tag">Admin fonctionnel</span><a class="logout" href="login.html">Déconnexion</a></div>
+</div></header>
+
+<main class="main" id="contenu" style="padding-bottom:48px">
+  <div class="page-head">
+    <div>
+      <nav class="tabs" aria-label="Sections d’administration">
+        <a href="admin.html" aria-current="page">Défis</a>
+        <a href="#">Contenus (secondaire)</a>
+      </nav>
+    </div>
+    <a class="btn btn--primary" href="#form-defi">+ Créer un défi</a>
+  </div>
+
+  <div class="alert alert--error" role="note" style="margin-bottom:24px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+    <div>L’administration fonctionnelle ne donne aucun accès aux objectifs, préférences ou progressions individuels.</div>
+  </div>
+
+  <!-- Ordinateur / tablette : tableau -->
+  <div class="table-wrap admin-table">
+    <table>
+      <caption class="sr-only">Défis collectifs</caption>
+      <thead><tr><th scope="col">Titre</th><th scope="col">Catégorie</th><th scope="col">Statut</th><th scope="col">Période</th><th scope="col">Objectif</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        <tr><td><strong>10 000 pas ensemble</strong></td><td class="cat">Activité</td><td><span class="badge badge--open">Ouvert</span></td><td>01/02 → 28/02/2026</td><td>10 000 pas/jour</td><td><a href="#form-defi">Modifier</a></td></tr>
+        <tr><td><strong>Défi hydratation 7 jours</strong></td><td class="cat">Hydratation</td><td><span class="badge badge--open">Ouvert</span></td><td>10/02 → 16/02/2026</td><td>1,8 L/jour</td><td><a href="#form-defi">Modifier</a></td></tr>
+        <tr><td><strong>Semaine sommeil régulier</strong></td><td class="cat">Sommeil</td><td><span class="badge badge--upcoming">À venir</span></td><td>02/03 → 08/03/2026</td><td>7 h/nuit</td><td><a href="#form-defi">Modifier</a></td></tr>
+        <tr><td><strong>Pause respiration</strong></td><td class="cat">Stress</td><td><span class="badge badge--closed">Terminé</span></td><td>12/01 → 18/01/2026</td><td>2 séances/jour</td><td><a href="#form-defi">Consulter</a></td></tr>
+        <tr><td><strong>5 fruits et légumes</strong></td><td class="cat">Nutrition</td><td><span class="badge badge--open">Ouvert</span></td><td>15/02 → 28/02/2026</td><td>5 portions/jour</td><td><a href="#form-defi">Modifier</a></td></tr>
+        <tr><td><strong>Bouger 30 minutes</strong></td><td class="cat">Activité</td><td><span class="badge badge--upcoming">À venir</span></td><td>15/03 → 21/03/2026</td><td>30 min/jour</td><td><a href="#form-defi">Modifier</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Smartphone : cartes -->
+  <div class="admin-cards">
+    <article class="card list-item"><div class="row between"><h3>10 000 pas ensemble</h3><span class="badge badge--open">Ouvert</span></div><p class="cat">Activité · 01/02 → 28/02</p><a class="btn btn--ghost btn--sm" href="#form-defi">Modifier</a></article>
+    <article class="card list-item"><div class="row between"><h3>Défi hydratation 7 jours</h3><span class="badge badge--open">Ouvert</span></div><p class="cat">Hydratation · 10/02 → 16/02</p><a class="btn btn--ghost btn--sm" href="#form-defi">Modifier</a></article>
+    <article class="card list-item"><div class="row between"><h3>Semaine sommeil régulier</h3><span class="badge badge--upcoming">À venir</span></div><p class="cat">Sommeil · 02/03 → 08/03</p><a class="btn btn--ghost btn--sm" href="#form-defi">Modifier</a></article>
+    <article class="card list-item"><div class="row between"><h3>Pause respiration</h3><span class="badge badge--closed">Terminé</span></div><p class="cat">Stress · 12/01 → 18/01</p><a class="btn btn--ghost btn--sm" href="#form-defi">Consulter</a></article>
+    <article class="card list-item"><div class="row between"><h3>5 fruits et légumes</h3><span class="badge badge--open">Ouvert</span></div><p class="cat">Nutrition · 15/02 → 28/02</p><a class="btn btn--ghost btn--sm" href="#form-defi">Modifier</a></article>
+    <article class="card list-item"><div class="row between"><h3>Bouger 30 minutes</h3><span class="badge badge--upcoming">À venir</span></div><p class="cat">Activité · 15/03 → 21/03</p><a class="btn btn--ghost btn--sm" href="#form-defi">Modifier</a></article>
+  </div>
+
+  <section class="card card--panel" id="form-defi" aria-labelledby="t-form" style="margin-top:32px">
+    <h2 id="t-form">Créer un défi</h2>
+    <p class="muted small" style="margin:4px 0 20px">Tous les champs sont obligatoires <span class="req">*</span></p>
+    <form method="post" novalidate>
+      <div class="form-grid form-grid--2">
+        <div class="field"><label for="c-title">Titre <span class="req" aria-hidden="true">*</span></label><input class="input" id="c-title" required value="Pause hydratation"></div>
+        <div class="field" style="margin-top:0"><label for="c-cat">Catégorie <span class="req" aria-hidden="true">*</span></label>
+          <select class="select" id="c-cat"><option>Activité</option><option>Sommeil</option><option selected>Hydratation</option><option>Stress</option><option>Nutrition</option></select></div>
+      </div>
+      <div class="field" style="margin-top:16px"><label for="c-desc">Description <span class="req" aria-hidden="true">*</span></label>
+        <textarea class="input" id="c-desc" rows="3" style="padding:12px;min-height:88px">Boire au moins 1,5 L d’eau par jour pendant la période du défi.</textarea></div>
+      <div class="form-grid form-grid--2" style="margin-top:16px">
+        <div class="field"><label for="c-start">Début <span class="req" aria-hidden="true">*</span></label><input class="input" id="c-start" type="date" value="2026-03-10"></div>
+        <div class="field is-error" style="margin-top:0"><label for="c-end">Fin <span class="req" aria-hidden="true">*</span></label><input class="input" id="c-end" type="date" value="2026-03-05" aria-invalid="true" aria-describedby="c-end-err">
+          <p class="field-error" id="c-end-err"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>La date de fin ne peut pas précéder la date de début.</p></div>
+        <div class="field"><label for="c-target">Cible <span class="req" aria-hidden="true">*</span></label><input class="input" id="c-target" inputmode="decimal" value="1,5"></div>
+        <div class="field" style="margin-top:0"><label for="c-unit">Unité <span class="req" aria-hidden="true">*</span></label><input class="input" id="c-unit" value="L/jour"></div>
+        <div class="field"><label for="c-status">Statut <span class="req" aria-hidden="true">*</span></label>
+          <select class="select" id="c-status"><option>Ouvert</option><option selected>À venir</option><option>Terminé</option></select></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">Enregistrer le défi</button>
+        <button class="btn btn--ghost" type="reset">Annuler</button>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
