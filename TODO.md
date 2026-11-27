@@ -10,8 +10,8 @@ Remplacer uniquement la colonne **Nom**. Partout ailleurs, on écrit `M1`, `M2`,
 | Code | Nom | Rôle | Relecteur |
 |---|---|---|---|
 | **M1** | Xavier | Socle et backend : init du projet, Supabase, Vercel, authentification, sécurité | M2 |
-| **M2** | Membre 2 | Backend métier : préférences, objectifs, défis, progression | M1 |
-| **M3** | Membre 3 | Frontend : écrans utilisateur, responsive, accessibilité | M4 |
+| **M2** | Emma | Backend métier : préférences, objectifs, défis, progression | M1 |
+| **M3** | Kilian | Frontend : écrans utilisateur, responsive, accessibilité | M4 |
 | **M4** | Alexandre | Admin (F6), recette, documents, pilotage | M3 |
 
 Tout le monde contribue au code, relit un autre membre, et doit savoir expliquer le projet entier et sa propre part à la soutenance.
@@ -114,19 +114,19 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 ## M4 – Admin, recette et documents (Alexandre)
 
 ### F6 – Administration (US-ADM-01 à 03)
-- [ ] Routes admin défis, réservées à `FUNCTIONAL_ADMIN` (contrôle serveur via `requireRole` de M1)
-- [ ] Lister, créer, modifier un défi : titre, catégorie, description, période, cible, unité, statut cohérent obligatoires
-- [ ] Écrans admin (Léa Bernard : adm-10001) et refus propre pour un USER
+- [ ] Routes admin défis, réservées à `FUNCTIONAL_ADMIN` (contrôle serveur via `requireRole` de M1). *Fait : `/api/admin/challenges` (liste, création, détail, modification), rôle contrôlé côté serveur dans `lib/domain/admin-challenges.mjs`. Reste : brancher l'identité de M1 dans `lib/admin/identity.js` (renvoie `null` pour l'instant : admin fermé, 401).*
+- [x] Lister, créer, modifier un défi : titre, catégorie, description, période, cible, unité, statut cohérent obligatoires (`lib/domain`, tests `node:test`, un défi CLOSED n'est plus modifiable ; à valider sur Supabase réel avec REC-13)
+- [ ] Écrans admin (Léa Bernard : adm-10001) et refus propre pour un USER. *Fait : écrans `app/admin` (liste, création, détail). Reste : refus USER à vérifier une fois l'auth branchée.*
 - [ ] *(SHOULD, itération 3 si capacité)* Contenus ARTICLE/FICHE/CONSEIL, statuts DRAFT/PUBLISHED, un DRAFT n'est pas publié
-- [ ] Pas d'accès admin générique aux données personnelles
-- [ ] Livrer REC-11 et 13
+- [x] Pas d'accès admin générique aux données personnelles (l'admin ne lit que la table des défis)
+- [ ] Livrer REC-11 et 13 (dès que l'auth de M1 est dans `dev`)
 
 ### Documents et pilotage
 - [x] **L1** `docs/01-prise-en-charge.md` : hypothèses et risques (signaler au Produit RG-CHAL-09 / ACC-CHAL-09 inexistants)
-- [ ] **L2** `docs/02-pilotage.md` : itérations réelles, arbitrages
+- [ ] **L2** `docs/02-pilotage.md` : itérations réelles, arbitrages. *Fait : backlog opérationnel, charge, définition de terminé. Reste : consigner les itérations réelles au fil de l'eau.*
 - [ ] **L5** `docs/04-note-technique.md` : à remplir au fil de l'eau avec M1
-- [ ] **L6** `docs/03-recette.md` : exécuter REC-01 à 13, consigner résultats et anomalies
-- [ ] **L7** `docs/05-bilan-v2.md`
+- [ ] **L6** `docs/03-recette.md` : exécuter REC-01 à 13, consigner résultats et anomalies. *Fait : plan de recette, comptes de démo, REC-01 à 05 automatisées. Reste : exécution et résultats.*
+- [ ] **L7** `docs/05-bilan-v2.md`. *Pré-rempli avec les limites assumées dès le cadrage ; retour d'expérience et dette à l'itération 4.*
 - [ ] **L8** `docs/06-revue-de-version.md` : plan de l'oral, démo minutée, questions du jury (fait) ; diapositives à produire
 - [ ] Tenir ce TODO à jour, animer le point d'équipe de début d'itération
 
