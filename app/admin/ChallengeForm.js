@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { CHALLENGE_CATEGORIES, CHALLENGE_STATUSES, LIMITS } from '@/lib/domain/challenge-rules.mjs';
+import { CHALLENGE_CATEGORIES, CHALLENGE_STATUSES, CHALLENGE_UNITS, LIMITS } from '@/lib/domain/challenge-rules.mjs';
 import styles from './admin.module.css';
 
 const EMPTY = { title: '', category: '', description: '', startDate: '', endDate: '', targetValue: '', unit: '', status: 'UPCOMING' };
@@ -95,7 +95,12 @@ export default function ChallengeForm({ challenge }) {
       </div>
       <div className={styles.row}>
         {field('targetValue', 'Cible', <input type="text" inputMode="decimal" {...common('targetValue', 'Nombre positif, ex. 10000 ou 1,8')} />, 'Nombre positif, ex. 10000 ou 1,8')}
-        {field('unit', 'Unité', <input type="text" maxLength={LIMITS.unit} {...common('unit', 'Ex. pas/jour, L/jour, min/jour')} />, 'Ex. pas/jour, L/jour, min/jour')}
+        {field('unit', 'Unité', (
+          <select {...common('unit')}>
+            <option value="">Choisir…</option>
+            {CHALLENGE_UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
+          </select>
+        ))}
       </div>
 
       <div className={styles.actions}>
