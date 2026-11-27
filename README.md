@@ -149,7 +149,6 @@ CONTRIBUTING.md          Branches, commits, revues, checklist sécurité, lancem
 app/, lib/               Next.js (pages + routes API), client Supabase serveur
 db/                      schema.sql, seed-data.json (HAC-DATA-001), reset.sql
 scripts/seed.mjs         Chargement des données de démo dans Supabase
-simulator/, pulse/       Squelette obsolète, à supprimer
 docs/                    L1, L2, L6, L5, L7, journal des décisions, deploiement.md
 Doc public/
 ├─ 2026-2027 CDA Sujet MSPR TPRE501 - PULSE V1.pdf   Cahier des charges (mission, périmètre, livrables, notation)
@@ -167,7 +166,7 @@ Doc public/
 
 ## 10. État actuel et prochaines étapes
 
-**Socle prêt** (Next.js, schéma Supabase, seed, config Vercel) : procédure dans `docs/deploiement.md`. Reste à M1 : créer les projets Supabase/Vercel, puis l'authentification. Les autres membres démarrent ensuite. Toutes les tâches, par membre, sont dans **`TODO.md`**. Les règles de travail sont dans `CONTRIBUTING.md` (Node.js ≥ 20).
+**Socle et authentification prêts** (Next.js, schéma Supabase, seed, config Vercel, service HAC-API-001, client auth, gardes de rôle, `npm test`, `npm run auth:503 -- on|off` pour REC-04) : procédure dans `docs/deploiement.md`. Les autres membres peuvent démarrer : routes protégées via `withAuth` (`lib/guards.js`), modèle dans `app/api/admin/ping`. Toutes les tâches, par membre, sont dans **`TODO.md`**. Les règles de travail sont dans `CONTRIBUTING.md` (Node.js ≥ 20).
 
 ### Décisions laissées à l'équipe (à consigner dans `docs/decisions.md`)
 

@@ -35,11 +35,13 @@ Repartir de zéro (dev uniquement) : exécuter `db/reset.sql`, puis `db/schema.s
 
 ## 4. Interrupteur du 503 (REC-04)
 
-Table `app_settings`, ligne `auth_service_unavailable` : `false` (normal) → `true` pour que le service d'auth réponde `503 AUTH_SERVICE_UNAVAILABLE`, sans redéploiement. Modifier la valeur dans *Table Editor* ou en SQL :
+Commande : `npm run auth:503 -- on` (indisponible), `-- off` (normal), `-- status`. Elle agit sur la table `app_settings`, ligne `auth_service_unavailable`, sans redéploiement : le service d'auth répond alors `503 AUTH_SERVICE_UNAVAILABLE`, et PULSE affiche son message d'indisponibilité. Sans le CLI, modifier la valeur dans *Table Editor* ou en SQL :
 `update app_settings set value = 'true', updated_at = now() where key = 'auth_service_unavailable';`
-(Le comportement lui-même est implémenté avec l'auth, voir `TODO.md` M1.)
+
 
 ## 5. Points d'attention
+
+- **`AUTH_SERVICE_URL` et previews** : PULSE appelle le service d'auth par HTTP sur cette URL. Mettre l'URL de production stable. Les URL *preview* sont protégées par défaut (Vercel Authentication) : un appel serveur vers une preview recevrait une page de connexion Vercel, donc un 503. Sur une preview, pointer `AUTH_SERVICE_URL` vers la production, ou désactiver la protection pour les previews.
 
 - Supabase gratuit : le projet se met en pause après ~7 jours d'inactivité. Le réveiller (dashboard) avant la recette et la soutenance.
 - `service_role` contourne le RLS : toute route API doit contrôler rôle et propriété côté code.
