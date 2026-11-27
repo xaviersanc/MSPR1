@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>États d’interface – PULSE</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="brand" href="dashboard.html">PULSE<small>HealthAI Coach</small></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="dashboard.html">Mon espace</a>
+    <a href="objectifs.html">Objectifs</a>
+    <a href="defis.html">Défis</a>
+    <a href="progression.html">Progression</a>
+    <a href="preferences.html">Préférences</a>
+  </nav>
+  <div class="user"><span class="avatar" aria-hidden="true">AM</span><span class="user__name">Alex Martin</span><a class="logout" href="login.html">Déconnexion</a></div>
+</div></header>
+
+<main class="main" id="contenu">
+  <div class="page-head">
+    <div><h1>États d’interface</h1><p>Messages et retours visibles, conformes à HAC-API-001 §8 et HAC-PROD-001 §8. Aucun détail technique affiché.</p></div>
+  </div>
+
+  <h2 style="margin-bottom:12px">Connexion (F1)</h2>
+  <div class="grid grid-2">
+    <div class="stack-sm">
+      <p class="cat">400 · champ vide → erreur sous le champ</p>
+      <div class="card">
+        <div class="field is-error">
+          <label for="e-mail">Adresse e-mail <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="e-mail" aria-invalid="true" aria-describedby="e-mail-err">
+          <p class="field-error" id="e-mail-err"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Saisissez votre adresse e-mail.</p>
+        </div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">401 · identifiants incorrects (ne révèle pas si le compte existe)</p>
+      <div class="alert alert--error" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+        <div><strong>Connexion impossible</strong>Adresse e-mail ou mot de passe incorrect. Vérifiez votre saisie et réessayez.</div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">403 · compte désactivé</p>
+      <div class="alert alert--warning" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg>
+        <div><strong>Compte désactivé</strong>Ce compte n’est plus autorisé à se connecter. Rapprochez-vous de votre référent HealthAI Coach.</div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">503 ou réponse inattendue · service indisponible</p>
+      <div class="alert alert--info" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/></svg>
+        <div><strong>Service momentanément indisponible</strong>La connexion ne peut pas aboutir pour le moment. Vos données ne sont pas en cause. Réessayez dans quelques instants.</div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">401 sur /me · session expirée</p>
+      <div class="alert alert--info" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><strong>Session expirée</strong>Pour protéger votre espace, reconnectez-vous. <a href="login.html">Se reconnecter</a></div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">Chargement · bouton occupé</p>
+      <div class="card stack-sm">
+        <button class="btn btn--primary btn--block" type="button" aria-busy="true" disabled style="background:var(--brand-teal-strong);color:#fff;opacity:.8"><span class="spinner" aria-hidden="true"></span>Connexion en cours…</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin:32px 0 12px">Actions et règles métier (F3, F4)</h2>
+  <div class="grid grid-2">
+    <div class="stack-sm">
+      <p class="cat">Succès · défi rejoint</p>
+      <div class="alert alert--success" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        <div><strong>Défi rejoint</strong>Vous participez à « 5 fruits et légumes ». Votre progression apparaîtra dans votre espace.</div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">Refus · défi terminé (chl-004)</p>
+      <div class="alert alert--warning" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+        <div><strong>Inscription impossible</strong>Ce défi est terminé. Il reste consultable, mais on ne peut plus le rejoindre.</div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">Refus · défi à venir</p>
+      <div class="alert alert--warning" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><strong>Pas encore ouvert</strong>Les inscriptions ouvriront au lancement du défi, le 2 mars 2026.</div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">Refus · doublon (déjà inscrit)</p>
+      <div class="alert alert--info" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+        <div><strong>Vous participez déjà</strong>Votre inscription à « 10 000 pas ensemble » est active. Rien n’a été modifié.</div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">Confirmation · action sensible</p>
+      <div class="card stack-sm" role="dialog" aria-labelledby="c-t" aria-modal="false">
+        <h3 id="c-t">Clôturer cet objectif ?</h3>
+        <p class="small muted">Un objectif clôturé reste consultable mais ne pourra plus être modifié.</p>
+        <div class="row"><button class="btn btn--primary btn--sm" type="button">Clôturer</button><button class="btn btn--ghost btn--sm" type="button">Annuler</button></div>
+      </div>
+    </div>
+    <div class="stack-sm">
+      <p class="cat">Objectif suspendu</p>
+      <div class="card list-item">
+        <div class="row between"><h3>Objectif mis en pause</h3><span class="badge badge--suspended">Suspendu</span></div>
+        <p class="xs muted">Consultable et clôturable. Plus de mise à jour de progression.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin:32px 0 12px">États vides, accès refusé, chargement</h2>
+  <div class="grid grid-3">
+    <div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      <h3>Aucun objectif actif</h3>
+      <p>Fixez-vous un premier cap, même modeste : vous pourrez l’ajuster à tout moment.</p>
+      <a class="btn btn--primary" href="objectifs.html">Créer un objectif</a>
+    </div>
+    <div class="empty" style="border-color:var(--orange)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--orange-strong)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <h3>Espace réservé</h3>
+      <p>Cet espace est réservé à l’administration fonctionnelle. Vous pouvez retrouver vos contenus depuis votre espace personnel.</p>
+      <a class="btn btn--secondary" href="dashboard.html">Retour à mon espace</a>
+    </div>
+    <div class="card stack" aria-busy="true" aria-label="Chargement">
+      <div class="skeleton" style="width:50%;height:18px"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton" style="width:80%"></div>
+      <div class="skeleton" style="height:10px;border-radius:999px"></div>
+      <p class="xs muted">Chargement de vos objectifs…</p>
+    </div>
+  </div>
+</main>
+
+<p class="privacy-foot">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+  Vos données restent personnelles : votre employeur n’y a pas accès.
+</p>
+
+<nav class="tabbar" aria-label="Navigation mobile">
+  <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="objectifs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Objectifs</a>
+  <a href="defis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V4h12l-2 4 2 4H5"/></svg>Défis</a>
+  <a href="progression.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg>Progression</a>
+  <a href="preferences.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</a>
+</nav>
+</body>
+</html>

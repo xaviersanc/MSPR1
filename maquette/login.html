@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion – PULSE</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<main class="auth" id="contenu">
+  <div class="auth__card">
+    <section class="auth__intro" aria-labelledby="t-intro">
+      <img src="assets/logo-healthai-coach.png" alt="HealthAI Coach">
+      <h1 id="t-intro">Bienvenue dans PULSE</h1>
+      <p class="muted">Votre espace personnel pour suivre vos objectifs, vos défis et votre progression.</p>
+      <div class="privacy" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div><strong>Confidentialité</strong><br>Votre employeur n’accède pas à vos données individuelles.</div>
+      </div>
+    </section>
+
+    <section class="auth__form" aria-labelledby="t-login">
+      <h2 id="t-login" style="font-size:1.5rem">Se connecter</h2>
+      <p class="muted small" style="margin:4px 0 24px">Les champs marqués <span class="req">*</span> sont obligatoires.</p>
+
+      <!-- Zone de message : vide par défaut. Voir etats.html pour 400 / 401 / 403 / 503 -->
+      <div aria-live="polite"></div>
+
+      <!-- Maquette : pas d'action. Jamais de GET pour un formulaire d'identifiants (l'e-mail finirait dans l'URL et les journaux). -->
+      <form method="post" novalidate>
+        <div class="field">
+          <label for="email">Adresse e-mail <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="email" name="email" type="email" autocomplete="username" required
+                 placeholder="prenom.nom@demo.healthaicoach.fr">
+        </div>
+        <div class="field">
+          <label for="pwd">Mot de passe <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="pwd" name="pwd" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn--primary btn--block" type="submit">Se connecter</button>
+        </div>
+      </form>
+      <p class="xs muted" style="margin-top:16px">En cas d’échec, un message clair s’affiche ici, sans indiquer si le compte existe.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

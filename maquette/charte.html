@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charte graphique – PULSE V1</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/ui.css">
+<style>
+  .sw { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); background: #fff; }
+  .sw__c { height: 72px; display: flex; align-items: flex-end; padding: 8px 10px; font-size: 12px; font-weight: 700; }
+  .sw__t { padding: 10px; font-size: 12px; line-height: 1.4; }
+  .sw__t code { font-size: 12px; }
+  .section { margin-top: 48px; }
+  .section > h2 { font-size: 1.5rem; margin-bottom: 4px; }
+  .section > p.lead { color: var(--text-muted); margin-bottom: 20px; }
+  .type-row { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--border); }
+  .space { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+  .space div { background: var(--brand-teal); border-radius: 2px; }
+  .do { border-left: 4px solid var(--green); } .dont { border-left: 4px solid var(--red); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .85em; background: var(--bg-subtle); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar__in">
+  <span class="brand">PULSE<small>Charte graphique V1</small></span>
+  <nav class="nav" aria-label="Sections">
+    <a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#composants">Composants</a><a href="#statuts">Statuts</a><a href="#responsive">Responsive</a><a href="#ton">Ton</a>
+  </nav>
+</div></header>
+
+<main class="main" id="contenu">
+  <div class="page-head">
+    <div>
+      <p class="cat">HealthAI Coach · Squad PULSE · M3</p>
+      <h1>Charte graphique PULSE V1</h1>
+      <p>Dérivée de HAC-UX-001 (écrans de référence) et HAC-PROD-001 §8 (principes UX). Cible fonctionnelle et visuelle, pas une spécification au pixel près.</p>
+    </div>
+    <img src="assets/logo-healthai-coach.png" alt="Logo HealthAI Coach" width="150">
+  </div>
+
+  <section class="grid grid-3" aria-label="Principes">
+    <div class="card"><h3>Sobre et rassurant</h3><p class="small muted">Beaucoup d’espace, fonds clairs, une seule action principale par zone. Aucune formulation médicale, culpabilisante ou anxiogène.</p></div>
+    <div class="card"><h3>Confidentialité visible</h3><p class="small muted">Le rappel « votre employeur n’accède pas à vos données » est présent. Aucun classement ni comparaison entre salariés.</p></div>
+    <div class="card"><h3>Retour sur chaque action</h3><p class="small muted">Succès, refus, validation ou erreur sont toujours affichés, au plus près de l’élément concerné, sans détail technique.</p></div>
+  </section>
+
+  <!-- ================= COULEURS ================= -->
+  <section class="section" id="couleurs">
+    <h2>Couleurs</h2>
+    <p class="lead">Teintes relevées sur HAC-UX-001. Règle d’accessibilité : la couleur de marque sert au décor (aplats, bordures, barres) et la variante « strong » sert au texte et aux boutons, avec un contraste d’au moins 4,5:1 (WCAG AA).</p>
+
+    <h3 style="margin-bottom:12px">Identité</h3>
+    <div class="grid grid-4">
+      <div class="sw"><div class="sw__c" style="background:#1FA79E;color:#0E2B3C">Teal</div><div class="sw__t"><code>--brand-teal</code> #1FA79E<br>Décor, barres, toggles, bordures</div></div>
+      <div class="sw"><div class="sw__c" style="background:#177C75;color:#fff">Teal strong · 5,0:1</div><div class="sw__t"><code>--brand-teal-strong</code> #177C75<br>Boutons primaires, liens</div></div>
+      <div class="sw"><div class="sw__c" style="background:#0E2B3C;color:#fff">Navy · 14,7:1</div><div class="sw__t"><code>--brand-navy</code> #0E2B3C<br>Titres, texte, barre de navigation</div></div>
+      <div class="sw"><div class="sw__c" style="background:#F8FBFC;color:#0E2B3C">Fond de page</div><div class="sw__t"><code>--bg-page</code> #F8FBFC<br>Cartes : blanc #FFFFFF</div></div>
+    </div>
+
+    <h3 style="margin:24px 0 12px">Sémantique (décor · texte · fond)</h3>
+    <div class="grid grid-4">
+      <div class="sw"><div class="sw__c" style="background:#EEF5FB;color:#1372B2;border-bottom:4px solid #1687D2">Information · Objectifs</div><div class="sw__t">#1687D2 · <strong>#1372B2</strong> · #EEF5FB</div></div>
+      <div class="sw"><div class="sw__c" style="background:#EAF7F0;color:#237B63;border-bottom:4px solid #278B70">Succès · Terminé</div><div class="sw__t">#278B70 · <strong>#237B63</strong> · #EAF7F0</div></div>
+      <div class="sw"><div class="sw__c" style="background:#FFF6E5;color:#946721;border-bottom:4px solid #BE842A">Attention · À venir</div><div class="sw__t">#BE842A · <strong>#946721</strong> · #FFF6E5</div></div>
+      <div class="sw"><div class="sw__c" style="background:#FBEEEE;color:#BD4040;border-bottom:4px solid #C75A5A">Erreur</div><div class="sw__t">#C75A5A · <strong>#BD4040</strong> · #FBEEEE</div></div>
+    </div>
+    <div class="alert alert--info" style="margin-top:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+      <div><strong>Écart volontaire par rapport aux écrans de référence</strong>Dans HAC-UX-001, le texte blanc sur teal #1FA79E n’atteint que 2,97:1 (insuffisant). On garde la teinte pour le décor et on fonce les textes et boutons. HAC-UX-001 p.2 l’autorise : « pas une spécification pixel-perfect », et l’accessibilité y est une exigence fixée.</div>
+    </div>
+  </section>
+
+  <!-- ================= TYPO ================= -->
+  <section class="section" id="typo">
+    <h2>Typographie</h2>
+    <p class="lead">Pile de polices système (Segoe UI, system-ui, Roboto…), proche du rendu des écrans de référence. Aucune police externe n’est chargée : pas d’appel à un service tiers, et un affichage immédiat.</p>
+    <div class="card">
+      <div class="type-row"><span class="xs muted">Titre page<br>32 / 700</span><span style="font-size:2rem;font-weight:700;line-height:1.2">Bonjour Alex</span></div>
+      <div class="type-row"><span class="xs muted">Titre mobile<br>24 / 700</span><span style="font-size:1.5rem;font-weight:700">Mes objectifs</span></div>
+      <div class="type-row"><span class="xs muted">Titre carte<br>20 / 700</span><span style="font-size:1.25rem;font-weight:700">Créer un objectif</span></div>
+      <div class="type-row"><span class="xs muted">Texte<br>16 / 400</span><span>Votre espace personnel pour suivre vos objectifs, vos défis et votre progression.</span></div>
+      <div class="type-row"><span class="xs muted">Label<br>14 / 700</span><span class="label">Adresse e-mail</span></div>
+      <div class="type-row"><span class="xs muted">Mention<br>12 / 600</span><span class="cat">Activité · 1 → 28 févr. 2026</span></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">Les champs de saisie restent en 16 px minimum pour éviter le zoom automatique sur smartphone.</p>
+  </section>
+
+  <!-- ================= ESPACEMENTS ================= -->
+  <section class="section">
+    <h2>Espacements et formes</h2>
+    <p class="lead">Grille de 4 px. Rayons : 8 px pour les champs et boutons, 12 px pour les cartes, 16 px pour les panneaux, pilule pour les badges. Cible tactile minimale : 44 px.</p>
+    <div class="card space">
+      <div style="width:4px;height:4px"></div><div style="width:8px;height:8px"></div><div style="width:12px;height:12px"></div><div style="width:16px;height:16px"></div><div style="width:24px;height:24px"></div><div style="width:32px;height:32px"></div><div style="width:48px;height:48px"></div>
+      <span class="xs muted">4 · 8 · 12 · 16 · 24 · 32 · 48</span>
+    </div>
+  </section>
+
+  <!-- ================= COMPOSANTS ================= -->
+  <section class="section" id="composants">
+    <h2>Composants</h2>
+    <p class="lead">Mêmes composants sur tous les écrans. Le rendu réel est visible dans les écrans de la maquette.</p>
+    <div class="grid grid-2">
+      <div class="card stack">
+        <h3>Boutons</h3>
+        <div class="row">
+          <button class="btn btn--primary" type="button">Se connecter</button>
+          <button class="btn btn--secondary" type="button">Rejoindre à nouveau</button>
+          <button class="btn btn--ghost" type="button">Annuler</button>
+        </div>
+        <div class="row">
+          <button class="btn btn--danger btn--sm" type="button">Quitter le défi</button>
+          <button class="btn btn--sm" type="button" disabled>Indisponible</button>
+        </div>
+        <p class="xs muted">Une seule action primaire par zone. Les actions impossibles sont désactivées <em>et</em> refusées côté serveur.</p>
+      </div>
+      <div class="card stack">
+        <h3>Champs</h3>
+        <div class="field"><label for="x1">Libellé <span class="req">*</span></label><input class="input" id="x1" value="Atteindre 8 000 pas par jour"></div>
+        <div class="field is-error"><label for="x2">Valeur cible <span class="req">*</span></label><input class="input" id="x2" value="-5" aria-invalid="true" aria-describedby="x2e"><p class="field-error" id="x2e">Indiquez une valeur supérieure à 0.</p></div>
+      </div>
+      <div class="card stack">
+        <h3>Toggles, sélection</h3>
+        <label class="switch" for="t1"><span>Notifications</span><input id="t1" type="checkbox" role="switch" checked></label>
+        <label class="switch" for="t2"><span>Participer aux défis</span><input id="t2" type="checkbox" role="switch"></label>
+        <div class="field"><label for="s1">Moment préféré</label><select class="select" id="s1"><option>Matin</option><option>Midi</option><option>Soir</option></select></div>
+      </div>
+      <div class="card stack">
+        <h3>Progression</h3>
+        <div class="progress-meta"><span>8 000 pas / jour</span><strong>78 %</strong></div>
+        <div class="progress"><span style="width:78%"></span></div>
+        <div class="progress progress--teal"><span style="width:95%"></span></div>
+        <div class="progress progress--green"><span style="width:100%"></span></div>
+        <p class="xs muted">Toujours accompagnée d’une valeur en texte. Jamais négative.</p>
+      </div>
+      <div class="stack">
+        <div class="alert alert--success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><div><strong>Succès</strong>Défi rejoint.</div></div>
+        <div class="alert alert--warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div><strong>Refus</strong>Ce défi est terminé.</div></div>
+        <div class="alert alert--error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div><strong>Erreur</strong>Adresse e-mail ou mot de passe incorrect.</div></div>
+        <div class="alert alert--info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><div><strong>Information</strong>Service momentanément indisponible.</div></div>
+      </div>
+      <div class="stack">
+        <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>Confidentialité</strong><br>Votre employeur n’accède pas à vos données individuelles.</div></div>
+        <div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><h3>Aucun objectif actif</h3><p>Fixez-vous un premier cap, même modeste.</p><button class="btn btn--primary btn--sm" type="button">Créer un objectif</button></div>
+        <div class="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Préférences enregistrées.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATUTS ================= -->
+  <section class="section" id="statuts">
+    <h2>Statuts</h2>
+    <p class="lead">Chaque statut a un libellé en français, une couleur et une pastille. On ne transmet jamais l’information par la couleur seule. Les codes techniques restent côté API.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Objet</th><th>Code (HAC-DATA-001)</th><th>Affichage</th><th>Règle produit</th></tr></thead>
+        <tbody>
+          <tr><td>Objectif</td><td><code>ACTIVE</code></td><td><span class="badge badge--active">Actif</span></td><td>Modifiable, suspendable, clôturable</td></tr>
+          <tr><td>Objectif</td><td><code>SUSPENDED</code></td><td><span class="badge badge--suspended">Suspendu</span></td><td>Consultable et clôturable</td></tr>
+          <tr><td>Objectif</td><td><code>CLOSED</code></td><td><span class="badge badge--done">Clôturé</span></td><td>Plus modifiable</td></tr>
+          <tr><td>Défi</td><td><code>OPEN</code></td><td><span class="badge badge--open">Ouvert</span></td><td>Seul statut qu’on peut rejoindre</td></tr>
+          <tr><td>Défi</td><td><code>UPCOMING</code></td><td><span class="badge badge--upcoming">À venir</span></td><td>Consultable, pas d’inscription</td></tr>
+          <tr><td>Défi</td><td><code>CLOSED</code></td><td><span class="badge badge--closed">Terminé</span></td><td>Consultable, pas d’inscription</td></tr>
+          <tr><td>Participation</td><td><code>ACTIVE</code></td><td><span class="badge badge--active">Vous participez</span></td><td>Une seule active par défi</td></tr>
+          <tr><td>Participation</td><td><code>LEFT</code></td><td><span class="badge badge--left">Quitté</span></td><td>Peut rejoindre de nouveau si le défi est ouvert</td></tr>
+          <tr><td>Participation</td><td><code>COMPLETED</code></td><td><span class="badge badge--completed">Complété</span></td><td>—</td></tr>
+          <tr><td>Contenu</td><td><code>DRAFT</code> / <code>PUBLISHED</code></td><td><span class="badge badge--closed">Brouillon</span> <span class="badge badge--open">Publié</span></td><td>Un brouillon n’est pas publié</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= RESPONSIVE ================= -->
+  <section class="section" id="responsive">
+    <h2>Responsive</h2>
+    <p class="lead">Conçu d’abord pour mobile. Le contenu fonctionnel reste identique sur tous les écrans, seule la mise en page s’adapte (HAC-UX-001 p.11).</p>
+    <div class="grid grid-3">
+      <div class="card"><p class="cat">Smartphone · &lt; 768 px</p><h3 style="margin-top:6px">1 colonne</h3><p class="small muted">Barre du haut réduite, navigation par onglets en bas d’écran (5 entrées), boutons pleine largeur, tableau admin en cartes.</p></div>
+      <div class="card"><p class="cat">Tablette · 768 – 1023 px</p><h3 style="margin-top:6px">2 colonnes</h3><p class="small muted">Navigation dans la barre du haut, cartes sur 2 colonnes, formulaires sur 2 colonnes.</p></div>
+      <div class="card"><p class="cat">Ordinateur · ≥ 1024 px</p><h3 style="margin-top:6px">Jusqu’à 4 colonnes</h3><p class="small muted">Conteneur de 1 200 px max, liste et détail côte à côte, indicateurs sur 4 colonnes.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= TON ================= -->
+  <section class="section" id="ton">
+    <h2>Ton éditorial</h2>
+    <p class="lead">Clair, sobre, rassurant. On vouvoie l’utilisateur, on dit ce qui s’est passé et ce qu’il peut faire ensuite.</p>
+    <div class="grid grid-2">
+      <div class="card do stack-sm"><h3 style="color:var(--green-strong)">À faire</h3>
+        <p class="small">« Fixez-vous un premier cap, même modeste. »</p>
+        <p class="small">« Adresse e-mail ou mot de passe incorrect. »</p>
+        <p class="small">« Service momentanément indisponible. Réessayez dans quelques instants. »</p>
+        <p class="small">« Votre progression personnelle. Aucun classement entre salariés. »</p>
+      </div>
+      <div class="card dont stack-sm"><h3 style="color:var(--red-strong)">À éviter</h3>
+        <p class="small">« Vous n’avez pas atteint votre objectif ! » <span class="muted">(culpabilisant)</span></p>
+        <p class="small">« Aucun compte avec cet e-mail. » <span class="muted">(révèle l’existence du compte)</span></p>
+        <p class="small">« Error 503 at AuthClient.fetch() » <span class="muted">(détail technique)</span></p>
+        <p class="small">« Risque élevé pour votre santé » <span class="muted">(médical, anxiogène)</span></p>
+        <p class="small">« Vous êtes 3<sup>e</sup> sur 12 collègues » <span class="muted">(classement nominatif)</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
