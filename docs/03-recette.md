@@ -1,8 +1,35 @@
 # L6 – Dossier de recette
 
-Source des scénarios : HAC-ACC-001 §11. Mettre à jour à chaque exécution.
+> Responsable : M4 (voir `TODO.md`). Maximum 5 pages. Source des scénarios : HAC-ACC-001 §11 (REC-01 à 13), complétés par des scénarios de la Squad (REC-S*).
+> Le cahier ci-dessous est rédigé **avant** le code : les résultats attendus viennent des contrats (HAC-API-001, HAC-PROD-001, HAC-DATA-001). Pendant la campagne, on remplit seulement les colonnes Résultat, Date et Anomalie.
 
-| ID | Scénario | Responsable | Résultat | Date | Anomalie liée |
+## 1. Conditions de la campagne
+
+| Élément | Valeur |
+|---|---|
+| Version testée | Commit `……` de `main` (à noter à chaque campagne) |
+| Environnement | Local (`npm run dev`, procédure du README) **et** déploiement Vercel |
+| URL du service d'authentification | Valeur de `AUTH_SERVICE_URL` utilisée |
+| Données | Seed HAC-DATA-001 **rejoué juste avant la campagne** (REC-07, 08 et 13 modifient les données) |
+| Navigateurs | Un navigateur de bureau + un affichage mobile (outils de développement, 375 px) |
+| Exécutant | M4, avec le responsable du scénario en cas d'échec |
+| Preuves | Capture d'écran ou sortie `curl` dans `docs/recette/REC-xx.png` ou `.txt` |
+| Automatisation | Côté API, REC-01 à 03, 05, S1 et le rôle de Léa : `AUTH_SERVICE_URL=… node scripts/recette-auth.mjs` (48 vérifications du contrat HAC-API-001) ; REC-04 : même commande avec `--indisponible`, après activation du 503. Les écrans restent à vérifier à la main. |
+| Tests unitaires F6 | `node --test "lib/domain/*.test.mjs"` (règles et service admin) |
+
+Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
+
+| Compte | Rôle / état | Mot de passe | Utilisé par |
+|---|---|---|---|
+| alex.martin@demo.healthaicoach.fr (usr-10027) | USER / ACTIVE | `DemoPassword!` | REC-01, 02, 05 à 10, 12 |
+| thomas.roy@demo.healthaicoach.fr (usr-10029) | USER / DISABLED | `DemoPassword!` | REC-03 |
+| lea.bernard@demo.healthaicoach.fr (adm-10001) | FUNCTIONAL_ADMIN / ACTIVE | `AdminDemo!` | REC-11, 13 |
+
+**Règles de verdict** : *OK* = tous les résultats attendus sont observés ; *KO* = au moins un écart, qui ouvre une anomalie (§4) ; *Bloqué* = le scénario ne peut pas être exécuté. Une anomalie est **critique** si elle empêche un scénario REC ou viole la sécurité (cahier des charges §4.1) ou la confidentialité (§4.5).
+
+## 2. Synthèse des résultats
+
+| ID | Scénario | Resp. | Résultat | Date | Anomalie |
 |---|---|---|---|---|---|
 | REC-01 | Connexion Alex Martin (USER) | M1 | À faire | | |
 | REC-02 | Mauvais identifiants (401, sans fuite d'existence) | M1 | À faire | | |
@@ -11,21 +38,119 @@ Source des scénarios : HAC-ACC-001 §11. Mettre à jour à chaque exécution.
 | REC-05 | Vérification de session `/me` | M1 | À faire | | |
 | REC-06 | Modifier les préférences (pref-001) | M2 | À faire | | |
 | REC-07 | Créer un objectif puis changer son état ou sa progression | M2 | À faire | | |
-| REC-08 | Rejoindre un défi OPEN (Alex : chl-005, ou chl-002 après LEFT ; chl-001 = doublon refusé) | M2 | À faire | | |
+| REC-08 | Rejoindre un défi OPEN (chl-005) | M2 | À faire | | |
 | REC-09 | Refus sur défi CLOSED (chl-004) | M2 | À faire | | |
 | REC-10 | Synthèse de progression | M2 | À faire | | |
 | REC-11 | Accès admin (Léa Bernard) | M4 | À faire | | |
 | REC-12 | USER refusé en admin (accès direct) | M1 | À faire | | |
 | REC-13 | Créer ou modifier un défi | M4 | À faire | | |
+| REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | À faire | | |
 
-## Anomalies
+## 3. Scénarios
 
-| ID | Description | Critique ? | Statut | Correctif |
+### 3.1 Scénarios minimaux (HAC-ACC-001)
+
+**REC-01 – Connexion utilisateur active** · ACC-AUTH-03, 12
+- Étapes : se connecter avec Alex / `DemoPassword!`.
+- Attendu : réponse `/login` 200 avec `userId=usr-10027`, `role=USER`, `accountStatus=ACTIVE`, `accessToken`, `tokenType=Bearer`, `expiresIn=3600`, **sans mot de passe**. PULSE affiche l'espace personnel d'Alex (« Alex Martin ») sans lien d'administration.
+
+**REC-02 – Mauvais identifiants** · ACC-AUTH-05, 16
+- Étapes : (a) Alex avec `Mauvais!1` ; (b) `inconnu@demo.healthaicoach.fr` avec `DemoPassword!`.
+- Attendu : 401 `AUTH_INVALID_CREDENTIALS` dans les deux cas, **corps de réponse et message affiché identiques** (on ne peut pas savoir si l'adresse existe). Message du type « Adresse ou mot de passe incorrect », pas de session ouverte.
+
+**REC-03 – Compte désactivé** · ACC-AUTH-06, RG-AUTH-02
+- Étapes : (a) Thomas avec `DemoPassword!` ; (b) Thomas avec un mauvais mot de passe.
+- Attendu : (a) 403 `AUTH_ACCOUNT_DISABLED`, message propre au compte désactivé, distinct du 401 ; (b) 401 (le 403 n'est renvoyé que si les identifiants sont corrects).
+
+**REC-04 – Indisponibilité du service** · ACC-AUTH-07, 16, RG-AUTH-06
+- Étapes : activer le mécanisme de 503 documenté dans le README (proposition : interrupteur `app_settings`), tenter la connexion d'Alex, puis désactiver le mécanisme et réessayer.
+- Attendu : 503 `AUTH_SERVICE_UNAVAILABLE` ; PULSE affiche « service momentanément indisponible », **jamais** « identifiants incorrects », sans trace technique ; après désactivation, la connexion réussit sans redéploiement.
+
+**REC-05 – Vérification de session** · ACC-AUTH-08
+- Étapes : après REC-01, appeler `GET /api/v1/auth/me` avec `Authorization: Bearer <accessToken>` ; puis sans en-tête ; puis avec `Bearer faux-jeton`. Recharger une page de PULSE.
+- Attendu : 200 avec `userId, email, displayName, role, accountStatus`, **sans jeton ni mot de passe** ; 401 `AUTH_INVALID_TOKEN` dans les deux autres cas ; après rechargement, Alex reste connecté.
+
+**REC-06 – Préférences personnelles** · ACC-PREF-01 à 05
+- Étapes : en Alex, ouvrir les préférences ; passer le moment préféré de MATIN à SOIR ; enregistrer ; recharger.
+- Attendu : valeurs initiales de pref-001 (ACTIVITE, notifications oui, QUOTIDIEN, MATIN, participation aux défis oui) ; confirmation visible ; SOIR conservé après rechargement.
+
+**REC-07 – Gestion d'un objectif** · ACC-GOAL-01 à 08
+- Étapes : en Alex, créer « Marcher 30 minutes » (ACTIVITE, cible 30, `min/jour`) ; mettre la progression à 10 ; suspendre l'objectif.
+- Attendu : la liste montre goal-001, goal-002, goal-009 puis le nouvel objectif en ACTIVE ; progression 10/30 affichée ; état SUSPENDED après suspension, objectif toujours consultable.
+
+**REC-08 – Inscription à un défi ouvert** · ACC-CHAL-01 à 05
+- Étapes : en Alex, ouvrir la liste des défis ; rejoindre **chl-005** « 5 fruits et légumes » ; cliquer une seconde fois sur l'action (ou rejouer la requête).
+- Attendu : 6 défis listés avec titre, catégorie, période, objectif et statut ; participation ACTIVE visible dans l'espace d'Alex ; **pas de seconde participation** active. *Note : chl-001, cité par HAC-ACC-001, ne convient pas pour Alex, déjà inscrit (part-001) ; voir L1 A2.*
+
+**REC-09 – Refus sur défi fermé** · ACC-CHAL-06, RG-CHAL-04
+- Étapes : en Alex, ouvrir chl-004 « Pause respiration » et tenter de le rejoindre (bouton s'il existe, sinon requête directe).
+- Attendu : défi consultable, inscription refusée avec un message clair ; aucune participation ACTIVE créée ; part-007 (COMPLETED) inchangée.
+
+**REC-10 – Synthèse de progression** · ACC-PROG-01 à 05, RG-PROG-04
+- Étapes : en Alex (base rejouée), ouvrir la synthèse.
+- Attendu : métriques met-001 (5 jours avec activité) et met-002 (série de 4 jours) ; objectifs goal-001 (6 250 / 8 000 pas), goal-002 (7,1 / 7,5 h), goal-009 (CLOSED) ; participations chl-001 (ACTIVE, 7 800), chl-002 (LEFT), chl-004 (COMPLETED) ; **état vide explicite** pour WELLBEING_CHECKINS et HYDRATION_DAYS ; aucun nom d'autre salarié, aucun classement.
+
+**REC-11 – Accès administrateur** · ACC-AUTH-14, ACC-ADM-01, 03
+- Étapes : se connecter en Léa / `AdminDemo!`, ouvrir l'espace d'administration.
+- Attendu : rôle FUNCTIONAL_ADMIN, espace « Administration PULSE » distinct (en-tête « Léa Bernard • FUNCTIONAL_ADMIN », HAC-UX-001 p. 10) ; liste chl-001 à chl-006 avec titre, catégorie, statut et période ; action « Modifier » sur OPEN et UPCOMING, « Consulter » sur CLOSED ; **aucune donnée personnelle** (ni participant nominatif, ni progression individuelle).
+
+**REC-12 – Refus d'administration à un USER** · ACC-AUTH-13, 15, ACC-ADM-02
+- Étapes : en Alex, (a) saisir directement l'URL de l'espace admin ; (b) appeler l'API admin de création de défi avec le jeton d'Alex ; (c) la même requête sans jeton.
+- Attendu : (a) page de refus ou redirection, sans contenu admin ; (b) 403, aucun défi créé ; (c) 401. Le refus vient du serveur, pas seulement du masquage du lien.
+
+**REC-13 – Création ou modification d'un défi** · ACC-ADM-04 à 06
+- Étapes : en Léa, (a) modifier la description de chl-006 ; (b) créer « Marche du midi » (ACTIVITE, 2026-12-01 → 2026-12-07, cible 20, `min/jour`, OPEN) ; recharger ; se connecter en Alex et ouvrir la liste des défis.
+- Attendu : confirmations visibles ; modifications et nouveau défi présents après rechargement ; Alex voit « Marche du midi » en OPEN et peut le rejoindre.
+
+### 3.2 Scénarios complémentaires de la Squad
+
+| ID | Scénario | Attendu | Réf. | Resp. |
 |---|---|---|---|---|
-| | | | | |
+| REC-S1 | `/login` avec email vide, puis sans champ `password` | 400 `AUTH_BAD_REQUEST`, message de formulaire clair | ACC-AUTH-04 | M1 |
+| REC-S2 | Réponse invalide du service : `AUTH_SERVICE_URL` vers une URL qui renvoie du HTML ou un JSON sans `accessToken` | Traité comme une indisponibilité, sans plantage ni trace technique | TECH §4.5, ACC-SEC-05 | M1 |
+| REC-S3 | Alex rejoint chl-001 | Refus « déjà inscrit », pas de doublon | RG-CHAL-05 | M2 |
+| REC-S4 | Alex rejoint chl-003 (UPCOMING) | Défi consultable, inscription refusée | RG-CHAL-03 | M2 |
+| REC-S5 | Alex rejoint chl-002 (après LEFT, part-006), puis le quitte | Participation active selon le choix consigné dans `decisions.md`, puis LEFT | PROD §6.4, RG-CHAL-07 | M2 |
+| REC-S6 | Alex lit puis modifie goal-003 (Samira) en changeant l'identifiant dans l'URL ou la requête | 403 ou 404, aucune donnée de Samira renvoyée | ACC-GOAL-09 | M2 |
+| REC-S7 | Alex modifie les préférences d'un autre utilisateur ; envoie le thème `YOGA` | Refus dans les deux cas, pref-002 et pref-001 inchangées | ACC-PREF-05, 06 | M2 |
+| REC-S8 | Création d'objectif avec cible 0, -5, vide ; progression négative ; modification de goal-009 (CLOSED) | Refus avec message près du champ, rien d'enregistré | ACC-GOAL-04, RG-GOAL-07, 08 | M2 |
+| REC-S9 | Léa crée un défi sans titre, avec cible 0, avec fin avant début, avec statut `ARCHIVED` ; puis tente de modifier chl-004 (CLOSED) | Refus champ par champ, rien d'enregistré ; chl-004 consultable mais non modifiable | ACC-ADM-05, L1 A7 | M4 |
+| REC-S10 | Jeton expiré (ou supprimé) pendant la navigation | Retour à la connexion avec un message, sans erreur technique | H7 de L1 | M3 |
+| REC-S11 | Revue des journaux serveur (local et Vercel) après une campagne complète | Aucun mot de passe, aucun jeton, aucune donnée de bien-être individuelle | ACC-SEC-02, condition bloquante | M4 |
+| REC-S12 | Contenus (si le SHOULD est fait) : Léa crée un contenu FICHE en DRAFT | Visible dans l'admin, absent côté utilisateur tant qu'il n'est pas PUBLISHED | ACC-ADM-07, RG-ADM-05 | M4 |
 
-Critique = empêche un scénario REC ou viole la sécurité (§4.1) ou la confidentialité (§4.5).
+## 4. Anomalies
 
-## Écarts restants et limites
+| ID | Scénario | Description | Critique ? | Statut | Correctif (PR / commit) |
+|---|---|---|---|---|---|
+| ANO-01 | | | | Ouverte | |
 
-<!-- À remplir en fin de projet -->
+Statuts : Ouverte → Corrigée → Vérifiée (scénario rejoué OK). Toute anomalie critique doit être **Vérifiée** avant la revue de version.
+
+## 5. Couverture des critères d'acceptation
+
+| Zone | Critères | Scénarios |
+|---|---|---|
+| Général | ACC-GEN-01 à 07 | Toute la campagne (lancement depuis le README) ; GEN-06 : REC-02 à 04, S2 ; GEN-07 : REC-10, 11 |
+| Simulateur | ACC-AUTH-01 à 09 | REC-01 à 05, S1 |
+| Intégration auth | ACC-AUTH-10 à 16 | REC-01, 04, 11, 12, S2 ; AUTH-10 et 11 : revue de code (§6) |
+| Préférences | ACC-PREF-01 à 06 | REC-06, S7 |
+| Objectifs | ACC-GOAL-01 à 09 | REC-07, S6, S8 |
+| Défis | ACC-CHAL-01 à 08 | REC-08, 09, 10, S3 à S5 |
+| Progression | ACC-PROG-01 à 05 | REC-10 |
+| Administration | ACC-ADM-01 à 07 | REC-11 à 13, S9, S12 |
+| Sécurité et qualité | ACC-SEC-01 à 07, ACC-QUAL-01 à 03 | REC-02 à 05, 12, S2, S11 ; revue de code (§6) |
+
+## 6. Vérifications par revue de code
+
+Certains critères ne se voient pas à l'écran ; ils sont vérifiés une fois, sur le commit testé :
+
+- [ ] Aucun secret dans le dépôt : `git grep -nE "service_role|eyJ|sk_|password\s*[:=]"` ne trouve que des exemples ou les mots de passe de démonstration (ACC-SEC-01).
+- [ ] Un seul module appelle le service d'authentification, via `AUTH_SERVICE_URL` (ACC-AUTH-10, 11, ACC-QUAL-02).
+- [ ] Le code de PULSE ne lit jamais les tables du simulateur (`users`, `sessions`, `app_settings`) (ACC-AUTH-10, condition bloquante).
+- [ ] Code de PULSE et code du simulateur dans des dossiers distincts (ACC-QUAL-01).
+- [ ] Chaque route admin appelle `requireRole('FUNCTIONAL_ADMIN')` côté serveur (ACC-SEC-04).
+
+## 7. Écarts restants et limites
+
+<!-- À remplir en fin de campagne : écarts acceptés (non critiques), limites connues de V1, renvoi vers L7. -->

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette PULSE V1 – planche</title>
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+  body { margin: 0; font-family: var(--font); background: #E9EEF1; color: var(--text); }
+  header { background: var(--brand-navy); color: #fff; padding: 20px 32px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; }
+  header a { color: #BFEDE9; font-weight: 600; font-size: 14px; }
+  header p { margin: 0; font-size: 13px; opacity: .85; }
+  .screen { padding: 32px; border-bottom: 1px solid #D3DCE2; }
+  .screen h2 { margin: 0 0 4px; font-size: 18px; }
+  .screen > p { margin: 0 0 16px; color: var(--text-muted); font-size: 14px; }
+  .frames { display: flex; gap: 32px; align-items: flex-start; overflow-x: auto; padding-bottom: 8px; }
+  .frame { flex: none; }
+  .frame span { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+  .viewport { overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 6px 24px rgba(14,43,60,.12); border: 1px solid #CBD6DD; }
+  .viewport iframe { border: 0; transform-origin: 0 0; display: block; }
+  /* Échelle d'affichage : ordinateur 1440 → 50 %, tablette 768 → 50 %, téléphone 390 → 65 % */
+  .d .viewport { width: 720px; height: 500px; } .d iframe { width: 1440px; height: 1000px; transform: scale(.5); }
+  .t .viewport { width: 384px; height: 512px; } .t iframe { width: 768px; height: 1024px; transform: scale(.5); }
+  .m .viewport { width: 254px; height: 549px; border-radius: 24px; } .m iframe { width: 390px; height: 844px; transform: scale(.65); }
+</style>
+</head>
+<body>
+<header>
+  <h1>PULSE V1 · Maquette responsive</h1>
+  <p>Ordinateur 1440 · Tablette 768 · Smartphone 390 · Données HAC-DATA-001 uniquement</p>
+  <a href="charte.html">→ Charte graphique</a>
+  <a href="donnees.html">→ Données par page</a>
+</header>
+
+<!-- Chaque section : le même écran à 3 tailles (vraies media queries, pas des dessins séparés) -->
+<section class="screen"><h2>P1 · Connexion</h2><p>Écran d’entrée. Rappel de confidentialité visible avant même la connexion.</p>
+  <div class="frames">
+    <div class="frame d"><span>Ordinateur</span><div class="viewport"><iframe src="login.html" title="Connexion – ordinateur" ></iframe></div></div>
+    <div class="frame t"><span>Tablette</span><div class="viewport"><iframe src="login.html" title="Connexion – tablette" ></iframe></div></div>
+    <div class="frame m"><span>Smartphone</span><div class="viewport"><iframe src="login.html" title="Connexion – smartphone" ></iframe></div></div>
+  </div></section>
+
+<section class="screen"><h2>Mon espace · Tableau de bord</h2><p>Point d’entrée USER : 4 accès rapides, objectifs en cours, défi en cours.</p>
+  <div class="frames">
+    <div class="frame d"><span>Ordinateur</span><div class="viewport"><iframe src="dashboard.html" title="Tableau de bord – ordinateur" ></iframe></div></div>
+    <div class="frame t"><span>Tablette</span><div class="viewport"><iframe src="dashboard.html" title="Tableau de bord – tablette" ></iframe></div></div>
+    <div class="frame m"><span>Smartphone</span><div class="viewport"><iframe src="dashboard.html" title="Tableau de bord – smartphone" ></iframe></div></div>
+  </div></section>
+
+<section class="screen"><h2>P2 · Préférences</h2><p>Profil et préférences de pref-001, retour visible après enregistrement.</p>
+  <div class="frames">
+    <div class="frame d"><span>Ordinateur</span><div class="viewport"><iframe src="preferences.html" title="Préférences – ordinateur" ></iframe></div></div>
+    <div class="frame t"><span>Tablette</span><div class="viewport"><iframe src="preferences.html" title="Préférences – tablette" ></iframe></div></div>
+    <div class="frame m"><span>Smartphone</span><div class="viewport"><iframe src="preferences.html" title="Préférences – smartphone" ></iframe></div></div>
+  </div></section>
+
+<section class="screen"><h2>P3 · Objectifs</h2><p>Liste avec actions selon l’état et formulaire avec erreur au plus près du champ (cible ≤ 0).</p>
+  <div class="frames">
+    <div class="frame d"><span>Ordinateur</span><div class="viewport"><iframe src="objectifs.html" title="Objectifs – ordinateur" ></iframe></div></div>
+    <div class="frame t"><span>Tablette</span><div class="viewport"><iframe src="objectifs.html" title="Objectifs – tablette" ></iframe></div></div>
+    <div class="frame m"><span>Smartphone</span><div class="viewport"><iframe src="objectifs.html" title="Objectifs – smartphone" ></iframe></div></div>
+  </div></section>
+
+<section class="screen"><h2>P4 · Défis</h2><p>Les 6 défis vus par Alex : participe (chl-001), a quitté (chl-002), à rejoindre (chl-005), à venir, terminé.</p>
+  <div class="frames">
+    <div class="frame d"><span>Ordinateur</span><div class="viewport"><iframe src="defis.html" title="Défis – ordinateur" ></iframe></div></div>
+    <div class="frame t"><span>Tablette</span><div class="viewport"><iframe src="defis.html" title="Défis – tablette" ></iframe></div></div>
+    <div class="frame m"><span>Smartphone</span><div class="viewport"><iframe src="defis.html" title="Défis – smartphone" ></iframe></div></div>
+  </div></section>
+
+<section class="screen"><h2>P5 · Progression</h2><p>Synthèse non comparative et états vides utiles (check-ins et hydratation absents pour Alex).</p>
+  <div class="frames">
+    <div class="frame d"><span>Ordinateur</span><div class="viewport"><iframe src="progression.html" title="Progression – ordinateur" ></iframe></div></div>
+    <div class="frame t"><span>Tablette</span><div class="viewport"><iframe src="progression.html" title="Progression – tablette" ></iframe></div></div>
+    <div class="frame m"><span>Smartphone</span><div class="viewport"><iframe src="progression.html" title="Progression – smartphone" ></iframe></div></div>
+  </div></section>
+
+<section class="screen"><h2>P6 · Administration (FUNCTIONAL_ADMIN)</h2><p>Tableau des défis (cartes sur mobile) et formulaire de création avec contrôle de cohérence des dates.</p>
+  <div class="frames">
+    <div class="frame d"><span>Ordinateur</span><div class="viewport"><iframe src="admin.html" title="Admin – ordinateur" ></iframe></div></div>
+    <div class="frame t"><span>Tablette</span><div class="viewport"><iframe src="admin.html" title="Admin – tablette" ></iframe></div></div>
+    <div class="frame m"><span>Smartphone</span><div class="viewport"><iframe src="admin.html" title="Admin – smartphone" ></iframe></div></div>
+  </div></section>
+
+<section class="screen"><h2>États d’interface</h2><p>Erreurs d’authentification 400/401/403/503, session expirée, refus métier, états vides, accès refusé, chargement.</p>
+  <div class="frames">
+    <div class="frame d"><span>Ordinateur</span><div class="viewport"><iframe src="etats.html" title="États – ordinateur" ></iframe></div></div>
+    <div class="frame t"><span>Tablette</span><div class="viewport"><iframe src="etats.html" title="États – tablette" ></iframe></div></div>
+    <div class="frame m"><span>Smartphone</span><div class="viewport"><iframe src="etats.html" title="États – smartphone" ></iframe></div></div>
+  </div></section>
+</body>
+</html>

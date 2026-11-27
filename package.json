@@ -1,21 +1,26 @@
 {
   "name": "mspr1-pulse-v1",
   "private": true,
+  "type": "module",
   "version": "0.1.0",
   "description": "PULSE V1 - Coach & Challenges (MSPR TPRE501)",
-  "workspaces": [
-    "simulator",
-    "pulse/backend",
-    "pulse/frontend"
-  ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "sim": "npm run dev -w simulator",
-    "backend": "npm run dev -w pulse/backend",
-    "frontend": "npm run dev -w pulse/frontend",
-    "test": "npm run test --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test",
+    "db:seed": "node --env-file=.env.local scripts/seed.mjs",
+    "auth:503": "node --env-file=.env.local scripts/toggle-503.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "bcryptjs": "^2.4.3",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1"
   }
 }

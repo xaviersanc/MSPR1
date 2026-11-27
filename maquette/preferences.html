@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes préférences – PULSE</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="brand" href="dashboard.html">PULSE<small>HealthAI Coach</small></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="dashboard.html">Mon espace</a>
+    <a href="objectifs.html">Objectifs</a>
+    <a href="defis.html">Défis</a>
+    <a href="progression.html">Progression</a>
+    <a href="preferences.html" aria-current="page">Préférences</a>
+  </nav>
+  <div class="user"><span class="avatar" aria-hidden="true">AM</span><span class="user__name">Alex Martin</span><a class="logout" href="login.html">Déconnexion</a></div>
+</div></header>
+
+<main class="main" id="contenu">
+  <div class="page-head">
+    <div><h1>Mes préférences</h1><p>Ces paramètres personnalisent votre expérience PULSE.</p></div>
+  </div>
+
+  <div class="alert alert--success" role="status" style="margin-bottom:24px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+    <div><strong>Préférences enregistrées</strong>Vos rappels arriveront désormais le matin, chaque jour.</div>
+  </div>
+
+  <div class="split">
+      <section class="card card--blue stack" aria-labelledby="t-profil">
+        <h2 id="t-profil" style="color:var(--blue-strong)">Mon profil</h2>
+        <p style="font-size:1.25rem;font-weight:700">Alex Martin</p>
+        <dl class="dl">
+          <div><dt>Thème prioritaire</dt><dd>Activité</dd></div>
+          <div><dt>Notifications</dt><dd>Activées</dd></div>
+          <div><dt>Rappel</dt><dd>Quotidien · le matin</dd></div>
+          <div><dt>Participation aux défis</dt><dd>Oui</dd></div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="t-edit">
+        <h2 id="t-edit" class="sr-only">Modifier mes préférences</h2>
+        <form method="post" novalidate>
+          <div class="field">
+            <label for="p-theme">Thème prioritaire</label>
+            <select class="select" id="p-theme">
+              <option selected value="ACTIVITE">Activité</option><option value="SOMMEIL">Sommeil</option><option value="HYDRATATION">Hydratation</option><option value="STRESS">Stress</option><option value="NUTRITION">Nutrition</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-freq">Fréquence de rappel</label>
+            <select class="select" id="p-freq">
+              <option selected value="QUOTIDIEN">Quotidien</option><option value="HEBDOMADAIRE">Hebdomadaire</option><option value="AUCUN">Aucun rappel</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-moment">Moment préféré</label>
+            <select class="select" id="p-moment">
+              <option selected value="MATIN">Matin</option><option value="MIDI">Midi</option><option value="SOIR">Soir</option>
+            </select>
+          </div>
+          <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:8px">
+            <label class="switch" for="p-notif"><span>Notifications</span><input type="checkbox" id="p-notif" role="switch" checked></label>
+            <label class="switch" for="p-chal"><span>Participer aux défis</span><input type="checkbox" id="p-chal" role="switch" checked></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary btn--block" type="submit">Enregistrer les modifications</button>
+          </div>
+        </form>
+      </section>
+  </div>
+</main>
+
+<p class="privacy-foot">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+  Vos données restent personnelles : votre employeur n’y a pas accès.
+</p>
+
+<nav class="tabbar" aria-label="Navigation mobile">
+  <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="objectifs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Objectifs</a>
+  <a href="defis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V4h12l-2 4 2 4H5"/></svg>Défis</a>
+  <a href="progression.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg>Progression</a>
+  <a href="preferences.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</a>
+</nav>
+</body>
+</html>

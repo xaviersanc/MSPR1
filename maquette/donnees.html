@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Données nécessaires par page – PULSE V1</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/ui.css">
+<style>
+  .doc { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+  .doc-head { display: flex; gap: 24px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .doc-head h1 { font-size: 2rem; margin-top: 6px; }
+  .doc-head .meta { display: grid; gap: 4px; font-size: var(--fs-sm); color: var(--text-muted); margin-top: 12px; }
+  .doc-head .meta b { color: var(--text); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; }
+  .toc a { font-size: var(--fs-sm); text-decoration: none; padding: 6px 12px; border-radius: var(--radius-pill); background: #fff; border: 1px solid var(--border); color: var(--text); }
+  .toc a:hover { border-color: var(--brand-teal); color: var(--brand-teal-strong); }
+  .page { margin-top: 48px; scroll-margin-top: 16px; }
+  .page-title { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .num { width: 32px; height: 32px; border-radius: 50%; background: var(--brand-navy); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; flex: none; }
+  .page-title h2 { font-size: 1.5rem; }
+  .page > .lead { color: var(--text-muted); margin: 0 0 20px 44px; }
+  .intro-grid { display: grid; gap: 20px; }
+  .shot { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { font-size: var(--fs-xs); color: var(--text-muted); padding: 8px 12px; border-top: 1px solid var(--border); }
+  h3.sub { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin: 24px 0 10px; }
+  .t td:first-child { font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 600; color: var(--brand-navy); white-space: nowrap; }
+  .t td { vertical-align: top; }
+  .t.lab td:first-child { font-family: var(--font); font-size: 14px; color: var(--text); }
+  .vals code, code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; white-space: nowrap; display: inline-block; margin: 1px 0; }
+  .mode { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); white-space: nowrap; }
+  .m-aff  { color: var(--blue-strong); background: var(--blue-bg); }
+  .m-sai  { color: var(--brand-teal-strong); background: var(--teal-bg); }
+  .m-calc { color: var(--grey-strong); background: var(--grey-bg); }
+  .m-auto { color: var(--orange-strong); background: var(--orange-bg); }
+  .req-yes { color: var(--red-strong); font-weight: 700; }
+  .ex { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--brand-teal); border-radius: var(--radius-md); padding: 16px 20px; }
+  .ex h4 { margin: 0 0 10px; font-size: var(--fs-md); display: flex; gap: 8px; align-items: center; }
+  .ex h4 span { font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); }
+  .ex .table-wrap { border: 0; border-radius: 0; }
+  .ex table { font-size: 13px; }
+  .ex th { background: var(--teal-bg); }
+  .ex td { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  .ex td.txt { font-family: var(--font); font-size: 13px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-size: var(--fs-sm); font-weight: 700; color: var(--brand-teal-strong); }
+  pre { background: var(--brand-navy); color: #E6F1F5; padding: 16px; border-radius: var(--radius-sm); overflow-x: auto; font-size: 12.5px; line-height: 1.55; margin: 10px 0 0; }
+  .rule { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-sm); margin-top: 12px; color: var(--text); }
+  .rule svg { flex: none; width: 18px; height: 18px; color: var(--brand-teal-strong); margin-top: 2px; }
+  .na { color: var(--text-muted); }
+  @media (min-width: 900px) { .intro-grid { grid-template-columns: 360px 1fr; align-items: start; } }
+  @media print {
+    body { background: #fff; } .toc { display: none; } details { display: block; } details > summary { display: none; }
+    .page { break-inside: avoid-page; } .shot, .card, .ex { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- ===================== EN-TÊTE ===================== -->
+  <header class="doc-head">
+    <div>
+      <p class="cat">PULSE V1 · Coach &amp; Challenges · Maquette M3</p>
+      <h1>Données nécessaires par page</h1>
+      <div class="meta">
+        <span><b>Pour</b> : la personne qui conçoit la base de données</span>
+        <span><b>Par</b> : M3, maquette UI/UX</span>
+        <span><b>Sources</b> : maquette validée, HAC-DATA-001 (noms des champs et exemples), HAC-PROD-001 §6 (règles)</span>
+      </div>
+    </div>
+    <img src="assets/logo-healthai-coach.png" alt="HealthAI Coach" width="140">
+  </header>
+
+  <div class="grid grid-3" style="margin-top:24px">
+    <div class="card"><h3>Ce que c'est</h3><p class="small muted">Pour chaque page, la liste des données que la page affiche ou fait saisir, avec leurs règles et un exemple réel tiré de HAC-DATA-001.</p></div>
+    <div class="card"><h3>Ce que ce n'est pas</h3><p class="small muted">Un modèle de base. Les tables, les colonnes et les clés restent au choix de la personne en charge de la base.</p></div>
+    <div class="card"><h3>Règle commune</h3><p class="small muted">L'identifiant de l'utilisateur n'est <strong>jamais saisi</strong> dans une page : il vient toujours de la session de la personne connectée.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="row" style="gap:20px">
+      <strong class="small">Légende</strong>
+      <span class="row" style="gap:6px"><span class="mode m-aff">Affiché</span><span class="small muted">lu et montré</span></span>
+      <span class="row" style="gap:6px"><span class="mode m-sai">Saisi</span><span class="small muted">l'utilisateur l'écrit, à enregistrer</span></span>
+      <span class="row" style="gap:6px"><span class="mode m-calc">Calculé</span><span class="small muted">déduit, rien à stocker</span></span>
+      <span class="row" style="gap:6px"><span class="mode m-auto">Automatique</span><span class="small muted">fixé par l'application</span></span>
+      <span class="row" style="gap:6px"><span class="req-yes">*</span><span class="small muted">obligatoire</span></span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Sommaire">
+    <a href="#p1">1 · Connexion</a><a href="#p2">2 · En-tête</a><a href="#p3">3 · Mon espace</a><a href="#p4">4 · Préférences</a>
+    <a href="#p5">5 · Objectifs</a><a href="#p6">6 · Défis</a><a href="#p7">7 · Progression</a><a href="#p8">8 · Administration</a>
+    <a href="#listes">Listes de valeurs</a><a href="#questions">Questions</a>
+  </nav>
+
+  <!-- ===================== 1. CONNEXION ===================== -->
+  <section class="page" id="p1">
+    <div class="page-title"><span class="num">1</span><h2>Connexion</h2></div>
+    <p class="lead">La personne saisit ses identifiants. La vérification passe par le service d'authentification (HAC-API-001).</p>
+    <div class="intro-grid">
+      <figure class="shot" style="margin:0"><img src="assets/apercu-login.png" alt="Aperçu de la page Connexion"><figcaption>login.html</figcaption></figure>
+      <div class="table-wrap"><table class="t">
+        <thead><tr><th>Donnée</th><th>Mode</th><th>Type</th><th>Règles</th></tr></thead>
+        <tbody>
+          <tr><td>email <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>texte (e-mail)</td><td>Non vide</td></tr>
+          <tr><td>password <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>texte</td><td>Non vide. Jamais affiché, renvoyé ni journalisé</td></tr>
+          <tr><td>userId</td><td><span class="mode m-aff">Reçu</span></td><td>texte</td><td>Identité de la personne connectée</td></tr>
+          <tr><td>displayName</td><td><span class="mode m-aff">Reçu</span></td><td>texte</td><td>Nom affiché</td></tr>
+          <tr><td>role</td><td><span class="mode m-aff">Reçu</span></td><td>liste</td><td class="vals"><code>USER</code> <code>FUNCTIONAL_ADMIN</code></td></tr>
+          <tr><td>accountStatus</td><td><span class="mode m-aff">Reçu</span></td><td>liste</td><td class="vals"><code>ACTIVE</code> <code>DISABLED</code></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="ex" style="margin-top:16px">
+      <h4>Exemple <span>Alex Martin se connecte</span></h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>userId</th><th>email</th><th>displayName</th><th>role</th><th>accountStatus</th></tr></thead>
+        <tbody><tr><td>usr-10027</td><td>alex.martin@demo.healthaicoach.fr</td><td class="txt">Alex Martin</td><td>USER</td><td>ACTIVE</td></tr></tbody>
+      </table></div>
+      <p class="xs muted" style="margin-top:8px">Le mot de passe n'apparaît dans aucun exemple : seuls les mots de passe de démonstration de HAC-DATA-001 sont utilisés.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 2. EN-TÊTE ===================== -->
+  <section class="page" id="p2">
+    <div class="page-title"><span class="num">2</span><h2>En-tête (toutes les pages connectées)</h2></div>
+    <p class="lead">La barre du haut affiche la personne connectée et adapte le menu à son rôle.</p>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>Donnée</th><th>Mode</th><th>Type</th><th>Exemple</th><th>Remarque</th></tr></thead>
+      <tbody>
+        <tr><td>displayName</td><td><span class="mode m-aff">Affiché</span></td><td>texte</td><td>Alex Martin</td><td>—</td></tr>
+        <tr><td>initiales</td><td><span class="mode m-calc">Calculé</span></td><td>texte</td><td>AM</td><td>Tirées de displayName</td></tr>
+        <tr><td>role</td><td><span class="mode m-aff">Affiché</span></td><td>liste</td><td>USER</td><td>Décide si l'accès Administration apparaît</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ===================== 3. MON ESPACE ===================== -->
+  <section class="page" id="p3">
+    <div class="page-title"><span class="num">3</span><h2>Mon espace (tableau de bord)</h2></div>
+    <p class="lead">Aucune donnée propre : la page résume les données des pages 4 à 7.</p>
+    <div class="intro-grid">
+      <figure class="shot" style="margin:0"><img src="assets/apercu-dashboard.png" alt="Aperçu du tableau de bord"><figcaption>dashboard.html</figcaption></figure>
+      <div class="table-wrap"><table class="t lab">
+        <thead><tr><th>Case</th><th>Mode</th><th>Origine</th></tr></thead>
+        <tbody>
+          <tr><td>Objectifs actifs</td><td><span class="mode m-calc">Calculé</span></td><td>Nombre d'objectifs au statut <code>ACTIVE</code></td></tr>
+          <tr><td>Participations</td><td><span class="mode m-calc">Calculé</span></td><td>Nombre de participations au statut <code>ACTIVE</code></td></tr>
+          <tr><td>Jours de suivi</td><td><span class="mode m-aff">Affiché</span></td><td>Indicateur <code>STREAK_DAYS</code> (page 7)</td></tr>
+          <tr><td>Préférences</td><td><span class="mode m-aff">Affiché</span></td><td>themePrioritaire et momentPrefere (page 4)</td></tr>
+          <tr><td>Objectifs en cours</td><td><span class="mode m-aff">Affiché</span></td><td>label, currentValue, targetValue, unit (page 5)</td></tr>
+          <tr><td>Barre de progression</td><td><span class="mode m-calc">Calculé</span></td><td>currentValue ÷ targetValue, plafonné à 100 %</td></tr>
+          <tr><td>Défi en cours</td><td><span class="mode m-aff">Affiché</span></td><td>Défi et participation <code>ACTIVE</code> (page 6)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="ex" style="margin-top:16px">
+      <h4>Exemple <span>ce que voit Alex Martin</span></h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Case</th><th>Valeur</th><th>Vient de</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">Objectifs actifs</td><td>2</td><td>goal-001, goal-002</td></tr>
+          <tr><td class="txt">Participations</td><td>1</td><td>part-001 (chl-001)</td></tr>
+          <tr><td class="txt">Jours de suivi</td><td>4 jours</td><td>met-002</td></tr>
+          <tr><td class="txt">Préférences</td><td>ACTIVITE · MATIN</td><td>pref-001</td></tr>
+          <tr><td class="txt">Défi en cours</td><td>10 000 pas ensemble · 7800 pas</td><td>chl-001 + part-001</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. PRÉFÉRENCES ===================== -->
+  <section class="page" id="p4">
+    <div class="page-title"><span class="num">4</span><h2>Préférences</h2></div>
+    <p class="lead">Un seul jeu de préférences par utilisateur. Modifiable par la personne elle-même uniquement.</p>
+    <div class="intro-grid">
+      <figure class="shot" style="margin:0"><img src="assets/apercu-preferences.png" alt="Aperçu de la page Préférences"><figcaption>preferences.html</figcaption></figure>
+      <div class="table-wrap"><table class="t">
+        <thead><tr><th>Donnée</th><th>Mode</th><th>Type</th><th>Valeurs autorisées</th></tr></thead>
+        <tbody>
+          <tr><td>themePrioritaire <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>liste</td><td class="vals"><code>ACTIVITE</code> <code>SOMMEIL</code> <code>HYDRATATION</code> <code>STRESS</code> <code>NUTRITION</code></td></tr>
+          <tr><td>frequenceRappel <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>liste</td><td class="vals"><code>QUOTIDIEN</code> <code>HEBDOMADAIRE</code> <code>AUCUN</code></td></tr>
+          <tr><td>momentPrefere <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>liste</td><td class="vals"><code>MATIN</code> <code>MIDI</code> <code>SOIR</code></td></tr>
+          <tr><td>notifications <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>oui / non</td><td>—</td></tr>
+          <tr><td>participationDefis <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>oui / non</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Toute autre valeur est refusée. Une modification reste visible après rafraîchissement de la page.</p>
+    <div class="ex" style="margin-top:16px">
+      <h4>Exemple <span>préférences d'Alex Martin (pref-001)</span></h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>preferenceId</th><th>userId</th><th>themePrioritaire</th><th>notifications</th><th>frequenceRappel</th><th>momentPrefere</th><th>participationDefis</th></tr></thead>
+        <tbody><tr><td>pref-001</td><td>usr-10027</td><td>ACTIVITE</td><td>true</td><td>QUOTIDIEN</td><td>MATIN</td><td>true</td></tr></tbody>
+      </table></div>
+      <details><summary>Voir au format JSON</summary>
+<pre>{
+  "preferenceId": "pref-001",
+  "userId": "usr-10027",
+  "themePrioritaire": "ACTIVITE",
+  "notifications": true,
+  "frequenceRappel": "QUOTIDIEN",
+  "momentPrefere": "MATIN",
+  "participationDefis": true
+}</pre></details>
+    </div>
+  </section>
+
+  <!-- ===================== 5. OBJECTIFS ===================== -->
+  <section class="page" id="p5">
+    <div class="page-title"><span class="num">5</span><h2>Objectifs</h2></div>
+    <p class="lead">Liste des objectifs de la personne connectée, formulaire de création ou de modification, actions selon l'état.</p>
+    <div class="intro-grid">
+      <figure class="shot" style="margin:0"><img src="assets/apercu-objectifs.png" alt="Aperçu de la page Objectifs"><figcaption>objectifs.html</figcaption></figure>
+      <div class="table-wrap"><table class="t">
+        <thead><tr><th>Donnée</th><th>Mode</th><th>Type</th><th>Règles</th></tr></thead>
+        <tbody>
+          <tr><td>goalId</td><td><span class="mode m-auto">Automatique</span></td><td>texte</td><td>Identifiant de l'objectif</td></tr>
+          <tr><td>label <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>texte</td><td>Non vide</td></tr>
+          <tr><td>category <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>liste</td><td>Les 5 catégories</td></tr>
+          <tr><td>targetValue <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>nombre décimal</td><td>Strictement supérieur à 0</td></tr>
+          <tr><td>currentValue</td><td><span class="mode m-sai">Saisi</span></td><td>nombre décimal</td><td>Jamais négatif. Vaut 0 à la création</td></tr>
+          <tr><td>unit <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>texte</td><td>Non vide (voir les unités proposées)</td></tr>
+          <tr><td>status</td><td><span class="mode m-auto">Automatique</span></td><td>liste</td><td class="vals"><code>ACTIVE</code> à la création, puis <code>SUSPENDED</code> / <code>CLOSED</code></td></tr>
+          <tr><td>startDate, endDate</td><td><span class="mode m-aff">Affiché</span></td><td>date</td><td>Facultatives. « jusqu'au … » est masqué si endDate est vide</td></tr>
+          <tr><td>pourcentage</td><td><span class="mode m-calc">Calculé</span></td><td>—</td><td>currentValue ÷ targetValue, plafonné à 100 %</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <h3 class="sub">Actions possibles</h3>
+    <div class="table-wrap"><table class="t lab">
+      <thead><tr><th>Bouton</th><th>Ce qui change</th><th>Autorisé si le statut est</th></tr></thead>
+      <tbody>
+        <tr><td>Mettre à jour</td><td>currentValue</td><td class="vals"><code>ACTIVE</code></td></tr>
+        <tr><td>Modifier</td><td>label, category, targetValue, unit</td><td class="vals"><code>ACTIVE</code></td></tr>
+        <tr><td>Suspendre</td><td>status → <code>SUSPENDED</code></td><td class="vals"><code>ACTIVE</code></td></tr>
+        <tr><td>Clôturer</td><td>status → <code>CLOSED</code></td><td class="vals"><code>ACTIVE</code> <code>SUSPENDED</code></td></tr>
+        <tr><td>—</td><td>Rien : consultation seule</td><td class="vals"><code>CLOSED</code></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="ex" style="margin-top:16px">
+      <h4>Exemple <span>objectifs d'Alex Martin</span></h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>goalId</th><th>category</th><th>label</th><th>targetValue</th><th>currentValue</th><th>unit</th><th>status</th><th>startDate</th><th>endDate</th></tr></thead>
+        <tbody>
+          <tr><td>goal-001</td><td>ACTIVITE</td><td class="txt">Atteindre 8000 pas par jour</td><td>8000</td><td>6250</td><td>pas/jour</td><td>ACTIVE</td><td>2026-01-05</td><td>2026-03-31</td></tr>
+          <tr><td>goal-002</td><td>SOMMEIL</td><td class="txt">Dormir au moins 7 h 30 par nuit</td><td>7.5</td><td>7.1</td><td>h/nuit</td><td>ACTIVE</td><td>2026-01-10</td><td>2026-03-15</td></tr>
+          <tr><td>goal-009</td><td>STRESS</td><td class="txt">Faire 10 minutes de respiration par jour</td><td>10</td><td>10</td><td>min/jour</td><td>CLOSED</td><td>2026-01-01</td><td>2026-01-31</td></tr>
+        </tbody>
+      </table></div>
+      <h4 style="margin-top:16px">Exemple <span>création depuis le formulaire</span></h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Saisi par l'utilisateur</th><th>Ajouté par l'application</th></tr></thead>
+        <tbody><tr><td>label = « Faire 30 minutes d'activité »<br>category = ACTIVITE<br>targetValue = 30<br>unit = min/jour</td><td>goalId = nouvel identifiant<br>userId = usr-10027 (session)<br>currentValue = 0<br>status = ACTIVE</td></tr></tbody>
+      </table></div>
+      <details><summary>Voir au format JSON</summary>
+<pre>{
+  "goalId": "goal-001",
+  "userId": "usr-10027",
+  "category": "ACTIVITE",
+  "label": "Atteindre 8000 pas par jour",
+  "targetValue": 8000,
+  "currentValue": 6250,
+  "unit": "pas/jour",
+  "status": "ACTIVE",
+  "startDate": "2026-01-05",
+  "endDate": "2026-03-31"
+}</pre></details>
+    </div>
+  </section>
+
+  <!-- ===================== 6. DÉFIS ===================== -->
+  <section class="page" id="p6">
+    <div class="page-title"><span class="num">6</span><h2>Défis</h2></div>
+    <p class="lead">Liste des défis collectifs avec, pour chacun, la situation de la personne connectée. Participation volontaire.</p>
+    <div class="intro-grid">
+      <figure class="shot" style="margin:0"><img src="assets/apercu-defis.png" alt="Aperçu de la page Défis"><figcaption>defis.html</figcaption></figure>
+      <div class="stack">
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Donnée du défi</th><th>Mode</th><th>Type</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td>challengeId</td><td><span class="mode m-auto">Automatique</span></td><td>texte</td><td>—</td></tr>
+            <tr><td>title</td><td><span class="mode m-aff">Affiché</span></td><td>texte</td><td>—</td></tr>
+            <tr><td>category</td><td><span class="mode m-aff">Affiché</span></td><td>liste</td><td>Les 5 catégories</td></tr>
+            <tr><td>description</td><td><span class="mode m-aff">Affiché</span></td><td>texte long</td><td>Panneau de détail</td></tr>
+            <tr><td>startDate, endDate</td><td><span class="mode m-aff">Affiché</span></td><td>date</td><td>Information seulement</td></tr>
+            <tr><td>targetValue, unit</td><td><span class="mode m-aff">Affiché</span></td><td>décimal, texte</td><td>« 5 portions/jour »</td></tr>
+            <tr><td>status</td><td><span class="mode m-aff">Affiché</span></td><td>liste</td><td class="vals"><code>OPEN</code> <code>UPCOMING</code> <code>CLOSED</code>. Le statut enregistré fait foi, <strong>pas les dates</strong></td></tr>
+          </tbody>
+        </table></div>
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Donnée de participation</th><th>Mode</th><th>Type</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td>participationId</td><td><span class="mode m-auto">Automatique</span></td><td>texte</td><td>—</td></tr>
+            <tr><td>status</td><td><span class="mode m-aff">Affiché</span></td><td>liste</td><td class="vals"><code>ACTIVE</code> <code>LEFT</code> <code>COMPLETED</code></td></tr>
+            <tr><td>progressValue</td><td><span class="mode m-aff">Affiché</span></td><td>nombre décimal</td><td>Jamais négatif</td></tr>
+            <tr><td>joinedAt</td><td><span class="mode m-auto">Automatique</span></td><td>date</td><td>Date de l'inscription</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Actions possibles</h3>
+    <div class="table-wrap"><table class="t lab">
+      <thead><tr><th>Bouton</th><th>Ce qui change</th><th>Autorisé quand</th></tr></thead>
+      <tbody>
+        <tr><td>Rejoindre</td><td>Nouvelle participation <code>ACTIVE</code></td><td>Défi <code>OPEN</code> et aucune participation <code>ACTIVE</code> déjà en cours</td></tr>
+        <tr><td>Rejoindre à nouveau</td><td>Participation <code>ACTIVE</code></td><td>Défi <code>OPEN</code> et dernière participation au statut <code>LEFT</code></td></tr>
+        <tr><td>Quitter</td><td>Participation → <code>LEFT</code></td><td>Participation <code>ACTIVE</code></td></tr>
+        <tr><td>Refus</td><td>Rien, un message s'affiche</td><td>Défi <code>UPCOMING</code> ou <code>CLOSED</code>, ou déjà inscrit</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="ex" style="margin-top:16px">
+      <h4>Exemple <span>les 6 défis vus par Alex Martin</span></h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>challengeId</th><th>title</th><th>category</th><th>status</th><th>période</th><th>cible</th><th>participation d'Alex</th><th>bouton affiché</th></tr></thead>
+        <tbody>
+          <tr><td>chl-001</td><td class="txt">10 000 pas ensemble</td><td>ACTIVITE</td><td>OPEN</td><td>2026-02-01 → 02-28</td><td>10000 pas/jour</td><td>part-001 · ACTIVE · 7800</td><td class="txt">Quitter</td></tr>
+          <tr><td>chl-002</td><td class="txt">Défi hydratation 7 jours</td><td>HYDRATATION</td><td>OPEN</td><td>2026-02-10 → 02-16</td><td>1.8 L/jour</td><td>part-006 · LEFT · 1.7</td><td class="txt">Rejoindre à nouveau</td></tr>
+          <tr><td>chl-003</td><td class="txt">Semaine sommeil régulier</td><td>SOMMEIL</td><td>UPCOMING</td><td>2026-03-02 → 03-08</td><td>7 h/nuit</td><td class="na">aucune</td><td class="txt na">aucun</td></tr>
+          <tr><td>chl-004</td><td class="txt">Pause respiration</td><td>STRESS</td><td>CLOSED</td><td>2026-01-12 → 01-18</td><td>2 séances/jour</td><td>part-007 · COMPLETED · 2</td><td class="txt na">aucun</td></tr>
+          <tr><td>chl-005</td><td class="txt">5 fruits et légumes</td><td>NUTRITION</td><td>OPEN</td><td>2026-02-15 → 02-28</td><td>5 portions/jour</td><td class="na">aucune</td><td class="txt">Rejoindre</td></tr>
+          <tr><td>chl-006</td><td class="txt">Bouger 30 minutes</td><td>ACTIVITE</td><td>UPCOMING</td><td>2026-03-15 → 03-21</td><td>30 min/jour</td><td class="na">aucune</td><td class="txt na">aucun</td></tr>
+        </tbody>
+      </table></div>
+      <details><summary>Voir au format JSON (chl-005 et une participation)</summary>
+<pre>{
+  "challengeId": "chl-005",
+  "title": "5 fruits et légumes",
+  "category": "NUTRITION",
+  "description": "Atteindre cinq portions de fruits et légumes par jour",
+  "startDate": "2026-02-15",
+  "endDate": "2026-02-28",
+  "targetValue": 5,
+  "unit": "portions/jour",
+  "status": "OPEN",
+  "createdBy": "adm-10001"
+}
+
+{
+  "participationId": "part-001",
+  "challengeId": "chl-001",
+  "userId": "usr-10027",
+  "joinedAt": "2026-02-01",
+  "progressValue": 7800,
+  "status": "ACTIVE"
+}</pre></details>
+    </div>
+  </section>
+
+  <!-- ===================== 7. PROGRESSION ===================== -->
+  <section class="page" id="p7">
+    <div class="page-title"><span class="num">7</span><h2>Progression</h2></div>
+    <p class="lead">Synthèse strictement personnelle, sans comparaison avec d'autres salariés.</p>
+    <div class="intro-grid">
+      <figure class="shot" style="margin:0"><img src="assets/apercu-progression.png" alt="Aperçu de la page Progression"><figcaption>progression.html</figcaption></figure>
+      <div class="table-wrap"><table class="t">
+        <thead><tr><th>Donnée d'un indicateur</th><th>Mode</th><th>Type</th><th>Remarque</th></tr></thead>
+        <tbody>
+          <tr><td>metricId</td><td><span class="mode m-auto">Automatique</span></td><td>texte</td><td>—</td></tr>
+          <tr><td>metricType</td><td><span class="mode m-aff">Affiché</span></td><td>liste</td><td class="vals"><code>WEEKLY_ACTIVE_DAYS</code> <code>STREAK_DAYS</code> <code>WELLBEING_CHECKINS</code> <code>CHALLENGES_ACTIVE</code> <code>GOALS_CLOSED</code> <code>HYDRATION_DAYS</code></td></tr>
+          <tr><td>label</td><td><span class="mode m-aff">Affiché</span></td><td>texte</td><td>« Série de suivi en cours »</td></tr>
+          <tr><td>value</td><td><span class="mode m-aff">Affiché</span></td><td>nombre</td><td>—</td></tr>
+          <tr><td>unit</td><td><span class="mode m-aff">Affiché</span></td><td>texte</td><td>jours, check-ins…</td></tr>
+          <tr><td>periodStart, periodEnd</td><td><span class="mode m-aff">Affiché</span></td><td>date</td><td>« Semaine du 9 au 15 février »</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Les cases « Objectifs actifs » et « Défis actifs » sont calculées (pages 5 et 6). Un indicateur absent donne un <strong>état vide</strong>, jamais une erreur.</p>
+    <div class="ex" style="margin-top:16px">
+      <h4>Exemple <span>indicateurs d'Alex Martin, semaine du 2026-02-09 au 2026-02-15</span></h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Case de la page</th><th>metricId</th><th>metricType</th><th>value</th><th>unit</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">Jours actifs</td><td>met-001</td><td>WEEKLY_ACTIVE_DAYS</td><td>5</td><td>jours</td></tr>
+          <tr><td class="txt">Série en cours</td><td>met-002</td><td>STREAK_DAYS</td><td>4</td><td>jours</td></tr>
+          <tr><td class="txt">Check-ins bien-être</td><td class="na">—</td><td>WELLBEING_CHECKINS</td><td class="txt na" colspan="2">absent → état vide</td></tr>
+          <tr><td class="txt">Jours d'hydratation</td><td class="na">—</td><td>HYDRATION_DAYS</td><td class="txt na" colspan="2">absent → état vide</td></tr>
+        </tbody>
+      </table></div>
+      <details><summary>Voir au format JSON</summary>
+<pre>{
+  "metricId": "met-002",
+  "userId": "usr-10027",
+  "periodStart": "2026-02-09",
+  "periodEnd": "2026-02-15",
+  "metricType": "STREAK_DAYS",
+  "label": "Série de suivi en cours",
+  "value": 4,
+  "unit": "jours"
+}</pre></details>
+    </div>
+  </section>
+
+  <!-- ===================== 8. ADMINISTRATION ===================== -->
+  <section class="page" id="p8">
+    <div class="page-title"><span class="num">8</span><h2>Administration</h2></div>
+    <p class="lead">Réservée au rôle <code>FUNCTIONAL_ADMIN</code>. Liste, création et modification des défis.</p>
+    <div class="intro-grid">
+      <figure class="shot" style="margin:0"><img src="assets/apercu-admin.png" alt="Aperçu de la page Administration"><figcaption>admin.html</figcaption></figure>
+      <div class="table-wrap"><table class="t">
+        <thead><tr><th>Donnée du formulaire</th><th>Mode</th><th>Type</th><th>Règles</th></tr></thead>
+        <tbody>
+          <tr><td>title <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>texte</td><td>Non vide</td></tr>
+          <tr><td>category <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>liste</td><td>Les 5 catégories</td></tr>
+          <tr><td>description <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>texte long</td><td>Non vide</td></tr>
+          <tr><td>startDate <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>date</td><td>—</td></tr>
+          <tr><td>endDate <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>date</td><td>Pas avant startDate</td></tr>
+          <tr><td>targetValue <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>nombre décimal</td><td>Supérieur à 0</td></tr>
+          <tr><td>unit <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>texte</td><td>Non vide</td></tr>
+          <tr><td>status <span class="req-yes">*</span></td><td><span class="mode m-sai">Saisi</span></td><td>liste</td><td class="vals"><code>OPEN</code> <code>UPCOMING</code> <code>CLOSED</code></td></tr>
+          <tr><td>createdBy</td><td><span class="mode m-auto">Automatique</span></td><td>texte</td><td>L'admin connecté (session)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="alert alert--error" role="note" style="margin-top:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+      <div><strong>Confidentialité</strong>Cette page n'a besoin d'<strong>aucune</strong> donnée personnelle des salariés : ni objectifs, ni préférences, ni progression, ni participations.</div>
+    </div>
+    <div class="ex" style="margin-top:16px">
+      <h4>Exemple <span>création d'un défi par Léa Bernard (adm-10001)</span></h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>title</th><th>category</th><th>startDate</th><th>endDate</th><th>targetValue</th><th>unit</th><th>status</th><th>createdBy</th></tr></thead>
+        <tbody><tr><td class="txt">Pause hydratation</td><td>HYDRATATION</td><td>2026-03-10</td><td>2026-03-16</td><td>1.5</td><td>L/jour</td><td>UPCOMING</td><td>adm-10001</td></tr></tbody>
+      </table></div>
+      <p class="xs muted" style="margin-top:8px">description : « Boire au moins 1,5 L d'eau par jour pendant la période du défi. » Exemple inventé pour la maquette, absent de HAC-DATA-001.</p>
+    </div>
+
+    <h3 class="sub">Contenus (onglet secondaire, SHOULD, pas encore maquetté)</h3>
+    <div class="ex">
+      <div class="table-wrap"><table>
+        <thead><tr><th>contentId</th><th>title</th><th>type</th><th>category</th><th>status</th><th>publishedAt</th><th>updatedAt</th><th>authorId</th></tr></thead>
+        <tbody>
+          <tr><td>cnt-002</td><td class="txt">3 exercices de respiration</td><td>FICHE</td><td>STRESS</td><td>PUBLISHED</td><td>2026-01-12</td><td>2026-01-20</td><td>adm-10001</td></tr>
+          <tr><td>cnt-004</td><td class="txt">Idées de petit-déjeuner équilibré</td><td>ARTICLE</td><td>NUTRITION</td><td>DRAFT</td><td class="na">—</td><td>2026-02-02</td><td>adm-10001</td></tr>
+        </tbody>
+      </table></div>
+      <p class="xs muted" style="margin-top:8px">Types : <code>ARTICLE</code> <code>FICHE</code> <code>CONSEIL</code>. Statuts : <code>DRAFT</code> <code>PUBLISHED</code>. Un brouillon n'est pas publié.</p>
+    </div>
+  </section>
+
+  <!-- ===================== LISTES ===================== -->
+  <section class="page" id="listes">
+    <div class="page-title"><span class="num">≡</span><h2>Listes de valeurs</h2></div>
+    <p class="lead">Les codes à enregistrer et le libellé que la maquette affiche.</p>
+    <div class="table-wrap"><table class="t lab">
+      <thead><tr><th>Liste</th><th>Codes</th><th>Affiché</th></tr></thead>
+      <tbody>
+        <tr><td>Catégorie</td><td class="vals"><code>ACTIVITE</code> <code>SOMMEIL</code> <code>HYDRATATION</code> <code>STRESS</code> <code>NUTRITION</code></td><td>Activité, Sommeil, Hydratation, Stress, Nutrition</td></tr>
+        <tr><td>Statut d'objectif</td><td class="vals"><code>ACTIVE</code> <code>SUSPENDED</code> <code>CLOSED</code></td><td>Actif, Suspendu, Clôturé</td></tr>
+        <tr><td>Statut de défi</td><td class="vals"><code>OPEN</code> <code>UPCOMING</code> <code>CLOSED</code></td><td>Ouvert, À venir, Terminé</td></tr>
+        <tr><td>Statut de participation</td><td class="vals"><code>ACTIVE</code> <code>LEFT</code> <code>COMPLETED</code></td><td>Vous participez, Quitté, Complété</td></tr>
+        <tr><td>Statut de contenu</td><td class="vals"><code>DRAFT</code> <code>PUBLISHED</code></td><td>Brouillon, Publié</td></tr>
+        <tr><td>Fréquence de rappel</td><td class="vals"><code>QUOTIDIEN</code> <code>HEBDOMADAIRE</code> <code>AUCUN</code></td><td>Quotidien, Hebdomadaire, Aucun rappel</td></tr>
+        <tr><td>Moment préféré</td><td class="vals"><code>MATIN</code> <code>MIDI</code> <code>SOIR</code></td><td>Matin, Midi, Soir</td></tr>
+        <tr><td>Rôle</td><td class="vals"><code>USER</code> <code>FUNCTIONAL_ADMIN</code></td><td>— , Admin fonctionnel</td></tr>
+        <tr><td>Unités proposées</td><td class="vals"><code>pas/jour</code> <code>min/jour</code> <code>min/semaine</code> <code>h/nuit</code> <code>L/jour</code> <code>séances/jour</code> <code>séances/semaine</code> <code>jours/semaine</code> <code>portions/jour</code></td><td>Telles quelles</td></tr>
+      </tbody>
+    </table></div>
+    <p class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>Les dates sont échangées au format ISO 8601 (<code>2026-02-15</code>). Les nombres peuvent être décimaux : <code>7.5</code>, <code>1.8</code>. Dans le classeur Excel, ils sont écrits avec une virgule.</p>
+  </section>
+
+  <!-- ===================== QUESTIONS ===================== -->
+  <section class="page" id="questions">
+    <div class="page-title"><span class="num">?</span><h2>Questions de la maquette</h2></div>
+    <p class="lead">Points où la page a besoin d'une réponse pour être finalisée.</p>
+    <div class="grid grid-3">
+      <div class="card"><p class="cat">Contenus</p><h3 style="margin-top:6px">Un texte pour le contenu ?</h3><p class="small muted" style="margin-top:6px">HAC-DATA-001 ne prévoit pas de champ pour le corps d'un article. Sans ce champ, le formulaire « créer un contenu » n'aurait qu'un titre.</p></div>
+      <div class="card"><p class="cat">Objectifs</p><h3 style="margin-top:6px">Une échéance à la création ?</h3><p class="small muted" style="margin-top:6px">Le formulaire ne demande pas d'endDate. Faut-il ajouter un champ « Échéance » facultatif ?</p></div>
+      <div class="card"><p class="cat">Listes</p><h3 style="margin-top:6px">Quel ordre d'affichage ?</h3><p class="small muted" style="margin-top:6px">Objectifs et défis : par date de création, par statut ou par titre ?</p></div>
+    </div>
+  </section>
+
+  <p class="xs muted" style="margin-top:48px;text-align:center">Données 100 % fictives issues de HAC-DATA-001 · PULSE V1 · Maquette M3</p>
+</div>
+</body>
+</html>

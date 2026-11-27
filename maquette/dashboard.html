@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon espace – PULSE</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="brand" href="dashboard.html">PULSE<small>HealthAI Coach</small></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="dashboard.html" aria-current="page">Mon espace</a>
+    <a href="objectifs.html">Objectifs</a>
+    <a href="defis.html">Défis</a>
+    <a href="progression.html">Progression</a>
+    <a href="preferences.html">Préférences</a>
+  </nav>
+  <div class="user"><span class="avatar" aria-hidden="true">AM</span><span class="user__name">Alex Martin</span><a class="logout" href="login.html">Déconnexion</a></div>
+</div></header>
+
+<main class="main" id="contenu">
+  <div class="page-head">
+    <div><h1>Bonjour Alex</h1><p>Voici un aperçu de votre espace personnel.</p></div>
+  </div>
+
+  <div class="grid grid-4">
+    <a class="card card--blue" href="objectifs.html">
+      <h3>Objectifs</h3>
+      <p class="kpi kpi--blue">2 actifs</p>
+      <span class="card-link" style="color:var(--blue-strong)">Voir mes objectifs →</span>
+    </a>
+    <a class="card card--teal" href="defis.html">
+      <h3>Défis</h3>
+      <p class="kpi kpi--teal">1 participation</p>
+      <span class="card-link">Découvrir les défis →</span>
+    </a>
+    <a class="card card--green" href="progression.html">
+      <h3>Progression</h3>
+      <p class="kpi kpi--green">4 jours de suivi</p>
+      <span class="card-link" style="color:var(--green-strong)">Voir ma progression →</span>
+    </a>
+    <a class="card card--navy" href="preferences.html">
+      <h3>Préférences</h3>
+      <p class="kpi kpi--navy" style="font-size:1.125rem">Activité · rappels le matin</p>
+      <span class="card-link" style="color:var(--blue-strong)">Modifier mes préférences →</span>
+    </a>
+  </div>
+
+  <div class="split" style="margin-top:24px">
+    <section class="card stack" aria-labelledby="t-goals">
+      <div class="row between"><h2 id="t-goals">Mes objectifs en cours</h2><a class="small" href="objectifs.html">Tout voir</a></div>
+      <div class="stack-sm">
+        <div class="progress-meta"><strong>Atteindre 8 000 pas par jour</strong><span>6 250 / 8 000</span></div>
+        <div class="progress" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Atteindre 8 000 pas par jour"><span style="width:78%"></span></div>
+      </div>
+      <div class="stack-sm">
+        <div class="progress-meta"><strong>Dormir au moins 7 h 30 par nuit</strong><span>7,1 / 7,5 h</span></div>
+        <div class="progress progress--teal" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Dormir au moins 7 h 30 par nuit"><span style="width:95%"></span></div>
+      </div>
+    </section>
+    <section class="card stack" aria-labelledby="t-chal">
+      <div class="row between"><h2 id="t-chal">Mon défi en cours</h2><span class="badge badge--open">Ouvert</span></div>
+      <div>
+        <p style="font-weight:700">10 000 pas ensemble</p>
+        <p class="cat">Activité · 1 → 28 févr. 2026</p>
+      </div>
+      <p class="kpi kpi--teal" style="font-size:1.25rem">7 800 pas</p>
+      <p class="xs muted">Votre progression personnelle. Aucun classement entre salariés.</p>
+    </section>
+  </div>
+</main>
+
+<p class="privacy-foot">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+  Vos données restent personnelles : votre employeur n’y a pas accès.
+</p>
+
+<nav class="tabbar" aria-label="Navigation mobile">
+  <a href="dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="objectifs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Objectifs</a>
+  <a href="defis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V4h12l-2 4 2 4H5"/></svg>Défis</a>
+  <a href="progression.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg>Progression</a>
+  <a href="preferences.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</a>
+</nav>
+</body>
+</html>
