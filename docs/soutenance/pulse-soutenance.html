@@ -1,0 +1,2427 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="TOOLS/deck.mjs">
+<meta name="deck-duration" content="20">
+<meta name="deck-template" content="a89a588be5">
+<title>PULSE V1 — Revue de version</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link id="deck-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&amp;display=swap">
+<!-- Thème du deck : seul bloc à retoucher pour changer l'allure (ou touche T dans la page). -->
+<style id="deck-theme">
+:root {
+  --accent: #177C75;
+  --dark: #0E2B3C;
+  --light: #F8FBFC;
+  --light-2: #EEF8F7;
+  --font-heading: "Noto Sans";
+  --font-body: "Noto Sans";
+}
+</style>
+<style>
+  :root {
+    /* Tout le reste dérive des six réglages du thème. */
+    --dark-2: color-mix(in srgb, var(--dark) 86%, #FFFFFF);
+    --accent-light: color-mix(in srgb, var(--accent) 62%, #FFFFFF);
+    --accent-deep: color-mix(in srgb, var(--accent) 80%, #000000);
+    --accent-tint: color-mix(in srgb, var(--accent) 14%, #FFFFFF);
+    --white: color-mix(in srgb, var(--light) 30%, #FFFFFF);
+    --line: color-mix(in srgb, var(--dark) 14%, var(--light));
+    --ink-2: color-mix(in srgb, var(--dark) 80%, var(--light));
+    --ink-3: color-mix(in srgb, var(--dark) 70%, var(--light));
+    --mist: color-mix(in srgb, var(--light) 78%, var(--dark));
+    --ok-tint: color-mix(in srgb, #2E7D4F 14%, #FFFFFF);
+    --serif: var(--font-heading), Georgia, serif;
+    --sans: var(--font-body), Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0E151D; overflow: hidden; font-family: var(--sans); }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; gap: 48px; padding: 128px 128px 160px; background: var(--light); color: var(--dark); font-family: var(--sans); }
+  .slide.on { display: flex; }
+  .slide.alt { background: var(--light-2); }
+  .slide.dark { background: var(--dark); color: var(--light); }
+  .eyebrow { font-size: 24px; font-weight: 600; color: var(--accent-deep); letter-spacing: 3px; text-transform: uppercase; }
+  .dark .eyebrow { color: var(--accent-light); }
+  h1 { font-family: var(--serif); font-size: 120px; font-weight: 700; line-height: 1.1; }
+  h2 { font-family: var(--serif); font-size: 72px; font-weight: 700; line-height: 1.1; }
+  h3 { font-size: 44px; font-weight: 700; }
+  .lead { font-size: 32px; line-height: 1.4; }
+  ul { font-size: 32px; line-height: 1.4; padding-left: 40px; display: flex; flex-direction: column; gap: 8px; }
+  code { font: 0.9em ui-monospace, Consolas, monospace; }
+  a { color: inherit; }
+  .footer { position: absolute; left: 128px; bottom: 64px; font-size: 24px; color: var(--ink-3); }
+  .dark .footer { color: var(--mist); }
+  .grid { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 32px; }
+  .grid.g4 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .col { display: flex; flex-direction: column; gap: 24px; min-height: 0; }
+  .card { display: flex; flex-direction: column; gap: 20px; background: var(--white); padding: 40px; border: 1px solid var(--line); border-radius: 16px; min-height: 0; }
+  .alt .card { background: var(--light); border: none; padding: 48px; }
+  .card.warn { background: var(--accent-tint); border-color: var(--accent-light); }
+  .card.pending { border: 2px dashed var(--accent); }
+  .dark .card { background: var(--dark-2); border: none; }
+  .dark .card h3 { color: var(--accent-light); }
+  .card ul, .col ul { color: var(--ink-2); }
+  .card p, .col p { font-size: 32px; line-height: 1.4; color: var(--ink-2); }
+  .dark .card p, .dark .col p, .dark .card ul, .dark .col ul { color: var(--mist); }
+  .dark .card b { color: var(--light); }
+  .big { font-family: var(--serif); font-size: 96px; font-weight: 700; line-height: 1.1; color: var(--dark); }
+  .card p.big, .col p.big { color: var(--dark); font-size: 96px; line-height: 1.1; }
+  .card.warn p.big { color: var(--accent-deep); }
+  .dark .big, .dark .card p.big { color: var(--light); }
+  table { border-collapse: collapse; font-size: 28px; width: 100%; }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 700; border-bottom: 2px solid currentColor; }
+  tr.ok { background: var(--ok-tint); }
+  .dark tr.ok { background: var(--dark-2); }
+  .pic { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  /* Graphiques (::: chart) : SVG aux couleurs du thème, qui suit le panneau T et le noir et blanc. */
+  .chart { flex: 1; min-height: 0; width: 100%; font-family: var(--sans); }
+  .chart .ax { stroke: var(--line); stroke-width: 2; }
+  .chart text { fill: var(--ink-2); font-size: 30px; } /* ≈ 24 px à l'écran : le plus petit texte du deck */
+  .chart .val { fill: var(--dark); font-weight: 700; }
+  .dark .chart text { fill: var(--mist); } .dark .chart .val { fill: var(--light); }
+  .chart .s0 { fill: var(--accent); stroke: var(--accent); }
+  .chart .s1 { fill: color-mix(in srgb, var(--dark) 72%, var(--light)); stroke: color-mix(in srgb, var(--dark) 72%, var(--light)); }
+  .chart .s2 { fill: var(--accent-light); stroke: var(--accent-light); }
+  .chart .s3 { fill: color-mix(in srgb, var(--accent) 50%, var(--dark)); stroke: color-mix(in srgb, var(--accent) 50%, var(--dark)); }
+  .chart polyline { fill: none !important; stroke-width: 5; }
+  /* Mise en avant (focus=), gris des parts, ligne d'objectif (ref=), camembert et anneau, valeurs dans une barre empilée */
+  .chart .mute { fill: color-mix(in srgb, var(--dark) 26%, var(--light)); stroke: color-mix(in srgb, var(--dark) 26%, var(--light)); }
+  .chart .m1 { fill: color-mix(in srgb, var(--dark) 62%, var(--light)); } .chart .m2 { fill: color-mix(in srgb, var(--dark) 40%, var(--light)); } .chart .m3 { fill: color-mix(in srgb, var(--dark) 22%, var(--light)); }
+  .chart .ref { stroke: var(--ink-3); stroke-width: 3; stroke-dasharray: 14 10; fill: none; }
+  .chart .ref-lab { fill: var(--ink-3); font-size: 26px; }
+  .chart .slice { stroke: var(--light); stroke-width: 6; }
+  .chart .in { fill: #FFFFFF; font-weight: 700; } .chart .in.in-s2 { fill: var(--dark); } /* valeur dans une tranche : foncée sur une tranche claire */
+  .chart .center { fill: var(--dark); font-size: 72px; font-weight: 700; } .chart .center-sub { fill: var(--ink-2); font-size: 28px; }
+  .dark .chart .slice { stroke: var(--dark); } .dark .chart .center { fill: var(--light); } .dark .chart .center-sub, .dark .chart .ref-lab { fill: var(--mist); } .dark .chart .ref { stroke: var(--mist); }
+  .dark .chart .mute { fill: color-mix(in srgb, var(--light) 30%, var(--dark)); stroke: color-mix(in srgb, var(--light) 30%, var(--dark)); }
+  /* Flux : étapes numérotées reliées par des flèches. */
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .flow .step { flex: 1; display: flex; flex-direction: column; gap: 16px; background: var(--white); border: 1px solid var(--line); border-top: 6px solid var(--accent); border-radius: 12px; padding: 32px; font-size: 30px; line-height: 1.35; }
+  .flow .num { font: 700 28px var(--sans); color: var(--accent-deep); }
+  .flow .arrow { align-self: center; width: 64px; text-align: center; font-size: 40px; color: var(--accent); }
+  .dark .flow .step { background: var(--dark-2); border-color: var(--dark-2); border-top-color: var(--accent); }
+  .dark .flow .num { color: var(--accent-light); }
+  /* Citation (> texte, > — Auteur). */
+  .quote { border-left: 8px solid var(--accent); padding: 8px 0 8px 56px; display: flex; flex-direction: column; gap: 24px; }
+  .quote p { font-family: var(--serif); font-size: 56px; line-height: 1.25; font-style: italic; color: inherit; }
+  .quote p.cite { font-family: var(--sans); font-size: 30px; font-style: normal; font-weight: 700; color: var(--ink-3); }
+  .card .quote p, .col .quote p { font-size: 36px; } .card .quote p.cite, .col .quote p.cite { font-size: 26px; }
+  .dark .quote p.cite { color: var(--mist); }
+  /* Avant / après (::: compare) : la 2e carte est mise en avant. */
+  .grid.compare { grid-auto-flow: row; grid-template-columns: 1fr auto 1fr; gap: 24px; }
+  .compare > .arrow { align-self: center; font-size: 72px; font-weight: 700; color: var(--accent); }
+  .compare .card.before { opacity: .85; }
+  .compare .card.after { border: 4px solid var(--accent); }
+  .dark .compare .card.after { border: 4px solid var(--accent-light); }
+  .dark .compare > .arrow { color: var(--accent-light); }
+  /* Frise (::: timeline) : un trait, un point par date. */
+  .timeline { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 24px; }
+  .timeline li { position: relative; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid var(--line); padding: 44px 32px 0 0; }
+  .timeline .dot { position: absolute; top: -18px; left: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); border: 6px solid var(--light); }
+  .alt .timeline .dot { border-color: var(--light-2); } .dark .timeline .dot { border-color: var(--dark); }
+  .timeline .when { font-size: 26px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-deep); }
+  .timeline .what { font-size: 30px; line-height: 1.35; }
+  .dark .timeline li { border-top-color: var(--dark-2); } .dark .timeline .when { color: var(--accent-light); }
+  /* QR code (!qr URL légende) : modules noirs sur blanc, lisible quel que soit le fond. */
+  .qr-box { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .qr-box svg.qr { width: 320px; height: 320px; border-radius: 12px; }
+  .qr-box figcaption { font-size: 26px; color: var(--ink-3); text-align: center; max-width: 480px; }
+  .dark .qr-box figcaption { color: var(--mist); }
+  /* Image pleine page (@photo) : la 1re image couvre la slide, un voile en bas porte le texte. */
+  .slide.photo { justify-content: flex-end; background: #000000; color: #FFFFFF; }
+  .slide.photo > .pic:first-of-type { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; flex: none; z-index: 0; }
+  .slide.photo::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,0) 72%); }
+  .slide.photo > :not(.pic):not(aside):not(.footer) { position: relative; z-index: 2; }
+  .slide.photo > .footer { z-index: 2; color: rgba(255,255,255,.8); }
+  .slide.photo .eyebrow { color: #FFFFFF; } .slide.photo .lead { color: rgba(255,255,255,.92); }
+  /* Feuille de route : l'état est écrit en toutes lettres, la couleur ne fait que le doubler. */
+  ul.roadmap { list-style: none; padding-left: 0; gap: 20px; }
+  .roadmap li { display: flex; align-items: baseline; gap: 24px; }
+  .roadmap .st { flex: none; width: 190px; font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border-radius: 999px; padding: 6px 0; text-align: center; }
+  .roadmap .done .st { background: var(--ok-tint); color: #1F5E3A; }
+  .roadmap .wip .st { background: var(--accent-tint); color: var(--accent-deep); }
+  .roadmap .todo .st { border: 2px solid var(--line); color: var(--ink-3); }
+  .dark .roadmap .todo .st { color: var(--mist); }
+  .btn-row { display: flex; justify-content: flex-end; align-items: center; gap: 32px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--light); text-decoration: none; padding: 22px 46px; border-radius: 999px; font-size: 30px; font-weight: 700; white-space: nowrap; }
+  .btn:hover, .btn:focus-visible { background: var(--accent-deep); outline: 3px solid var(--dark); outline-offset: 3px; }
+  .cover { justify-content: flex-end; gap: 40px; padding: 128px; }
+  .cover .eyebrow { font-size: 32px; letter-spacing: 4px; }
+  .cover .lead { font-size: 44px; line-height: 1.3; color: var(--ink-2); }
+  .cover.dark .lead { color: var(--mist); }
+  aside { display: none; }
+  #overlay { position: fixed; inset: 0; display: none; background: var(--light); }
+  #overlay.on { display: block; }
+  #overlay iframe { width: 100%; height: 100%; border: 0; }
+  #overlay-close { position: fixed; top: 16px; right: 16px; font: 700 18px var(--sans); background: var(--dark); color: var(--light); border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; }
+  body.editing #notes { max-height: 24vh; }
+  body.editing .slide.on > [contenteditable]:hover, body.editing .slide.on .card:hover, body.editing .slide.on .col:hover { outline: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; }
+  #help { position: fixed; inset: 0; display: none; place-items: center; background: rgba(10,14,20,.55); }
+  #help.on { display: grid; }
+  #help .box { max-width: 980px; max-height: 86vh; overflow: auto; background: #F4F4F2; color: #1A1A1A; border-radius: 14px; padding: 24px 28px; font: 15px/1.45 Arial, sans-serif; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  #help h2 { font: 700 20px Arial, sans-serif; margin-bottom: 12px; }
+  #help .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 36px; }
+  #help h3 { font: 700 14px Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #666; margin: 12px 0 4px; }
+  #help kbd { font: 600 13px Arial, sans-serif; background: #FFF; border: 1px solid #CCC; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
+  #help code { font: 13px Consolas, monospace; }
+  @media print { #help { display: none !important; } }
+  #find { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 6px; background: #F4F4F2; color: #1A1A1A; border-radius: 12px; padding: 8px 10px; box-shadow: 0 8px 28px rgba(0,0,0,.4); font: 14px Arial, sans-serif; }
+  #find[hidden] { display: none; }
+  #find input { width: 280px; font: 15px Arial, sans-serif; padding: 6px 10px; border: 1px solid #BBB; border-radius: 8px; }
+  #find .find-count { min-width: 90px; color: #555; white-space: nowrap; }
+  #find button { font: 600 15px Arial, sans-serif; min-width: 30px; padding: 5px 8px; border: 0; border-radius: 7px; background: #E6E6E1; cursor: pointer; }
+  ::highlight(deck-find) { background-color: rgba(255, 213, 79, .55); color: inherit; }
+  ::highlight(deck-find-cur) { background-color: #FF9800; color: #000000; }
+  @media print { #find { display: none !important; } }
+  #export { position: fixed; inset: 0; z-index: 25; display: none; place-items: center; background: rgba(10,14,20,.55); }
+  #export.on { display: grid; }
+  #export .box { width: min(760px, 92vw); max-height: 88vh; overflow: auto; background: #F4F4F2; color: #1A1A1A; border-radius: 14px; padding: 22px 26px; font: 15px/1.45 Arial, sans-serif; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  #export h2 { font: 700 20px Arial, sans-serif; margin-bottom: 14px; }
+  #export h3 { font: 700 13px Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #666; margin: 16px 0 4px; }
+  #export .exp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #export .exp-btns button { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 12px 14px; border: 1px solid #CFCFC8; border-radius: 10px; background: #FFFFFF; cursor: pointer; font: 14px Arial, sans-serif; color: #444; }
+  #export .exp-btns button b { font-size: 16px; color: #1A1A1A; }
+  #export .exp-btns button:hover, #export .exp-btns button:focus-visible { border-color: #1A1A1A; outline: none; }
+  #export .exp-btns button:disabled { opacity: .5; cursor: progress; }
+  #export .status { min-height: 1.45em; margin-top: 10px; font-weight: 700; }
+  #export .status.bad { color: #8B1E1E; }
+  #export .hint { color: #555; font-size: 14px; }
+  #export .cmd { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 10px; }
+  #export .cmd code { flex: 1; font: 13px Consolas, monospace; background: #FFFFFF; border: 1px solid #DDD; border-radius: 8px; padding: 8px 10px; word-break: break-all; }
+  #export .cmd button { font: 600 14px Arial, sans-serif; padding: 7px 12px; border: 0; border-radius: 8px; background: #E6E6E1; cursor: pointer; }
+  #export kbd { font: 600 13px Arial, sans-serif; background: #FFF; border: 1px solid #CCC; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
+  @media print { #export { display: none !important; } }
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; background: rgba(14,21,29,.94); color: #E8ECF0; font: 18px/1.5 Arial, sans-serif; padding: 16px 24px; display: none; white-space: pre-wrap; }
+  #notes.on { display: block; }
+  /* Écran noir (touche B) : couvre tout, bandeau compris ; une flèche ou B le lève. */
+  #blank { position: fixed; inset: 0; background: #000; display: none; }
+  #blank.on { display: block; }
+  @media print { #blank { display: none !important; } }
+  #draft-bar { position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 10px 14px; background: #F4F4F2; color: #1A1A1A; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.4); font: 14px Arial, sans-serif; }
+  #draft-bar[hidden] { display: none; }
+  #draft-bar button { font: 600 13px Arial, sans-serif; padding: 6px 10px; border-radius: 8px; border: 1px solid #C8C8C4; background: #FFFFFF; cursor: pointer; }
+  @media print { #draft-bar { display: none !important; } }
+  #hud { position: fixed; right: 16px; bottom: 12px; color: #8FA0B2; font: 14px Arial, sans-serif; opacity: .8; transition: opacity .3s; }
+  #hud.warn { color: #F2B27E; opacity: 1; }
+  /* Barre de progression : discrète, en bas, visible avec le bandeau. */
+  #progress { position: fixed; left: 0; bottom: 0; height: 4px; width: 0; background: var(--accent); opacity: .8; transition: width .25s, opacity .3s; }
+  /* Présentation : sans mouvement de souris pendant 2 s, bandeau, barre et curseur s'effacent —
+     la salle ne voit que les slides. La souris les rappelle ; les touches non. Jamais en édition. */
+  body.idle:not(.editing) #hud, body.idle:not(.editing) #progress { opacity: 0; }
+  body.idle:not(.editing) #stage { cursor: none; }
+  /* Fondu à l'arrivée d'une slide, seulement en naviguant (pas pour les exports). */
+  @keyframes deck-enter { from { opacity: 0; } to { opacity: 1; } }
+  .slide.enter { animation: deck-enter .28s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .slide.enter { animation: none; } #hud, #progress { transition: none; } }
+  @media print { #progress { display: none !important; } }
+  #theme-panel { position: fixed; top: 16px; left: 16px; display: none; flex-direction: column; gap: 10px; width: 300px; padding: 16px 18px; background: #F4F4F2; color: #1A1A1A; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.35); font: 14px Arial, sans-serif; }
+  #theme-panel.on { display: flex; }
+  #theme-panel b { font-size: 15px; }
+  #theme-panel label { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  #theme-panel input[type=text] { width: 160px; font: 14px Arial, sans-serif; padding: 4px 6px; }
+  #theme-panel input[type=color] { width: 48px; height: 28px; border: 0; padding: 0; background: none; }
+  #theme-panel button { font: 600 13px Arial, sans-serif; padding: 6px 10px; cursor: pointer; }
+  /* Barre de l'éditeur : gestion des slides, visible seulement en mode édition. */
+  #toolbar { position: fixed; top: 12px; left: 12px; right: 12px; width: fit-content; margin: 0 auto; /* centrée sur toute la largeur (left:50% la bornait à une demi-largeur) */ display: none; flex-direction: column; gap: 6px; align-items: stretch; padding: 8px 10px; background: #F4F4F2; color: #1A1A1A; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.35); font: 13px Arial, sans-serif; }
+  body.editing #toolbar { display: flex; }
+  #toolbar button, #toolbar select { font: 600 13px Arial, sans-serif; padding: 6px 10px; cursor: pointer; border: 1px solid #C8C8C4; border-radius: 8px; background: #FFFFFF; color: #1A1A1A; }
+  #toolbar button:hover { background: #ECECE8; }
+  #toolbar button:disabled { opacity: .45; cursor: default; }
+  #toolbar .sep { width: 1px; align-self: stretch; background: #C8C8C4; }
+  #toolbar [hidden] { display: none; }
+  #toolbar .tb-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  #toolbar { font-size: 12px; padding: 6px 8px; max-width: calc(100vw - 24px); }
+  #toolbar button, #toolbar select { padding: 4px 8px !important; font-size: 12px !important; }
+  #toolbar .tb-mini { display: none; }
+  #toolbar.collapsed { padding: 4px; }
+  #toolbar.collapsed .tb-row { display: none; }
+  #toolbar.collapsed .tb-mini { display: inline-block; }
+  #toolbar.bottom { top: auto; bottom: 40px; }
+  #toolbar .tb-label { font-weight: 700; width: 38px; color: #555; }
+  #toolbar .tb-hint { display: none; }
+  #toolbar .tb-ctx { display: contents; }
+  /* Îlots de boutons : un fond commun par groupe, boutons sans bordure à l'intérieur. */
+  #toolbar .tb-g { display: inline-flex; align-items: center; gap: 2px; padding: 2px; background: #E6E6E1; border-radius: 9px; }
+  #toolbar .tb-g button, #toolbar .tb-g select { border-color: transparent !important; background: transparent; }
+  #toolbar .tb-g button:hover:not(:disabled), #toolbar .tb-g select:hover { background: #FFFFFF; }
+  #toolbar .tb-g button[aria-pressed="true"] { background: #FFFFFF; box-shadow: inset 0 0 0 1px #B9B9B3; }
+  #toolbar button.ico { min-width: 30px; font-size: 14px !important; line-height: 1; }
+  #toolbar .tb-spacer { flex: 1; min-width: 8px; }
+  #toolbar .tb-ctx button { background: #EEF3FF; }
+  body.editing .roadmap .st { cursor: pointer; }
+  #toolbar .tb-link input { width: 260px; font: 13px Arial, sans-serif; padding: 5px 6px; }
+  body.editing .blk-cur { outline: 2px dotted var(--accent); outline-offset: 6px; }
+  /* Vue d'ensemble : toutes les slides en vignettes, réorganisables au glisser-déposer. */
+  #overview { position: fixed; inset: 0; display: none; overflow: auto; background: #1A1D22; padding: 0 32px 32px; font: 14px Arial, sans-serif; color: #E8ECF0; }
+  #overview.on { display: block; }
+  /* En-tête collant : il reste en haut en défilant, sans jamais recouvrir une vignette. */
+  #overview .ov-head { position: sticky; top: 0; margin: 0 -32px 12px; padding: 16px 32px; background: #1A1D22; z-index: 1; box-shadow: 0 6px 12px -8px rgba(0,0,0,.6); }
+  body.ov-open #hud, body.ov-open #progress { display: none; }
+  #overview .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+  #overview .ov-item { cursor: grab; }
+  #overview .ov-frame::after { content: "⠿"; position: absolute; top: 8px; right: 10px; padding: 2px 8px; border-radius: 6px; background: rgba(20,24,30,.75); color: #fff; font: 700 16px Arial, sans-serif; opacity: 0; transition: opacity .15s; }
+  #overview .ov-item:hover .ov-frame::after, #overview .ov-item.cur .ov-frame::after { opacity: 1; }
+  body.ov-open #notes { display: none !important; } /* le panneau de notes cacherait les vignettes */
+  #overview .ov-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; outline: 2px solid transparent; outline-offset: 3px; }
+  #overview .ov-item.cur .ov-frame { outline-color: #F2B27E; }
+  #overview .ov-item.over .ov-frame { outline: 3px dashed #8FB4F0; }
+  #overview .ov-item.dragging { opacity: .35; }
+  #overview .ov-scale { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }
+  #overview .ov-scale .slide { display: flex; }
+  #overview .ov-cap { display: flex; justify-content: space-between; gap: 8px; padding-top: 6px; }
+  #overview .ov-warn { color: #F2B27E; font-weight: 700; }
+  #theme-panel .hint { color: #555; font-size: 12px; }
+  #theme-panel { width: 340px; }
+  #theme-panel .palettes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #theme-panel .palettes button { display: flex; align-items: center; gap: 6px; text-align: left; }
+  #theme-panel .sw { display: inline-flex; border-radius: 4px; overflow: hidden; border: 1px solid #0002; }
+  #theme-panel .sw i { width: 12px; height: 16px; }
+  #theme-panel .contrast { font-size: 12px; line-height: 1.5; }
+  #theme-panel .contrast .bad { color: #B3261E; font-weight: 700; }
+  #theme-panel .yaml { width: 100%; font: 12px Consolas, monospace; }
+  body.editing .slide.on { outline: 4px dashed var(--accent); outline-offset: -4px; }
+  body.editing.dropping .slide.on { outline: 8px solid var(--accent); }
+  /* Apparition progressive (@steps) : seulement en présentation (.playing), jamais en édition,
+     export ni impression. Une flèche de flux suit l'étape qu'elle annonce. */
+  .slide.playing .step-item { opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .35s; }
+  .slide.playing .step-item.shown { opacity: 1; transform: none; }
+  .slide.playing .flow > .arrow:has(+ .step-item:not(.shown)) { opacity: 0; }
+  /* Pointeur laser (touche L) : un point rouge lumineux à la place de la souris. */
+  #laser { position: fixed; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; display: none; pointer-events: none;
+    background: radial-gradient(circle, #FF5A4E 0 35%, rgba(255, 59, 48, .55) 55%, rgba(255, 59, 48, 0) 72%); box-shadow: 0 0 22px 8px rgba(255, 45, 35, .45); }
+  body.laser #laser.here { display: block; }
+  body.laser #stage { cursor: none; }
+  @media print { #laser { display: none !important; } }
+  @media print { .slide .step-item { opacity: 1 !important; transform: none !important; transition: none !important; } .flow > .arrow { opacity: 1 !important; } }
+  body.editing .pic { cursor: pointer; }
+  .pic.selected { outline: 4px solid var(--accent); outline-offset: 4px; }
+  body.editing #notes { outline: 2px dashed var(--accent-light); }
+  [contenteditable]:focus { outline: none; }
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; background: none; height: auto; }
+    #stage { position: static; transform: none !important; width: auto; height: auto; }
+    .slide { display: flex; position: relative; break-after: page; width: 1920px; height: 1080px; }
+    .slide:last-of-type { break-after: auto; }
+    #notes, #hud, #overlay, #theme-panel, #toolbar, #overview { display: none !important; }
+  }
+  /* Noir et blanc imprimable (export -bw.pdf) : une palette grise plutôt qu'un filtre, pour que le
+     texte reste du texte (un filtre rastérise la page) et que le fond blanc épargne l'encre. */
+  html.bw { --accent: #4A4A4A; --dark: #111111; --light: #FFFFFF; --light-2: #F1F1F1; --ok-tint: #E4E4E4; }
+  html.bw .pic { filter: grayscale(1); }
+  html.bw .roadmap .done .st { color: #111111; }
+
+  /* ---------- Style « dossier » (theme.style: dossier) : charte Dossier ----------
+     Aucun arrondi ni ombre, filets au lieu de cartes, chiffres et données en IBM Plex Mono, titres serrés.
+     Sur fond sombre, l'accent passe en --accent-light : le vermillon de base y descend sous 3:1. */
+  html[data-deck-style="dossier"] { --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+  html[data-deck-style="dossier"] .slide, html[data-deck-style="dossier"] .slide * { border-radius: 0 !important; box-shadow: none !important; }
+  html[data-deck-style="dossier"] h1, html[data-deck-style="dossier"] h2 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  html[data-deck-style="dossier"] h3 { font-weight: 700; letter-spacing: -0.01em; }
+  html[data-deck-style="dossier"] .eyebrow { font-family: var(--mono); font-size: 26px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--accent); }
+  html[data-deck-style="dossier"] .slide.dark .eyebrow, html[data-deck-style="dossier"] .slide.dark .big { color: var(--accent-light); }
+  html[data-deck-style="dossier"] .footer { font-family: var(--mono); font-size: 20px; }
+  /* Cartes : plus de boîte, un filet épais au-dessus */
+  html[data-deck-style="dossier"] .card { background: transparent; border: 0; border-top: 3px solid currentColor; padding: 28px 0 0; }
+  html[data-deck-style="dossier"] .card.warn { background: transparent; border-top-color: var(--accent); }
+  html[data-deck-style="dossier"] .card.pending { border: 0; border-top: 3px dashed var(--accent); }
+  html[data-deck-style="dossier"] .compare .card.after { border: 0; border-top: 5px solid var(--accent); }
+  html[data-deck-style="dossier"] .compare .card.before { opacity: 1; color: var(--ink-3); }
+  /* Grand chiffre : mono, accent */
+  html[data-deck-style="dossier"] .big, html[data-deck-style="dossier"] .card p.big, html[data-deck-style="dossier"] .col p.big { font-family: var(--mono); font-weight: 500; letter-spacing: -0.04em; color: var(--accent); }
+  /* En mono, une espace a la largeur d'un chiffre : « 92 % » ferait un trou */
+  html[data-deck-style="dossier"] .big { word-spacing: -0.35em; }
+  /* Ligne mise en avant ({.ok}) : voile de l'accent plutôt que le vert du style standard */
+  html[data-deck-style="dossier"] tr.ok { background: var(--accent-tint); }
+  html[data-deck-style="dossier"] .dark tr.ok { background: var(--dark-2); }
+  /* Tableaux : données en mono, filet d'encre sous l'en-tête */
+  html[data-deck-style="dossier"] td { font-family: var(--mono); font-size: 26px; }
+  html[data-deck-style="dossier"] td:first-child { font-family: var(--font-body), sans-serif; font-size: 28px; }
+  html[data-deck-style="dossier"] th { font-size: 22px; font-weight: 500; color: var(--ink-3); border-bottom: 3px solid currentColor; }
+  /* Étapes : filet au-dessus, numéro en mono */
+  html[data-deck-style="dossier"] .flow .step { background: transparent; border: 0; border-top: 3px solid currentColor; }
+  html[data-deck-style="dossier"] .flow .num { font-family: var(--mono); font-weight: 500; color: var(--accent); }
+  /* Citation : filet court, pas d'italique */
+  html[data-deck-style="dossier"] .quote { border-left-width: 4px; }
+  html[data-deck-style="dossier"] .quote p { font-family: var(--font-body), sans-serif; font-style: normal; font-weight: 600; letter-spacing: -0.01em; }
+  html[data-deck-style="dossier"] .quote p.cite { font-family: var(--mono); font-weight: 400; font-size: 24px; }
+  /* Frise : repère carré, dates en mono */
+  html[data-deck-style="dossier"] .timeline li { border-top: 3px solid currentColor; }
+  html[data-deck-style="dossier"] .timeline .when { font-family: var(--mono); font-weight: 500; letter-spacing: 0; text-transform: none; }
+  /* Graphiques : valeurs et axes en mono */
+  html[data-deck-style="dossier"] .chart text { font-family: var(--mono); font-size: 26px; }
+  /* Séries : vermillon, gris clair, encre, vermillon pâle — luminosités bien séparées, donc distinctes en noir et blanc
+     (l'ordre standard met vermillon et gris foncé au même gris une fois imprimé) */
+  html[data-deck-style="dossier"] .chart .s1 { fill: color-mix(in srgb, var(--dark) 38%, var(--light)); stroke: color-mix(in srgb, var(--dark) 38%, var(--light)); }
+  html[data-deck-style="dossier"] .chart .s2 { fill: color-mix(in srgb, var(--dark) 88%, var(--light)); stroke: color-mix(in srgb, var(--dark) 88%, var(--light)); }
+  html[data-deck-style="dossier"] .chart .s3 { fill: var(--accent-light); stroke: var(--accent-light); }
+  html[data-deck-style="dossier"] .chart .in.in-s1, html[data-deck-style="dossier"] .chart .in.in-s3 { fill: var(--dark); }
+  html[data-deck-style="dossier"] .chart .in.in-s2 { fill: #FFFFFF; }
+  html[data-deck-style="dossier"] .dark .chart .s1 { fill: color-mix(in srgb, var(--light) 55%, var(--dark)); stroke: color-mix(in srgb, var(--light) 55%, var(--dark)); }
+  html[data-deck-style="dossier"] .dark .chart .s2 { fill: var(--light); stroke: var(--light); }
+  /* Feuille de route : état écrit en mono, sans pastille */
+  html[data-deck-style="dossier"] .roadmap .st { font-family: var(--mono); font-weight: 500; letter-spacing: 0; text-transform: none; background: transparent !important; border: 2px solid currentColor; }
+  html[data-deck-style="dossier"] .btn { font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide cover dark">
+<p class="eyebrow">MSPR TPRE501 · EPSI CDA 2026-2027</p>
+<h1>PULSE V1<br>« Coach &amp; Challenges »</h1>
+<p class="lead">Revue de version · Squad PULSE : Xavier, Emma, Kilian, Alexandre</p>
+<aside>M4 ouvre. Se présenter en une phrase chacun (prénom et rôle), puis annoncer le plan : 20 minutes, démo au milieu, puis vos questions.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">Déroulé · 20 minutes</p>
+<h2>Sept parties, chacun présente ce qu'il a porté</h2>
+<table>
+<tr><th>#</th><th>Partie</th><th>Durée</th><th>Orateur</th></tr>
+<tr><td>1</td><td>Contexte et mission</td><td>2 min</td><td>Alexandre</td></tr>
+<tr><td>2</td><td>Démarche et organisation</td><td>2 min</td><td>Alexandre</td></tr>
+<tr><td>3</td><td>Architecture et intégration de l'authentification</td><td>3 min</td><td>Xavier</td></tr>
+<tr><td>4</td><td>Démonstration</td><td>8 min</td><td>Kilian, avec Emma et Alexandre</td></tr>
+<tr><td>5</td><td>Sécurité et confidentialité</td><td>2 min</td><td>Xavier</td></tr>
+<tr><td>6</td><td>Recette</td><td>1 min 30</td><td>Alexandre</td></tr>
+<tr><td>7</td><td>Bilan et recommandations V2</td><td>1 min 30</td><td>Emma</td></tr>
+</table>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 2</p>
+<aside>Ne pas lire le tableau : dire seulement « quatre membres, sept parties, la démo au milieu ». Chacun cite sa contribution pendant sa partie.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">1 · Contexte</p>
+<h2>HealthAI Coach fait évoluer son SI sans toucher au socle</h2>
+<div class="grid"><div class="col"><h3>Ce qui existait avant nous</h3>
+<ul><li>Plateforme web et mobile de coaching santé</li><li>Socle Java/Spring, base PostgreSQL historique</li><li>Service central d'authentification, au contrat imposé (HAC-API-001)</li></ul></div><div class="col"><h3>Ce que la Squad livre</h3>
+<ul><li><b>PULSE V1</b>, une application web responsive, réellement exécutable</li><li>Un <b>service d'authentification</b> conforme au contrat, isolé du reste du code</li><li>Son intégration par HTTP, la recette, les documents L1 à L8</li></ul></div></div>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 3</p>
+<aside>Message clé : on ne réécrit pas l'existant, on l'intègre. Le service d'auth respecte HAC-API-001 ; le remplacer par le vrai ne demande que de changer une URL (on le montrera).</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">1 · Périmètre</p>
+<h2>Six fonctions, toutes obligatoires sauf les contenus</h2>
+<table>
+<tr><th>Fonction</th><th>Ce qu'elle permet</th></tr>
+<tr><td>F1 · Connexion</td><td>Contrat HAC-API-001 : codes 200, 400, 401, 403, 503</td></tr>
+<tr><td>F2 · Préférences</td><td>Thème, fréquence et moment des rappels</td></tr>
+<tr><td>F3 · Objectifs</td><td>Créer, suivre, suspendre, clôturer</td></tr>
+<tr><td>F4 · Défis</td><td>Rejoindre, quitter, sans doublon</td></tr>
+<tr><td>F5 · Progression</td><td>Synthèse personnelle, aucun classement</td></tr>
+<tr><td>F6 · Administration</td><td>Défis réservés à l'admin fonctionnel ; contenus en SHOULD</td></tr>
+</table>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 4</p>
+<aside>Données 100 % fictives (HAC-DATA-001). Dire où en sont les contenus admin le jour J : [à compléter : faits ou non, et pourquoi].</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">2 · Démarche</p>
+<h2>Huit ambiguïtés relevées, chacune tranchée et tracée</h2>
+<div class="grid"><div class="card"><h3>Des dates toutes passées</h3>
+<p>Les défis ouverts ont des dates de 2026 déjà échues : le <b>statut stocké fait foi</b>, il n'est jamais recalculé.</p></div><div class="card"><h3>Des règles introuvables</h3>
+<p>Le backlog cite RG-CHAL-09 et ACC-CHAL-09, qui n'existent pas : <b>signalé au Produit</b>, hypothèse documentée.</p></div><div class="card"><h3>Un défi clôturé</h3>
+<p>Aucune règle n'interdit de le modifier, mais la maquette ne propose que « Consulter » : <b>lecture seule</b>.</p></div></div>
+<p class="lead">Toutes les décisions sont datées dans <code>docs/decisions.md</code> (L1, L2).</p>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 5</p>
+<aside>Montrer qu'on a lu les sources de près et qu'on a tranché sans inventer : chaque choix a une source et une trace. Les huit sont dans L1 §4.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">2 · Organisation</p>
+<h2>Quatre rôles, des relectures croisées, un tableau partagé</h2>
+<p class="lead">Une story Jira, une branche, une PR relue par un autre membre, puis intégration dans <code>dev</code>.</p>
+<table>
+<tr><th>Itération</th><th>Contenu</th><th>Réalisé</th></tr>
+<tr><td>0 · Cadrage</td><td>Lecture des sources, L1, L2, stack</td><td>25/11</td></tr>
+<tr><td>1 · Socle</td><td>Base, service d'auth, client, gardes de rôle</td><td>25/11</td></tr>
+<tr><td>2 · Parcours</td><td>F2 à F6, back et front</td><td>[à compléter]</td></tr>
+<tr><td>3 · Qualité</td><td>Revue croisée, recette complète</td><td>[à compléter]</td></tr>
+<tr><td>4 · Soutenance</td><td>L7, L8, répétition</td><td>[à compléter]</td></tr>
+</table>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 6</p>
+<aside>Flux : story Jira (projet KAN, une epic par membre), branche de fonctionnalité, PR vers la branche du membre, relue, puis dev, puis main démontrable. Relecteurs : M1 relit M2, M2 relit M1, M3 relit M4, M4 relit M3. L'historique Git prouve la contribution de chacun. Compléter les dates réelles et un arbitrage marquant (L2).</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">3 · Architecture</p>
+<h2>PULSE n'appelle l'authentification qu'en HTTP, par un seul client</h2>
+<div class="flow"><div class="step"><span class="num">1</span><span>Écran PULSE dans le navigateur</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">2</span><span>Route serveur PULSE, protégée par withAuth</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">3</span><span>Client unique auth/authClient</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">4</span><span>AUTH_SERVICE_URL</span></div><span class="arrow" aria-hidden="true">→</span><div class="step"><span class="num">5</span><span>Service d'auth isolé dans auth/service</span></div></div>
+<div class="grid"><div class="col"><h3>Stack</h3>
+<p>Next.js (pages et routes API), Supabase (PostgreSQL), hébergement Vercel.</p></div><div class="col"><h3>Isolement</h3>
+<p>PULSE ne lit jamais les tables du service : il ne connaît d'un utilisateur que la réponse de <code>/me</code>.</p></div></div>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 7</p>
+<aside>Xavier. Expliquer pourquoi un service séparé même dans le même déploiement : on simule le vrai service, on le consomme comme lui. Jeton opaque de 256 bits, seul son hachage est stocké, expiration 3 600 s.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">3 · Intégration</p>
+<h2>Le client ne fait confiance à aucune réponse</h2>
+<div class="grid"><div class="card"><h3>Réponse contrôlée</h3>
+<p>Forme, rôle, statut du compte, type de jeton : tout est vérifié avant usage.</p></div><div class="card"><h3>Panne maîtrisée</h3>
+<p>Réponse invalide, délai de 5 s dépassé ou réseau coupé : <b>503</b>, jamais un crash.</p></div><div class="card"><h3>503 reproductible</h3>
+<p><code>npm run auth:503 -- on</code> bascule l'indisponibilité en base, sans redéployer.</p></div></div>
+<p class="big">1 variable</p>
+<p class="lead">à changer pour passer au vrai service : <code>AUTH_SERVICE_URL</code></p>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 8</p>
+<aside>Xavier. Le texte d'erreur du service n'est jamais relayé tel quel : PULSE écrit ses propres messages. Le 401 est identique pour un email inconnu et un mauvais mot de passe.</aside>
+</section>
+
+<section class="slide alt">
+<p class="eyebrow">4 · Démonstration · 8 minutes</p>
+<h2>Un parcours salarié, un parcours admin, deux erreurs</h2>
+<ol class="timeline"><li><span class="dot"></span><span class="when">0:00</span><span class="what">Mauvais mot de passe : 401 sans indice</span></li><li><span class="dot"></span><span class="when">0:40</span><span class="what">Alex se connecte : tableau de bord</span></li><li><span class="dot"></span><span class="when">1:10</span><span class="what">Préférences, puis objectif créé et suspendu</span></li><li><span class="dot"></span><span class="when">3:10</span><span class="what">Défi rejoint ; défi clôturé refusé</span></li><li><span class="dot"></span><span class="when">4:10</span><span class="what">Progression personnelle</span></li><li><span class="dot"></span><span class="when">4:50</span><span class="what">Alex tente l'URL admin : refus serveur</span></li><li><span class="dot"></span><span class="when">5:20</span><span class="what">Léa crée et modifie un défi</span></li><li><span class="dot"></span><span class="when">6:40</span><span class="what">Service coupé : message 503</span></li></ol>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 9</p>
+<aside>Kilian pilote, Emma commente F2 à F5, Alexandre commente l'admin. Préparation la veille : seed rejoué, 503 testé, onglet privé, zoom 125 %. Plan B : démo en local (npm run dev) ou vidéo enregistrée. Déroulé complet : L8 §2.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">4 · Écrans</p>
+<h2>L'interface suit la maquette validée</h2>
+<img class="pic" src="maquette-tableau-de-bord.png" alt="Tableau de bord d'Alex Martin (maquette M3)">
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 10</p>
+<aside>[à compléter : remplacer par une capture de l'application réelle avant la soutenance.] Points à montrer : mention « vos données restent personnelles », aucun classement entre salariés.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">4 · Administration</p>
+<h2>L'admin gère les défis, jamais les données des salariés</h2>
+<img class="pic" src="maquette-admin.png" alt="Espace d'administration de Léa Bernard (maquette M3)">
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 11</p>
+<aside>Alexandre. Contrôles de saisie (date de fin avant début refusée, cible &gt; 0), défi clôturé en lecture seule. [à compléter : capture de l'application réelle.]</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">5 · Sécurité</p>
+<h2>Les droits se contrôlent sur le serveur, jamais dans l'écran</h2>
+<div class="grid g4"><div class="card"><h3>Identité</h3>
+<p>Tirée du jeton validé, jamais du navigateur.</p></div><div class="card"><h3>Rôle</h3>
+<p>Route admin : 403 pour un salarié, même par l'URL.</p></div><div class="card"><h3>Confidentialité</h3>
+<p>L'admin ne voit que les défis, aucune donnée individuelle.</p></div><div class="card"><h3>Aucune fuite</h3>
+<p>Mots de passe hachés, journal filtré, erreurs sans détail.</p></div></div>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 12</p>
+<aside>Xavier. Masquer un lien n'est qu'un confort : la preuve, c'est REC-12 en démo. Mots de passe en bcrypt, jeton haché, journal à liste blanche, clé Supabase côté serveur uniquement, RLS activé.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">6 · Recette</p>
+<h2>Treize scénarios officiels, rejoués avant chaque démo</h2>
+<table>
+<tr><th>Bloc</th><th>Scénarios</th><th>Résultat</th></tr>
+<tr><td>Connexion et erreurs</td><td>REC-01 à 05</td><td>[à compléter]</td></tr>
+<tr><td>Parcours salarié</td><td>REC-06 à 10</td><td>[à compléter]</td></tr>
+<tr><td>Administration et droits</td><td>REC-11 à 13</td><td>[à compléter]</td></tr>
+<tr><td>Scénarios complémentaires</td><td>REC-S1 à S12</td><td>[à compléter]</td></tr>
+</table>
+<p class="lead">Tests automatisés (<code>npm test</code>) : [à compléter] passent.</p>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 13</p>
+<aside>Alexandre. Donner le nombre d'anomalies trouvées, corrigées, et les écarts restants (L6 §7). Au 27/11 : 60 tests automatisés passent.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">7 · Bilan</p>
+<h2>Des limites choisies dès le cadrage, pas subies</h2>
+<ul><li>La session expire au bout d'une heure, sans renouvellement</li><li>Le statut d'un défi est saisi par l'admin, jamais déduit des dates</li><li>Un défi clôturé ne se rouvre pas ; pas de suppression de défi</li><li>Pas encore de limitation des tentatives de connexion</li><li>Le service d'auth n'est pas un IAM complet : ni MFA, ni gestion des comptes</li></ul>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 14</p>
+<aside>Emma. Ajouter la dette constatée et les écarts de recette restants [à compléter, L7].</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">7 · Recommandations</p>
+<h2>Pour V2 : séparer, documenter, persister</h2>
+<div class="grid g4"><div class="card"><h3>Architecture</h3>
+<p>[à compléter] Séparer métier, accès aux données et routes, à partir des modules de lib/domain.</p></div><div class="card"><h3>Données</h3>
+<p>[à compléter] Modèle relationnel cible et migrations versionnées.</p></div><div class="card"><h3>Services et API</h3>
+<p>[à compléter] Contrat OpenAPI des API PULSE, comme HAC-API-001.</p></div><div class="card"><h3>Qualité</h3>
+<p>[à compléter] Recette rejouée automatiquement, tests d'interface.</p></div></div>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 15</p>
+<aside>Emma. Thèmes imposés par le cahier des charges §5.7. Une recommandation par thème, avec sa raison.</aside>
+</section>
+
+<section class="slide">
+<p class="eyebrow">Contributions</p>
+<h2>Chacun peut expliquer le tout, et sa part en détail</h2>
+<div class="grid g4"><div class="card"><h3>Xavier · Socle</h3>
+<p>Projet, base, déploiement, service d'authentification, client auth, gardes de rôle.</p></div><div class="card"><h3>Emma · Métier</h3>
+<p>[à compléter] Préférences, objectifs, défis, progression.</p></div><div class="card"><h3>Kilian · Interfaces</h3>
+<p>[à compléter] Maquette, écrans, responsive, accessibilité.</p></div><div class="card"><h3>Alexandre · Admin et pilotage</h3>
+<p>Administration des défis, recette, documents L1, L2, L6 à L8, suivi Jira.</p></div></div>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 16</p>
+<aside>Chacun dit en une phrase ce qu'il a écrit lui-même et comment il a utilisé l'IA (pour quoi, comment il a vérifié).</aside>
+</section>
+
+<section class="slide dark">
+<p class="eyebrow">Merci</p>
+<h2>Vos questions</h2>
+<p class="lead">Démo en ligne : [à compléter : URL de l'application]</p>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 17</p>
+<aside>Enchaîner sur l'entretien de 30 minutes. Questions préparées : L8 §3.</aside>
+</section>
+
+<section class="slide alt">
+<p class="eyebrow">Secours</p>
+<h2>Si la démo en ligne ne répond pas</h2>
+<div class="grid"><div class="col"><h3>Lancer en local</h3>
+<ul><li><code>npm install</code></li><li><code>cp .env.example .env.local</code>, renseigner Supabase</li><li><code>npm run db:seed</code>, puis <code>npm run dev</code></li><li>503 : <code>npm run auth:503 -- on</code>, puis <code>off</code></li></ul></div><div class="col"><h3>Comptes de démonstration</h3>
+<table>
+<tr><th>Compte</th><th>Rôle</th></tr>
+<tr><td>alex.martin@demo.healthaicoach.fr</td><td>USER</td></tr>
+<tr><td>thomas.roy@demo.healthaicoach.fr</td><td>USER, compte désactivé</td></tr>
+<tr><td>lea.bernard@demo.healthaicoach.fr</td><td>Admin fonctionnel</td></tr>
+</table></div></div>
+<p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 18</p>
+<aside>Slide à montrer seulement en cas de panne. Mots de passe de démonstration dans L6 (données fictives HAC-DATA-001).</aside>
+</section>
+</div>
+<div id="overlay" role="dialog" aria-label="Page liée"><iframe title="Page liée"></iframe><button id="overlay-close" type="button">✕ Retour aux slides</button></div>
+<div id="overview" role="dialog" aria-label="Vue d'ensemble des slides"><p class="ov-head">Vue d'ensemble — clic : ouvrir la slide · glisser : déplacer · Échap ou O : fermer</p><div class="ov-grid"></div></div>
+<div id="laser" aria-hidden="true"></div>
+<div id="blank" aria-hidden="true"></div>
+<div id="draft-bar" role="alert" hidden><span></span><button type="button" data-draft="restore">Restaurer le brouillon</button><button type="button" data-draft="discard">Ignorer</button></div>
+<div id="help" role="dialog" aria-label="Aide"><div class="box">
+  <h2>Raccourcis du deck</h2>
+  <div class="cols">
+   <div>
+    <h3>Présenter</h3>
+    <kbd>←</kbd> <kbd>→</kbd> <kbd>Espace</kbd> slide ou élément suivant / précédent<br>
+    <kbd>F</kbd> plein écran · <kbd>P</kbd> fenêtre présentateur (notes, chrono)<br>
+    <kbd>B</kbd> écran noir · <kbd>L</kbd> pointeur laser<br>
+    <kbd>N</kbd> notes à l'écran (vues par la salle : préférer <kbd>P</kbd>)<br>
+    <kbd>O</kbd> vue d'ensemble · <kbd>T</kbd> thème · <kbd>Ctrl</kbd>+<kbd>F</kbd> chercher
+    <h3>Exporter</h3>
+    <kbd>X</kbd> PDF, PowerPoint, Markdown, depuis la page<br>
+    En ligne de commande (racine Tandem) :<br>
+    <code>node TOOLS/deck.mjs export sujet.html --pdf --pptx --png</code><br>
+    <code>node TOOLS/deck.mjs check sujet.html</code><br>
+    <code>node TOOLS/deck.mjs minutes sujet.html</code> (après la réunion)
+   </div>
+   <div>
+    <h3>Éditer (<kbd>E</kbd>, <kbd>Échap</kbd> pour sortir)</h3>
+    Cliquer dans un texte pour le modifier<br>
+    <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd> annuler / rétablir<br>
+    <kbd>Ctrl</kbd>+<kbd>B</kbd> gras · <kbd>Ctrl</kbd>+<kbd>I</kbd> italique · <kbd>Ctrl</kbd>+<kbd>K</kbd> lien<br>
+    <kbd>Page↑</kbd> <kbd>Page↓</kbd> changer de slide · <kbd>Alt</kbd>+<kbd>←</kbd> <kbd>→</kbd> la déplacer<br>
+    Image : glisser-déposer ou <kbd>Ctrl</kbd>+<kbd>V</kbd> ; clic puis <kbd>Suppr</kbd><br>
+    Barre « Slide » : modèles, dupliquer, fond, progressif<br>
+    Barre « Bloc » : ajouter, monter, descendre ; tableau, cartes, étapes selon le curseur
+   </div>
+  </div>
+  <p style="margin-top:14px;color:#666">Fermer : <kbd>Échap</kbd> ou <kbd>?</kbd> · Mode d'emploi complet : Tandem/Skills/slides (vault)</p>
+ </div></div>
+<div id="export" role="dialog" aria-label="Exporter"><div class="box">
+  <h2>Exporter ce deck</h2>
+  <div class="exp-btns">
+    <button type="button" data-exp="pdf"><b>PDF</b><span>une page par slide (imprimer → Enregistrer au format PDF)</span></button>
+    <button type="button" data-exp="pdf-bw"><b>PDF noir et blanc</b><span>imprimable, slides sombres en clair</span></button>
+    <button type="button" data-exp="pptx"><b>PowerPoint (.pptx)</b><span>modifiable ; s'ouvre aussi dans Google Slides, Keynote, LibreOffice</span></button>
+    <button type="button" data-exp="md"><b>Markdown (.md)</b><span>la source, retouches comprises, relisible par build</span></button>
+  </div>
+  <p class="status" aria-live="polite"></p>
+  <h3>Tout le reste, en ligne de commande (racine Tandem)</h3>
+  <p class="hint">Images PNG, planche contact, PDF avec notes, et un PPTX qui reprend aussi les images du disque :</p>
+  <div class="cmd"><code></code><button type="button" data-exp="copy">Copier</button></div>
+  <p class="hint">Fermer : <kbd>Échap</kbd> ou <kbd>X</kbd></p>
+</div></div>
+<div id="find" role="search" hidden><input type="search" placeholder="Chercher dans les slides" aria-label="Chercher dans les slides" spellcheck="false"><span class="find-count" aria-live="polite"></span><button type="button" data-find="prev" title="Précédent (Maj+Entrée)" aria-label="Résultat précédent">↑</button><button type="button" data-find="next" title="Suivant (Entrée)" aria-label="Résultat suivant">↓</button><button type="button" data-find="close" title="Fermer (Échap)" aria-label="Fermer la recherche">✕</button></div>
+<div id="notes" aria-live="polite"></div>
+<div id="hud"></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="toolbar" role="toolbar" aria-label="Édition">
+ <button type="button" class="tb-mini" data-act="expand" title="Afficher la barre d'édition">✎ Barre d'édition ▾</button>
+ <!-- Îlots : créer · déplacer · apparence | (droite) navigation · barre. Icônes avec infobulle et nom accessible. -->
+ <div class="tb-row"><span class="tb-label">Slide</span>
+  <span class="tb-g"><select data-act="layout" title="Nouvelle slide après celle-ci, à partir d'un modèle">
+    <option value="">＋ Slide…</option>
+    <option value="texte">Titre et texte</option><option value="chiffres">Chiffres clés</option>
+    <option value="cartes">Trois cartes</option><option value="colonnes">Deux colonnes</option>
+    <option value="tableau">Tableau</option><option value="flux">Flux en étapes</option>
+    <option value="route">Feuille de route</option><option value="decisions">Décisions (fond sombre)</option>
+    <option value="couverture">Couverture</option>
+    <option value="citation">Citation</option><option value="photo">Image pleine page</option>
+    <option value="avantapres">Avant / après</option><option value="frise">Frise chronologique</option>
+  </select><button type="button" class="ico" data-act="dup" title="Dupliquer la slide" aria-label="Dupliquer la slide">⧉</button><button type="button" class="ico" data-act="del" title="Supprimer la slide" aria-label="Supprimer la slide">🗑︎</button></span>
+  <span class="tb-g"><button type="button" class="ico" data-act="left" title="Déplacer la slide à gauche (Alt+←)" aria-label="Déplacer la slide à gauche">◀</button><button type="button" class="ico" data-act="right" title="Déplacer la slide à droite (Alt+→)" aria-label="Déplacer la slide à droite">▶</button></span>
+  <span class="tb-g"><button type="button" data-act="steps" aria-pressed="false" title="Apparition progressive des puces, cartes, étapes et lignes">▸ Progressif</button><select data-act="variant" title="Fond de la slide">
+    <option value="">Fond normal</option><option value="alt">Fond secondaire</option>
+    <option value="dark">Fond sombre</option><option value="cover dark">Couverture sombre</option><option value="cover">Couverture claire</option><option value="photo">Image pleine page</option>
+  </select></span>
+  <span class="tb-spacer"></span>
+  <span class="tb-g"><button type="button" class="ico" data-act="overview" title="Vue d'ensemble (O)" aria-label="Vue d'ensemble">▦</button><button type="button" class="ico" data-act="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button><button type="button" class="ico" data-act="redo" title="Rétablir (Ctrl+Y)" aria-label="Rétablir">↷</button></span>
+  <span class="tb-g"><button type="button" class="ico" data-act="export" title="Exporter : PDF, PowerPoint, Markdown (X hors édition)" aria-label="Exporter">⇩</button><button type="button" class="ico" data-act="help" title="Raccourcis et commandes (?)" aria-label="Raccourcis et commandes">?</button><button type="button" class="ico" data-act="dock" title="Barre en haut ou en bas de l'écran" aria-label="Barre en haut ou en bas de l'écran">⇵</button><button type="button" class="ico" data-act="collapse" title="Replier la barre" aria-label="Replier la barre">▴</button></span>
+ </div>
+ <div class="tb-row"><span class="tb-label" title="Le bloc courant est celui du curseur (cadre pointillé)">Bloc</span>
+  <span class="tb-g"><select data-act="block" title="Ajouter un bloc après celui où se trouve le curseur">
+    <option value="">＋ Bloc…</option>
+    <option value="para">Paragraphe</option><option value="h3">Sous-titre</option><option value="list">Liste à puces</option>
+    <option value="big">Grand chiffre</option><option value="image">Image…</option><option value="button">Bouton (lien)</option>
+    <option value="table">Tableau</option><option value="cards">Trois cartes</option><option value="cols">Deux colonnes</option><option value="flow">Flux en étapes</option>
+    <option value="quote">Citation</option><option value="compare">Avant / après</option><option value="timeline">Frise chronologique</option>
+  </select></span>
+  <span class="tb-g"><button type="button" class="ico" data-fmt="bold" title="Gras (Ctrl+B)" aria-label="Gras"><b>G</b></button><button type="button" class="ico" data-fmt="italic" title="Italique (Ctrl+I)" aria-label="Italique"><i>I</i></button><button type="button" class="ico" data-fmt="link" title="Lien sur le texte sélectionné (Ctrl+K)" aria-label="Lien sur le texte sélectionné">🔗︎</button></span>
+  <span class="tb-g"><button type="button" class="ico" data-act="blk-up" title="Monter le bloc" aria-label="Monter le bloc">↑</button><button type="button" class="ico" data-act="blk-down" title="Descendre le bloc" aria-label="Descendre le bloc">↓</button><button type="button" class="ico" data-act="blk-del" title="Supprimer le bloc" aria-label="Supprimer le bloc">✕</button></span>
+  <span class="tb-ctx"></span>
+  <label class="tb-link" hidden>Lien <input type="text" data-act="href" spellcheck="false" placeholder="https://… ou page.html"></label>
+  <span class="tb-hint">bloc courant : celui du curseur (cadre pointillé)</span>
+ </div>
+ <input type="file" data-act="file" accept="image/*" hidden>
+</div>
+<form id="theme-panel" aria-label="Thème du deck">
+  <b>Thème du deck</b>
+  <div class="palettes" aria-label="Palettes prêtes"></div>
+  <label>Accent <input type="color" data-var="--accent"></label>
+  <label>Sombre <input type="color" data-var="--dark"></label>
+  <label>Clair <input type="color" data-var="--light"></label>
+  <label>Clair secondaire <input type="color" data-var="--light-2"></label>
+  <label>Police des titres <input type="text" data-var="--font-heading" spellcheck="false" list="font-list"></label>
+  <label>Police du texte <input type="text" data-var="--font-body" spellcheck="false" list="font-list"></label>
+  <datalist id="font-list">
+    <option value="Libre Baskerville"><option value="Source Serif 4"><option value="Merriweather"><option value="Lora"><option value="Playfair Display">
+    <option value="Public Sans"><option value="Inter"><option value="IBM Plex Sans"><option value="DM Sans"><option value="Roboto"><option value="Open Sans"><option value="Montserrat">
+    <option value="Georgia"><option value="Arial"><option value="Segoe UI"><option value="Calibri"><option value="Verdana">
+  </datalist>
+  <p class="contrast" aria-live="polite"></p>
+  <p class="hint">Polices : un nom de Google Fonts, ou une police système (Georgia, Arial, Segoe UI…). Ctrl+S enregistre le thème avec le deck.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="theme-reset">Annuler les changements</button><button type="button" id="theme-yaml" title="Pour en faire le thème de tous les decks du projet">Copier pour deck-theme.yml</button><button type="button" id="theme-close">Fermer</button></div>
+  <textarea class="yaml" readonly hidden rows="7"></textarea>
+</form>
+
+<script>
+/* Deck autonome — TOOLS/deck.mjs. Clavier : ← → (Page↑ Page↓ en édition) · F plein écran ·
+   N notes · E édition (Échap pour sortir) · T thème · Ctrl+S enregistrer.
+   Le fichier enregistré EST le deck : il se rouvre tel quel, et les exports partent de lui. */
+let slides = [...document.querySelectorAll(".slide")];
+const stage = document.getElementById("stage");
+const notes = document.getElementById("notes");
+const hud = document.getElementById("hud");
+const overlay = document.getElementById("overlay");
+const frame = overlay.querySelector("iframe");
+const panel = document.getElementById("theme-panel");
+const themeStyle = document.getElementById("deck-theme");
+const fontsLink = document.getElementById("deck-fonts");
+let i = Math.min(Math.max(parseInt(location.hash.slice(1), 10) - 1 || 0, 0), slides.length - 1);
+let editing = false, dirty = false, fileHandle = null, overflowing = [];
+const baseTitle = document.title; // l'onglet porte « • » tant que ce n'est pas enregistré
+
+// En édition, la slide tient entre la barre et le panneau de notes : rien d'elle n'est caché.
+function fit() {
+  let top = 0, bottom = 0;
+  const tb = typeof toolbar !== "undefined" ? toolbar : null;
+  if (editing && tb) {
+    const r = tb.getBoundingClientRect();
+    if (tb.classList.contains("bottom")) bottom = innerHeight - r.top + 8; else top = r.bottom + 8;
+    if (notes.classList.contains("on")) {
+      if (tb.classList.contains("bottom")) tb.style.bottom = (notes.offsetHeight + 8) + "px"; // barre posée sur les notes
+      bottom = Math.max(bottom, notes.offsetHeight + 8) + (tb.classList.contains("bottom") ? r.height + 8 : 0);
+    } else tb.style.bottom = "";
+  } else if (tb) tb.style.bottom = "";
+  const h = Math.max(200, innerHeight - top - bottom), s = Math.min(innerWidth / 1920, h / 1080);
+  stage.style.top = (top + h / 2) + "px";
+  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+// Repère les slides dont le contenu mord sur le pied de page (ou sur la marge basse sans pied de page).
+function checkOverflow() {
+  overflowing = [];
+  slides.forEach((el, k) => {
+    const was = el.classList.contains("on");
+    el.classList.add("on");
+    const bottom = [...el.children] // (l'image de fond d'une slide @photo, posée en absolu, ne compte pas)
+      .filter((c) => c.tagName !== "ASIDE" && !c.classList.contains("footer") && getComputedStyle(c).position !== "absolute")
+      .reduce((m, c) => Math.max(m, c.offsetTop + c.offsetHeight), 0);
+    const f = el.querySelector(".footer");
+    const limit = f ? f.offsetTop - 12 : 1080 - 128;
+    if (!was) el.classList.remove("on");
+    if (bottom > limit) overflowing.push(k + 1);
+  });
+}
+function renderHud() {
+  const keys = editing ? "ÉDITION · Page↑ Page↓ · Alt+← → déplacer · Ctrl+S enregistrer · Échap quitter" : "← → · F plein écran · P présentateur · B écran noir · L laser · N notes · O vue d'ensemble · E éditer · T thème";
+  const warn = overflowing.length ? ` · ⚠ déborde : ${overflowing.join(", ")}` : "";
+  const st = slides[i]?.classList.contains("playing") ? ` · étape ${stepShown}/${stepItems(slides[i]).length}` : "";
+  hud.textContent = `${i + 1} / ${slides.length}${st}${laserOn ? " · LASER (L pour couper)" : ""} · ${keys}${dirty ? " · non enregistré" : ""}${warn}`;
+  hud.classList.toggle("warn", overflowing.length > 0 || dirty);
+  document.title = (dirty ? "• " : "") + baseTitle;
+}
+// Éléments dévoilés un à un sur une slide @steps, dans l'ordre du document.
+const STEP_SEL = ":scope > ul > li, :scope > .grid > :not(.arrow), :scope > .flow > .step, :scope > .timeline > li, :scope > table tr:not(:first-child), :scope > .btn-row";
+let stepShown = 0;
+const stepItems = (sl) => [...sl.querySelectorAll(STEP_SEL)];
+/** mode : "first" (on arrive en avançant), "last" (en reculant) ; absent = tout visible
+    (exports, vue d'ensemble, édition, lien direct). */
+function show(n, mode) {
+  i = Math.min(Math.max(n, 0), slides.length - 1);
+  const before = slides.findIndex((el) => el.classList.contains("on"));
+  slides.forEach((el, k) => { el.classList.toggle("on", k === i); el.classList.remove("enter"); });
+  if (mode && before !== i && !editing) { void slides[i].offsetWidth; slides[i].classList.add("enter"); } // relance du fondu
+  document.getElementById("progress").style.width = (100 * (i + 1) / slides.length) + "%";
+  for (const sl of slides) { sl.classList.remove("playing"); sl.querySelectorAll(".step-item").forEach((e) => e.classList.remove("step-item", "shown")); }
+  stepShown = 0;
+  if (mode && !editing && slides[i].classList.contains("steps")) {
+    const items = stepItems(slides[i]);
+    items.forEach((e) => e.classList.add("step-item"));
+    slides[i].classList.add("playing");
+    if (mode === "last") { items.forEach((e) => e.classList.add("shown")); stepShown = items.length; }
+  }
+  const a = slides[i].querySelector("aside");
+  notes.textContent = a ? a.textContent.trim() : "";
+  history.replaceState(null, "", "#" + (i + 1));
+  if (editing) { syncToolbar(); if (typeof setCurBlock === "function") { setCurBlock(null); anchorEl = null; syncCtx(); } }
+  if (typeof presenter !== "undefined" && presenter && !presenter.closed) updatePresenter();
+  renderHud();
+}
+function touch() { dirty = true; renderHud(); }
+const helpBox = document.getElementById("help");
+function toggleHelp(on = !helpBox.classList.contains("on")) { helpBox.classList.toggle("on", on); }
+helpBox.addEventListener("click", (e) => { if (e.target === helpBox) toggleHelp(false); });
+let laserOn = false; // pointeur laser (touche L) : un clic sur la slide ne fait alors plus avancer
+/** Avancer / reculer d'un pas : un élément d'une slide @steps, sinon la slide voisine. */
+function advance(d) {
+  const sl = slides[i];
+  if (sl.classList.contains("playing")) {
+    const items = stepItems(sl);
+    if (d > 0 && stepShown < items.length) { items[stepShown++].classList.add("shown"); stepChanged(); return; }
+    if (d < 0 && stepShown > 0) { items[--stepShown].classList.remove("shown"); stepChanged(); return; }
+  }
+  const j = i + d;
+  if (j < 0 || j >= slides.length) return;
+  show(j, d > 0 ? "first" : "last");
+}
+function stepChanged() {
+  renderHud();
+  if (typeof presenter !== "undefined" && presenter && !presenter.closed) updatePresenter();
+}
+
+/* ---------- page liée par-dessus les slides (liens data-overlay) ---------- */
+function openOverlay(href) { if (frame.getAttribute("src") !== href) frame.setAttribute("src", href); overlay.classList.add("on"); frame.focus(); }
+function closeOverlay() { overlay.classList.remove("on"); document.body.focus(); }
+document.getElementById("overlay-close").addEventListener("click", closeOverlay);
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-overlay]");
+  if (a && !editing) { e.preventDefault(); openOverlay(a.getAttribute("href")); }
+});
+
+/* ---------- thème ---------- */
+// Le thème vit dans <style id="deck-theme"> : le panneau le réécrit, Ctrl+S l'enregistre avec le deck.
+const THEME_VARS = ["--accent", "--dark", "--light", "--light-2", "--font-heading", "--font-body"];
+const readTheme = () => {
+  const cs = getComputedStyle(document.documentElement);
+  return Object.fromEntries(THEME_VARS.map((v) => [v, cs.getPropertyValue(v).trim().replace(/^["']|["']$/g, "")]));
+};
+const initialTheme = readTheme();
+// Polices système : jamais demandées à Google Fonts (il servirait une police web homonyme).
+const SYSTEM_FONTS = ["Georgia", "Arial", "Verdana", "Tahoma", "Trebuchet MS", "Times New Roman", "Segoe UI", "Calibri", "Cambria", "Courier New"];
+const fontsHref = (t) => {
+  // Style « dossier » : IBM Plex Mono en plus, pour les chiffres et les données.
+  const mono = document.documentElement.dataset.deckStyle === "dossier" ? ["IBM Plex Mono"] : [];
+  const web = [...new Set([t["--font-heading"], t["--font-body"], ...mono])].filter((f) => f && !SYSTEM_FONTS.includes(f.trim()));
+  return web.length ? "https://fonts.googleapis.com/css2?" + web.map((f) => "family=" + f.trim().replace(/\s+/g, "+") + ":wght@400;700").join("&") + "&display=swap" : "data:text/css,";
+};
+function applyTheme(t) {
+  themeStyle.textContent = ":root {\n" + THEME_VARS.map((v) =>
+    `  ${v}: ${v.startsWith("--font") ? `"${t[v]}"` : t[v]};`).join("\n") + "\n}";
+  fontsLink.href = fontsHref(t);
+  document.fonts?.ready.then(() => { checkOverflow(); renderHud(); });
+}
+function syncPanel(t) { for (const inp of panel.querySelectorAll("[data-var]")) inp.value = t[inp.dataset.var]; }
+panel.addEventListener("input", () => {
+  const t = Object.fromEntries([...panel.querySelectorAll("[data-var]")].map((inp) => [inp.dataset.var, inp.value.trim()]));
+  applyTheme(t); touch(); scheduleCommit(); updateContrast();
+});
+document.getElementById("theme-reset").addEventListener("click", () => { syncPanel(initialTheme); applyTheme(initialTheme); touch(); commit(); });
+document.getElementById("theme-close").addEventListener("click", () => panel.classList.remove("on"));
+function togglePanel() { syncPanel(readTheme()); panel.classList.toggle("on"); updateContrast(); }
+// Palettes prêtes : couleurs seules (les polices restent celles du deck). « Du fichier » = le thème
+// à l'ouverture.
+const PALETTES = {
+  "Du fichier": null,
+  "Sienne": { "--accent": "#B5561F", "--dark": "#1B2A3A", "--light": "#F6F4EF", "--light-2": "#EAE7DF" },
+  "Marine": { "--accent": "#22417B", "--dark": "#15181E", "--light": "#F9F9FF", "--light-2": "#EEF0F7" },
+  "Sobre": { "--accent": "#3D4F63", "--dark": "#1F2328", "--light": "#FAFAFA", "--light-2": "#EDEFF2" },
+  "Contrastée": { "--accent": "#0B57D0", "--dark": "#0B0F14", "--light": "#FFFFFF", "--light-2": "#F1F3F6" },
+  "Forêt": { "--accent": "#2E7D4F", "--dark": "#14261C", "--light": "#F7F8F4", "--light-2": "#E9EFE6" },
+};
+const palBox = panel.querySelector(".palettes");
+for (const [name, pal] of Object.entries(PALETTES)) {
+  const c = pal ?? initialTheme;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.dataset.palette = name;
+  btn.innerHTML = '<span class="sw">' + ["--accent", "--dark", "--light", "--light-2"].map((v) => `<i style="background:${c[v]}"></i>`).join("") + "</span>";
+  btn.append(name);
+  palBox.appendChild(btn);
+}
+palBox.addEventListener("click", (e) => {
+  const name = e.target.closest("[data-palette]")?.dataset.palette;
+  if (!name) return;
+  const t = { ...readTheme(), ...(PALETTES[name] ?? initialTheme) };
+  syncPanel(t); applyTheme(t); updateContrast(); touch(); commit();
+});
+// Contraste WCAG en direct : texte courant, boutons, texte sur slide sombre.
+const hexRgb = (h) => { const m = String(h).trim().match(/^#?([0-9a-f]{6})$/i); return m ? [0, 2, 4].map((k) => parseInt(m[1].slice(k, k + 2), 16)) : [0, 0, 0]; };
+const mixRgb = (a, b, w) => a.map((v, k) => v * w + b[k] * (1 - w));
+const lumi = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+const ratioOf = (a, b) => { const [x, y] = [lumi(a), lumi(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+function updateContrast() {
+  const t = readTheme(), acc = hexRgb(t["--accent"]), dk = hexRgb(t["--dark"]), lt = hexRgb(t["--light"]), lt2 = hexRgb(t["--light-2"]);
+  const checks = [
+    ["texte", Math.min(ratioOf(dk, lt), ratioOf(dk, lt2)), 4.5],
+    ["sur-titres", ratioOf(mixRgb(acc, [0, 0, 0], 0.8), lt), 4.5],
+    ["boutons", ratioOf(lt, acc), 3],
+    ["slides sombres", ratioOf(lt, dk), 4.5],
+  ];
+  panel.querySelector(".contrast").innerHTML = "Contraste : " + checks.map(([n, r, min]) =>
+    `<span class="${r < min ? "bad" : ""}">${n} ${r.toFixed(1)}:1 ${r < min ? "⚠ trop faible" : "✓"}</span>`).join(" · ");
+  return checks.map(([n, r, min]) => ({ n, r, ok: r >= min }));
+}
+function themeYaml() {
+  const t = readTheme();
+  return ["# deck-theme.yml — thème de tous les decks de ce dossier (skill slides)",
+    `accent: "${t["--accent"].toUpperCase()}"`, `dark: "${t["--dark"].toUpperCase()}"`, `light: "${t["--light"].toUpperCase()}"`, `light2: "${t["--light-2"].toUpperCase()}"`,
+    `heading: ${t["--font-heading"]}`, `body: ${t["--font-body"]}`].join("\n");
+}
+document.getElementById("theme-yaml").addEventListener("click", async () => {
+  const ta = panel.querySelector(".yaml");
+  ta.value = themeYaml(); ta.hidden = false; ta.select();
+  try { await navigator.clipboard.writeText(ta.value); ta.title = "Copié dans le presse-papiers"; } catch { document.execCommand("copy"); }
+});
+
+/* ---------- édition ---------- */
+function setEditing(on) {
+  editing = on;
+  if (on && laserOn) setLaser(false);
+  document.body.classList.toggle("editing", on);
+  for (const s of slides) for (const el of s.children) {
+    if (el.tagName === "ASIDE") continue;
+    if (on) el.setAttribute("contenteditable", "true"); else el.removeAttribute("contenteditable");
+  }
+  if (on) { notes.setAttribute("contenteditable", "true"); notes.classList.add("on"); syncToolbar(); }
+  else { notes.removeAttribute("contenteditable"); notes.classList.remove("on"); checkOverflow(); }
+  renderHud(); fit(); // la slide se range entre la barre et les notes (ou reprend tout l'écran)
+}
+/* ---------- gestion des slides (barre de l'éditeur) ---------- */
+const toolbar = document.getElementById("toolbar");
+const variantSel = toolbar.querySelector("[data-act=variant]");
+// Le pied de page porte « texte · n » : après tout changement d'ordre, n suit la position.
+function renumber() {
+  slides.forEach((s, k) => { const f = s.querySelector(".footer"); if (f) f.textContent = f.textContent.replace(/\d+\s*$/, String(k + 1)); });
+}
+const footerText = () => document.querySelector(".slide .footer")?.textContent.replace(/\s*·\s*\d+\s*$/, "") ?? "";
+function footerEl() {
+  const p = document.createElement("p");
+  p.className = "footer"; p.textContent = footerText() + " · 0";
+  if (editing) p.setAttribute("contenteditable", "true");
+  return p;
+}
+function editable(sec) { if (editing) for (const el of sec.children) if (el.tagName !== "ASIDE") el.setAttribute("contenteditable", "true"); }
+function restructure(target) {
+  slides = [...stage.querySelectorAll(".slide")];
+  renumber(); touch(); checkOverflow(); show(target); syncToolbar(); commit();
+  if (overview.classList.contains("on")) renderOverview();
+}
+function syncToolbar() {
+  const c = slides[i].classList;
+  const sb = toolbar.querySelector("[data-act=steps]");
+  sb.setAttribute("aria-pressed", String(c.contains("steps")));
+  sb.textContent = c.contains("steps") ? "▾ Progressif : oui" : "▸ Progressif";
+  variantSel.value = c.contains("photo") ? "photo" : c.contains("cover") ? (c.contains("dark") ? "cover dark" : "cover") : c.contains("dark") ? "dark" : c.contains("alt") ? "alt" : "";
+  toolbar.querySelector("[data-act=del]").disabled = slides.length < 2;
+  toolbar.querySelector("[data-act=left]").disabled = i === 0;
+  toolbar.querySelector("[data-act=right]").disabled = i === slides.length - 1;
+  toolbar.querySelector("[data-act=undo]").disabled = !undoPast.length && !pendingCommit;
+  toolbar.querySelector("[data-act=redo]").disabled = !undoFuture.length;
+}
+// Modèles de slide : le même HTML que produit deck.mjs pour les blocs correspondants, pour que
+// check, les exports et export --md les traitent comme une slide écrite en .md. Les textes à
+// remplir sont entre crochets : check les signale tant qu'ils restent tels quels.
+// (Garder en phase avec blocks() de deck.mjs — TOOLS/deck-tests/modeles.mjs le vérifie.)
+const head2 = (t) => `<p class="eyebrow">[Sur-titre]</p>\n<h2>[${t}]</h2>\n`;
+const card = (inner, cls = "card") => `<div class="${cls}">${inner}</div>`;
+const QUOTE_HTML = '<blockquote class="quote"><p>[La phrase citée.]</p><p class="cite">— [Auteur, fonction]</p></blockquote>';
+const COMPARE_HTML = '<div class="grid compare">' + card('<h3>[Avant]</h3>\n<p>[Comment c\'était.]</p>', "card before") +
+  '<span class="arrow" aria-hidden="true">→</span>' + card('<h3>[Après]</h3>\n<p>[Ce qui a changé.]</p>', "card after") + '</div>';
+const TIMELINE_LI = '<li><span class="dot"></span><span class="when">[Date]</span><span class="what">[Ce qui se passe]</span></li>';
+const TIMELINE_HTML = (n) => '<ol class="timeline">' + TIMELINE_LI.repeat(n) + '</ol>';
+// Image de remplacement d'une slide @photo : déposer une vraie image dessus la remplace.
+const PHOTO_PLACEHOLDER = '<img class="pic" alt="Image à remplacer" src="data:image/svg+xml;base64,' + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#5B6472"/><text x="960" y="380" fill="#E8ECF0" font-family="Arial" font-size="56" text-anchor="middle">D&#233;poser une image ici</text></svg>') + '">';
+const LAYOUTS = {
+  texte: { cls: "", html: head2("Titre de la slide") + '<p class="lead">[Le message de la slide, en une ou deux phrases.]</p>' },
+  chiffres: { cls: "", html: head2("Ce que disent les chiffres") + '<div class="grid">' +
+    [1, 2, 3].map(() => card('<p class="big">[0]</p>\n<p>[ce que mesure ce chiffre]</p>')).join("") + '</div>' },
+  cartes: { cls: "", html: head2("Trois points") + '<div class="grid">' +
+    [1, 2, 3].map(() => card('<h3>[Titre]</h3>\n<p>[Une ou deux phrases.]</p>')).join("") + '</div>' },
+  colonnes: { cls: "", html: head2("Deux faces") + '<div class="grid">' +
+    [1, 2].map(() => card('<h3>[Titre]</h3>\n<ul><li>[Point]</li><li>[Point]</li></ul>', "col")).join("") + '</div>' },
+  tableau: { cls: "", html: head2("Le détail") + '<table>\n<tr><th>[Colonne]</th><th>[Colonne]</th><th>[Colonne]</th></tr>\n' +
+    [1, 2, 3].map(() => '<tr><td>[…]</td><td>[…]</td><td>[…]</td></tr>\n').join("") + '</table>' },
+  flux: { cls: "", html: head2("Comment ça marche") + '<div class="flow">' +
+    [1, 2, 3, 4].map((n) => (n > 1 ? '<span class="arrow" aria-hidden="true">→</span>' : "") + `<div class="step"><span class="num">${n}</span><span>[Étape]</span></div>`).join("") + '</div>' },
+  route: { cls: "", html: head2("Feuille de route") + '<ul class="roadmap">' +
+    [["done", "Fait"], ["wip", "En cours"], ["todo", "Prévu"]].map(([c, l]) => `<li class="${c}"><span class="st">${l}</span><span>[Chantier]</span></li>`).join("") + '</ul>' },
+  decisions: { cls: "dark", html: '<p class="eyebrow">Ce qu\'on attend de cette réunion</p>\n<h2>[Les décisions à prendre]</h2>\n<div class="grid g4">' +
+    [1, 2, 3, 4].map((n) => card(`<h3>${n}. [Décision]</h3>\n<p><b>Proposition :</b> [ce que je propose]</p>`)).join("") + '</div>' },
+  couverture: { cls: "cover dark", html: '<p class="eyebrow">[Projet · type de réunion]</p>\n<h1>[Le message en une phrase]</h1>\n<p class="lead">[Date · contexte]</p>' },
+  citation: { cls: "", html: '<p class="eyebrow">[Sur-titre]</p>\n' + QUOTE_HTML },
+  photo: { cls: "photo", html: PHOTO_PLACEHOLDER + '\n<p class="eyebrow">[Sur-titre]</p>\n<h2>[Ce que montre l\'image]</h2>\n<p class="lead">[Une phrase de contexte.]</p>' },
+  avantapres: { cls: "", html: head2("Ce qui change") + COMPARE_HTML },
+  frise: { cls: "", html: head2("Les étapes") + TIMELINE_HTML(4) },
+};
+function layoutSlide(name) {
+  const l = LAYOUTS[name] ?? LAYOUTS.texte;
+  const sec = document.createElement("section");
+  sec.className = ("slide " + l.cls).trim();
+  sec.innerHTML = l.html;
+  if (!sec.classList.contains("cover") && footerText()) sec.appendChild(footerEl());
+  return sec;
+}
+const blankSlide = () => layoutSlide("texte");
+function moveSlide(d) {
+  const j = i + d;
+  if (j < 0 || j >= slides.length) return;
+  if (d < 0) slides[j].before(slides[i]); else slides[j].after(slides[i]);
+  restructure(j);
+}
+toolbar.addEventListener("click", (e) => {
+  const act = e.target.closest("button")?.dataset.act;
+  if (!act) return;
+  if (act === "dup") {
+    const sec = slides[i].cloneNode(true);
+    sec.classList.remove("on");
+    editable(sec);
+    slides[i].after(sec);
+    restructure(i + 1);
+  } else if (act === "del" && slides.length > 1) {
+    slides[i].remove();
+    restructure(Math.min(i, slides.length - 2));
+  } else if (act === "help") toggleHelp(true);
+  else if (act === "export") openExport();
+  else if (act === "collapse") setCollapsed(true);
+  else if (act === "expand") setCollapsed(false);
+  else if (act === "dock") setDock(!toolbar.classList.contains("bottom"));
+  else if (act === "blk-up") moveBlock(-1);
+  else if (act === "blk-down") moveBlock(1);
+  else if (act === "blk-del") deleteBlock();
+  else if (act === "steps") { slides[i].classList.toggle("steps"); restructure(i); }
+  else if (act === "overview") openOverview();
+  else if (act === "undo") undo();
+  else if (act === "redo") redo();
+  else if (act === "left") moveSlide(-1);
+  else if (act === "right") moveSlide(1);
+});
+const layoutSel = toolbar.querySelector("[data-act=layout]");
+layoutSel.addEventListener("change", () => {
+  if (!layoutSel.value) return;
+  const sec = layoutSlide(layoutSel.value);
+  editable(sec);
+  slides[i].after(sec);
+  layoutSel.value = ""; // le menu redevient « + Nouvelle slide… »
+  restructure(i + 1);
+});
+variantSel.addEventListener("change", () => {
+  const c = slides[i].classList;
+  c.remove("cover", "dark", "alt", "photo");
+  if (variantSel.value) c.add(...variantSel.value.split(" "));
+  // Image pleine page sans image : on en pose une à remplacer (glisser-déposer dessus)
+  if (c.contains("photo") && !slides[i].querySelector(":scope > .pic")) slides[i].insertAdjacentHTML("afterbegin", PHOTO_PLACEHOLDER);
+  // Une couverture n'a pas de pied de page ; une slide qui cesse d'en être une le retrouve.
+  const f = slides[i].querySelector(".footer");
+  if (c.contains("cover") && f) f.remove();
+  if (!c.contains("cover") && !f && footerText()) {
+    const aside = slides[i].querySelector("aside");
+    aside ? aside.before(footerEl()) : slides[i].appendChild(footerEl());
+  }
+  restructure(i);
+});
+stage.addEventListener("input", () => { touch(); scheduleCommit(); });
+notes.addEventListener("input", () => {
+  let a = slides[i].querySelector("aside");
+  if (!a) { a = document.createElement("aside"); slides[i].appendChild(a); }
+  a.textContent = notes.innerText;
+  touch(); scheduleCommit();
+});
+
+/* ---------- vue d'ensemble ---------- */
+const overview = document.getElementById("overview");
+const ovGrid = overview.querySelector(".ov-grid");
+let ovFrom = null;
+function renderOverview() {
+  checkOverflow();
+  const over = new Set(overflowing);
+  ovGrid.textContent = "";
+  slides.forEach((sl, k) => {
+    const item = document.createElement("div");
+    item.className = "ov-item" + (k === i ? " cur" : "");
+    item.draggable = true;
+    item.dataset.k = k;
+    const frame = document.createElement("div"); frame.className = "ov-frame";
+    const scale = document.createElement("div"); scale.className = "ov-scale";
+    const clone = sl.cloneNode(true);
+    clone.classList.remove("on");
+    clone.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
+    clone.querySelectorAll(".blk-cur, .selected").forEach((el) => el.classList.remove("blk-cur", "selected"));
+    clone.removeAttribute("contenteditable");
+    scale.appendChild(clone); frame.appendChild(scale);
+    const cap = document.createElement("div"); cap.className = "ov-cap";
+    const tmp = document.createElement("div"); // un <br> de titre vaut une espace
+    tmp.innerHTML = (sl.querySelector("h1, h2")?.innerHTML ?? "").replace(/<br\s*\/?>/gi, " ");
+    const title = tmp.textContent.replace(/\s+/g, " ").trim();
+    cap.innerHTML = "<span></span>" + (over.has(k + 1) ? '<span class="ov-warn">⚠ déborde</span>' : "");
+    cap.firstChild.textContent = (k + 1) + ". " + (title.length > 48 ? title.slice(0, 47) + "…" : title);
+    item.append(frame, cap);
+    ovGrid.appendChild(item);
+  });
+  fitOverview();
+}
+function fitOverview() {
+  for (const fr of ovGrid.querySelectorAll(".ov-frame")) fr.firstChild.style.transform = `scale(${fr.clientWidth / 1920})`;
+}
+// En édition, la vue fonctionne comme une trieuse : un clic sélectionne la slide (la barre, qui
+// reste visible au-dessus, agit alors sur elle), un 2e clic ou un double-clic l'ouvre.
+// Hors édition, un clic ouvre.
+const ovHead = overview.querySelector(".ov-head");
+function placeOverview() {
+  const top = editing && !toolbar.classList.contains("bottom") ? Math.ceil(toolbar.getBoundingClientRect().bottom) + 8 : 0; // sous la barre, qui peut tenir sur 2 lignes
+  // La zone qui défile commence sous la barre, l'en-tête colle à son bord. (Un padding-top + un
+  // top collant du même montant décalait l'en-tête deux fois : il recouvrait la 1re rangée.)
+  overview.style.top = top + "px";
+  ovHead.textContent = editing
+    ? "Vue d'ensemble — clic : sélectionner (la barre agit sur la slide sélectionnée) · 2e clic, double-clic ou Entrée : ouvrir · flèches : se déplacer · glisser ⠿ : réordonner · Échap : fermer"
+    : "Vue d'ensemble — clic ou Entrée : ouvrir · flèches : se déplacer · glisser ⠿ : réordonner · Échap ou O : fermer";
+}
+/** Flèches dans la vue : la sélection se déplace (↑ ↓ d'une rangée), Entrée ouvre. */
+function overviewKey(e) {
+  const items = [...ovGrid.querySelectorAll(".ov-item")];
+  let k = items.findIndex((x) => x.classList.contains("cur"));
+  if (k < 0) k = 0;
+  const cols = items.filter((x) => x.offsetTop === items[0].offsetTop).length || 1;
+  const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
+  if (d) {
+    e.preventDefault();
+    const j = Math.min(Math.max(k + d, 0), items.length - 1);
+    items.forEach((x, n) => x.classList.toggle("cur", n === j));
+    items[j].scrollIntoView({ block: "nearest" });
+    if (editing) show(j); // en édition, la sélection est la slide courante : la barre agit dessus
+    return true;
+  }
+  if (e.key === "Enter") { e.preventDefault(); openFromOverview(k); return true; }
+  return false;
+}
+function openOverview() {
+  overview.classList.add("on"); document.body.classList.add("ov-open");
+  placeOverview();
+  renderOverview(); // visible d'abord : les vignettes se mesurent sur sa largeur
+  ovGrid.querySelector(".cur")?.scrollIntoView({ block: "center" });
+}
+function closeOverview() { overview.classList.remove("on"); document.body.classList.remove("ov-open"); ovGrid.textContent = ""; }
+function openFromOverview(k) { closeOverview(); show(k); }
+ovGrid.addEventListener("click", (e) => {
+  const it = e.target.closest(".ov-item");
+  if (!it) return;
+  const k = +it.dataset.k;
+  if (!editing || it.classList.contains("cur")) { openFromOverview(k); return; }
+  show(k); // sélection : la slide devient la slide courante, la barre se met à jour
+  for (const x of ovGrid.querySelectorAll(".ov-item")) x.classList.toggle("cur", x === it);
+});
+ovGrid.addEventListener("dblclick", (e) => { const it = e.target.closest(".ov-item"); if (it) openFromOverview(+it.dataset.k); });
+ovGrid.addEventListener("dragstart", (e) => {
+  const it = e.target.closest(".ov-item"); if (!it) return;
+  ovFrom = +it.dataset.k; it.classList.add("dragging");
+  e.dataTransfer.effectAllowed = "move";
+});
+ovGrid.addEventListener("dragover", (e) => {
+  const it = e.target.closest(".ov-item"); if (!it || ovFrom === null) return;
+  e.preventDefault();
+  for (const x of ovGrid.querySelectorAll(".over")) if (x !== it) x.classList.remove("over");
+  it.classList.add("over");
+});
+ovGrid.addEventListener("dragend", () => { ovFrom = null; for (const x of ovGrid.querySelectorAll(".over, .dragging")) x.classList.remove("over", "dragging"); });
+ovGrid.addEventListener("drop", (e) => {
+  const it = e.target.closest(".ov-item"); if (!it || ovFrom === null) return;
+  e.preventDefault();
+  const to = +it.dataset.k, from = ovFrom;
+  ovFrom = null;
+  if (to === from) { renderOverview(); return; }
+  // Déposée sur une vignette : la slide prend sa place (avant elle en remontant, après en descendant).
+  if (to < from) slides[to].before(slides[from]); else slides[to].after(slides[from]);
+  restructure(to);
+  renderOverview();
+});
+addEventListener("resize", () => { if (overview.classList.contains("on")) { placeOverview(); fitOverview(); } });
+
+/* ---------- pointeur laser ---------- */
+// Touche L (hors édition). Le point suit la souris sur la page ; depuis la fenêtre présentateur,
+// la souris promenée sur la slide en cours déplace le point sur l'écran de la salle.
+const laser = document.getElementById("laser");
+function setLaser(on) {
+  laserOn = on;
+  document.body.classList.toggle("laser", on);
+  if (!on) laser.classList.remove("here");
+  renderHud();
+}
+function laserAt(x, y) { laser.style.left = x + "px"; laser.style.top = y + "px"; laser.classList.add("here"); }
+addEventListener("mousemove", (e) => { if (laserOn) laserAt(e.clientX, e.clientY); });
+document.addEventListener("mouseleave", () => laser.classList.remove("here"));
+/** Depuis le présentateur : (fx, fy) = position relative sur la slide, de 0 à 1. */
+function laserFromPresenter(fx, fy) {
+  if (!laserOn) return;
+  const r = stage.getBoundingClientRect();
+  laserAt(r.left + fx * r.width, r.top + fy * r.height);
+}
+
+/* ---------- écran noir (B) et durée visée ---------- */
+const blank = document.getElementById("blank");
+let blankOn = false;
+function setBlank(on) {
+  blankOn = on; blank.classList.toggle("on", on);
+  if (typeof tickPresenter === "function" && presenter && !presenter.closed) tickPresenter();
+}
+// Durée visée (minutes) : <meta name="deck-duration">, écrite par build (duration: dans l'en-tête),
+// réglable dans la fenêtre présentateur, gardée par Ctrl+S.
+function targetMinutes() { return parseInt(document.querySelector('meta[name="deck-duration"]')?.content || "0", 10) || 0; }
+function setTargetMinutes(n) {
+  let m = document.querySelector('meta[name="deck-duration"]');
+  if (!n) { m?.remove(); touch(); return; }
+  if (!m) { m = document.createElement("meta"); m.name = "deck-duration"; document.head.appendChild(m); }
+  m.content = String(n); touch();
+}
+
+/* ---------- mode présentateur ---------- */
+// Une 2e fenêtre pour l'orateur : slide en cours, suivante, notes, chronomètres. La fenêtre
+// principale la pilote entièrement (pas de script dans la fenêtre : elle meurt avec le deck).
+// La salle ne voit que les slides — les notes ne passent plus par l'écran partagé (touche N).
+let presenter = null, presStart = 0, slideStart = 0, presTimer = null, presI = -1;
+const PRES_CSS = `
+  html, body.presenter { overflow: hidden; height: 100%; margin: 0; background: #14171C; color: #E8ECF0; font: 16px Arial, sans-serif; }
+  body.presenter { display: flex; flex-direction: column; }
+  .p-bar { display: flex; align-items: baseline; gap: 36px; padding: 12px 20px; border-bottom: 1px solid #2C313A; }
+  .p-big { font: 700 34px Arial, sans-serif; font-variant-numeric: tabular-nums; }
+  .p-lab { color: #8FA0B2; font-size: 13px; margin-right: 6px; }
+  .p-bar button { font: 600 13px Arial, sans-serif; padding: 6px 10px; border-radius: 8px; border: 1px solid #3A404B; background: #222730; color: #E8ECF0; cursor: pointer; }
+  .p-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding: 20px; }
+  .p-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .p-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #0E151D; }
+  .p-scale { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .p-scale .slide { display: flex; }
+  .p-end { position: absolute; inset: 0; display: grid; place-items: center; color: #8FA0B2; font-size: 20px; }
+  .p-prog { height: 6px; background: #2C313A; } .p-prog i { display: block; height: 100%; width: 0; background: #F2B27E; transition: width .25s; }
+  .p-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .p-row button { font: 700 13px Arial, sans-serif; padding: 3px 9px; border-radius: 6px; border: 1px solid #3A404B; background: #222730; color: #E8ECF0; cursor: pointer; }
+  #p-nextstep { color: #F2B27E; font-size: 18px; line-height: 1.4; }
+  #p-nextstep:empty { display: none; }
+  .p-notes { flex: 1; min-height: 0; overflow: auto; font-size: 24px; line-height: 1.5; white-space: pre-wrap; padding: 4px 2px; }
+  .p-notes.vide { color: #6B7480; font-style: italic; }
+  #p-total.near { color: #F2B27E; } #p-total.over { color: #FF6B5E; }
+  #p-target { font: 16px Arial, sans-serif; background: #222730; color: #E8ECF0; border: 1px solid #3A404B; border-radius: 6px; padding: 3px 6px; }`;
+const mmss = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
+function openPresenter() {
+  if (presenter && !presenter.closed) { presenter.focus(); return; }
+  presenter = window.open("", "deck-presenter", "width=1400,height=850");
+  if (!presenter) { hud.textContent = "Fenêtre présentateur bloquée par le navigateur : autoriser les fenêtres pour ce fichier."; hud.classList.add("warn"); return; }
+  const head = [...document.head.querySelectorAll('link[rel="stylesheet"], style')].map((n) => n.outerHTML).join("\n");
+  const d = presenter.document;
+  d.open();
+  d.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Présentateur — ${document.title.replace(/</g, "&lt;")}</title>${head}<style>${PRES_CSS}</style></head>
+<body class="presenter">
+  <div class="p-bar">
+    <span><span class="p-lab">Écoulé</span><span class="p-big" id="p-total">00:00</span></span>
+    <label class="p-lab">Durée visée <input id="p-target" type="number" min="0" max="600" step="1" style="width:56px"> min</label>
+    <span class="p-big" id="p-blank" style="color:#F2B27E" hidden>ÉCRAN NOIR (B)</span>
+    <span><span class="p-lab">Sur cette slide</span><span class="p-big" id="p-slide">00:00</span></span>
+    <span><span class="p-lab">Slide</span><span class="p-big" id="p-count"></span></span>
+    <span><span class="p-lab">Heure</span><span class="p-big" id="p-clock"></span></span>
+    <button type="button" id="p-reset">Remettre le chronomètre à zéro</button>
+  </div>
+  <div class="p-prog"><i id="p-prog"></i></div>
+  <div class="p-main">
+    <div class="p-col"><div class="p-frame" id="p-cur"><div class="p-scale"></div></div></div>
+    <div class="p-col">
+      <div id="p-nextstep"></div>
+      <div class="p-lab">Slide suivante</div>
+      <div class="p-frame" id="p-next"><div class="p-scale"></div></div>
+      <div class="p-row"><span class="p-lab">Notes</span><span><button type="button" id="p-small" title="Notes plus petites">A−</button> <button type="button" id="p-big" title="Notes plus grandes">A+</button></span></div>
+      <div class="p-notes" id="p-notes"></div>
+    </div>
+  </div>
+</body></html>`);
+  d.close();
+  d.getElementById("p-reset").addEventListener("click", () => { presStart = slideStart = Date.now(); tickPresenter(); });
+  // Taille des notes : préférence de cet écran (14 à 44 px)
+  const setNotesSize = (px) => { px = Math.min(44, Math.max(14, px)); d.getElementById("p-notes").style.fontSize = px + "px"; pref("notes-size", String(px)); };
+  setNotesSize(parseInt(pref("notes-size") || "24", 10));
+  d.getElementById("p-small").addEventListener("click", () => setNotesSize(parseInt(d.getElementById("p-notes").style.fontSize, 10) - 2));
+  d.getElementById("p-big").addEventListener("click", () => setNotesSize(parseInt(d.getElementById("p-notes").style.fontSize, 10) + 2));
+  const tgt = d.getElementById("p-target");
+  tgt.value = targetMinutes() || "";
+  tgt.addEventListener("input", () => { setTargetMinutes(parseInt(tgt.value, 10) || 0); tickPresenter(); });
+  presenter.addEventListener("keydown", (e) => {
+    if (blankOn && ["ArrowRight", "ArrowLeft", "PageDown", "PageUp", " "].includes(e.key)) { e.preventDefault(); setBlank(false); }
+    else if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); advance(1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); advance(-1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "l" || e.key === "L") { setLaser(!laserOn); presenter.document.body.classList.toggle("laser-on", laserOn); }
+    else if (e.key === "b" || e.key === "B") setBlank(!blankOn);
+  });
+  presenter.addEventListener("resize", fitPresenter);
+  const curFrame = d.getElementById("p-cur");
+  curFrame.addEventListener("mousemove", (e) => {
+    const r = curFrame.getBoundingClientRect();
+    laserFromPresenter((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+  curFrame.addEventListener("mouseleave", () => laser.classList.remove("here"));
+  presStart = slideStart = Date.now(); presI = i;
+  clearInterval(presTimer); presTimer = setInterval(tickPresenter, 500);
+  updatePresenter();
+}
+function slideClone(sl, keepSteps = false) {
+  const c = sl.cloneNode(true);
+  c.classList.add("on");
+  c.removeAttribute("contenteditable");
+  c.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
+  c.querySelector("aside")?.remove();
+  if (!keepSteps) { c.classList.remove("playing"); c.querySelectorAll(".step-item").forEach((e) => e.classList.remove("step-item", "shown")); }
+  return c;
+}
+function fitPresenter() {
+  if (!presenter || presenter.closed) return;
+  for (const fr of presenter.document.querySelectorAll(".p-frame")) fr.firstElementChild.style.transform = `scale(${fr.clientWidth / 1920})`;
+}
+function updatePresenter() {
+  if (!presenter || presenter.closed) return;
+  const d = presenter.document;
+  if (presI !== i) { slideStart = Date.now(); presI = i; }
+  const cur = d.querySelector("#p-cur .p-scale"), next = d.querySelector("#p-next .p-scale");
+  cur.replaceChildren(d.importNode(slideClone(slides[i], true), true)); // ce que voit la salle, étape comprise
+  next.replaceChildren();
+  d.querySelector("#p-next .p-end")?.remove();
+  if (slides[i + 1]) next.appendChild(d.importNode(slideClone(slides[i + 1]), true));
+  else { const end = d.createElement("div"); end.className = "p-end"; end.textContent = "Fin du deck"; d.getElementById("p-next").appendChild(end); }
+  const note = slides[i].querySelector("aside")?.textContent.trim() ?? "";
+  const n = d.getElementById("p-notes");
+  n.textContent = note || "Pas de notes pour cette slide.";
+  n.classList.toggle("vide", !note);
+  d.getElementById("p-prog").style.width = (100 * (i + 1) / slides.length) + "%";
+  // Slide progressive : ce que dévoilera la prochaine flèche
+  const items = slides[i].classList.contains("playing") ? stepItems(slides[i]) : [];
+  d.getElementById("p-nextstep").textContent = stepShown < items.length
+    ? "Prochain élément (" + (stepShown + 1) + "/" + items.length + ") : " + items[stepShown].innerText.replace(/\s+/g, " ").trim().slice(0, 140)
+    : "";
+  d.getElementById("p-count").textContent = `${i + 1} / ${slides.length}` +
+    (slides[i].classList.contains("playing") ? ` · étape ${stepShown}/${stepItems(slides[i]).length}` : "");
+  fitPresenter(); tickPresenter();
+}
+function tickPresenter() {
+  if (!presenter || presenter.closed) { clearInterval(presTimer); presenter = null; return; }
+  const d = presenter.document, now = Date.now();
+  const el = now - presStart, target = targetMinutes() * 60000, tot = d.getElementById("p-total");
+  tot.textContent = mmss(el) + (target ? " / " + mmss(target) : "");
+  tot.classList.toggle("over", !!target && el >= target);
+  tot.classList.toggle("near", !!target && el >= 0.8 * target && el < target);
+  d.getElementById("p-blank").hidden = !blankOn;
+  d.getElementById("p-slide").textContent = mmss(now - slideStart);
+  d.getElementById("p-clock").textContent = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+addEventListener("pagehide", () => { if (presenter && !presenter.closed) presenter.close(); });
+
+/* ---------- brouillon automatique ---------- */
+// Pendant l'édition, chaque changement est gardé (1,5 s après) dans le navigateur (IndexedDB,
+// qui accepte des images lourdes), sous le chemin du fichier. Si la page se ferme ou plante avant
+// Ctrl+S, un bandeau propose de restaurer à la réouverture. Un enregistrement réussi l'efface.
+const DRAFT_KEY = decodeURIComponent(location.pathname);
+const draftBar = document.getElementById("draft-bar");
+let draftTimer = null, pendingDraft = null;
+function draftStore(mode, fn) {
+  return new Promise((res, rej) => {
+    const open = indexedDB.open("deck-drafts", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("drafts");
+    open.onerror = () => rej(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction("drafts", mode), q = fn(tx.objectStore("drafts"));
+      tx.oncomplete = () => { open.result.close(); res(q?.result); };
+      tx.onerror = () => { open.result.close(); rej(tx.error); };
+    };
+  });
+}
+function scheduleDraft() { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 1500); }
+async function saveDraft() {
+  if (!dirty) return;
+  try { await draftStore("readwrite", (st) => st.put({ savedAt: Date.now(), html: stage.innerHTML, theme: themeStyle.textContent, fonts: fontsLink.getAttribute("href"), i }, DRAFT_KEY)); }
+  catch (e) { console.warn("Brouillon non gardé :", e); }
+}
+async function clearDraft() { clearTimeout(draftTimer); try { await draftStore("readwrite", (st) => st.delete(DRAFT_KEY)); } catch { /* rien à effacer */ } }
+// Deux états comparés sans les marquages d'affichage et d'édition.
+function normalized(html) {
+  const t = document.createElement("template"); t.innerHTML = html;
+  t.content.querySelectorAll("[contenteditable]").forEach((e) => e.removeAttribute("contenteditable"));
+  t.content.querySelectorAll(".on, .blk-cur, .selected, .playing, .step-item").forEach((e) => e.classList.remove("on", "blk-cur", "selected", "playing", "step-item", "shown"));
+  t.content.querySelectorAll("[class='']").forEach((e) => e.removeAttribute("class"));
+  return t.innerHTML;
+}
+async function offerDraft() {
+  let d;
+  try { d = await draftStore("readonly", (st) => st.get(DRAFT_KEY)); } catch { return; }
+  if (!d) return;
+  const savedFile = Date.parse(document.querySelector('meta[name="deck-edited"]')?.content || "") || 0;
+  if (d.savedAt <= savedFile || (normalized(d.html) === normalized(stage.innerHTML) && d.theme === themeStyle.textContent)) { clearDraft(); return; }
+  pendingDraft = d;
+  draftBar.firstElementChild.textContent = "Modifications non enregistrées du " +
+    new Date(d.savedAt).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " :";
+  draftBar.hidden = false;
+}
+draftBar.addEventListener("click", async (e) => {
+  const act = e.target.closest("button")?.dataset.draft;
+  if (!act) return;
+  draftBar.hidden = true;
+  if (act === "restore" && pendingDraft) { restore(pendingDraft); commit(); }
+  else await clearDraft(); // ignoré : le fichier fait foi
+  pendingDraft = null;
+});
+
+/* ---------- annuler / rétablir ---------- */
+// Un état = les slides (texte, ordre, fonds, notes) + le thème. Chaque changement empile l'état
+// précédent ; la frappe est regroupée (une pause de 700 ms = un pas d'annulation), comme dans un
+// traitement de texte. Ctrl+Z / Ctrl+Y remplacent l'annulation native du navigateur, qui ne
+// connaît ni l'ordre des slides ni le thème.
+let undoPast = [], undoFuture = [], undoCur = null, pendingCommit = null;
+// Une image intégrée (data:, souvent 1 Mo et plus) n'est gardée qu'une fois, dans cette réserve :
+// les états n'en portent que la clé. Sans ça, 200 pas d'annulation sur un deck à 3 captures
+// pesaient plusieurs centaines de Mo. Le plafond UNDO_BUDGET borne le reste (texte des slides).
+const imgByUrl = new Map(), urlByKey = new Map();
+const UNDO_BUDGET = 30e6; // caractères d'HTML gardés au plus dans l'historique
+const intern = (html) => html.replace(/src="(data:image\/[^"]+)"/g, (_, url) => {
+  let k = imgByUrl.get(url);
+  if (!k) { k = "deck-img:" + imgByUrl.size; imgByUrl.set(url, k); urlByKey.set(k, url); }
+  return `src="${k}"`;
+});
+const extern = (html) => html.replace(/src="(deck-img:\d+)"/g, (m, k) => `src="${urlByKey.get(k) ?? ""}"`);
+// HTML interné de chaque enfant de #stage, gardé tant que l'enfant ne change pas : un pas
+// d'annulation ne resérialise que les slides touchées (2026-10-13 ; avant, tout le stage, images
+// comprises, ~15 ms par pas avec 3 captures). Un observateur marque la slide qui contient chaque
+// changement ; takeRecords() rattrape ceux pas encore livrés, puisqu'on prend souvent l'instantané
+// dans la même tâche que la modification. La chaîne produite est identique à intern(stage.innerHTML).
+const partCache = new WeakMap();
+const markChanged = (records) => {
+  for (const r of records) {
+    let n = r.target;
+    if (n === stage) continue; // ajout, retrait ou déplacement de slides : la liste est relue à chaque fois
+    while (n && n.parentNode !== stage) n = n.parentNode;
+    if (n) partCache.delete(n);
+  }
+};
+const stageWatch = new MutationObserver(markChanged);
+stageWatch.observe(stage, { subtree: true, childList: true, attributes: true, characterData: true });
+const textHtml = (s) => s.replace(/&/g, "&amp;").replace(/ /g, "&nbsp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function stageHtml() {
+  markChanged(stageWatch.takeRecords());
+  let out = "";
+  for (const n of stage.childNodes) {
+    if (n.nodeType === 1) {
+      let h = partCache.get(n);
+      if (h === undefined) { h = intern(n.outerHTML); partCache.set(n, h); }
+      out += h;
+    } else if (n.nodeType === 3) out += textHtml(n.data);
+    else if (n.nodeType === 8) out += `<!--${n.data}-->`;
+  }
+  return out;
+}
+const snapshot = () => ({ html: stageHtml(), theme: themeStyle.textContent, fonts: fontsLink.getAttribute("href"), i });
+// Taille tenue à jour à chaque entrée/sortie de undoPast : la recalculer en sommant tout
+// l'historique à chaque pas coûtait O(n²) sur 200 pas.
+let undoChars = 0;
+const pastPush = (st) => { undoPast.push(st); undoChars += st.html.length; };
+const pastShift = () => { const st = undoPast.shift(); undoChars -= st.html.length; return st; };
+const pastPop = () => { const st = undoPast.pop(); undoChars -= st.html.length; return st; };
+const undoSize = () => undoChars;
+function commit() {
+  clearTimeout(pendingCommit); pendingCommit = null;
+  const s = snapshot();
+  if (undoCur && s.html === undoCur.html && s.theme === undoCur.theme) { undoCur.i = s.i; return; }
+  if (undoCur) {
+    pastPush(undoCur);
+    if (undoPast.length > 200) pastShift();
+    while (undoPast.length > 1 && undoSize() > UNDO_BUDGET) pastShift(); // les plus anciens d'abord
+  }
+  undoFuture = [];
+  undoCur = s;
+  if (dirty) scheduleDraft();
+  if (editing) syncToolbar();
+}
+function scheduleCommit() { clearTimeout(pendingCommit); pendingCommit = setTimeout(commit, 700); if (editing) syncToolbar(); }
+function restore(s) {
+  stage.innerHTML = extern(s.html);
+  themeStyle.textContent = s.theme;
+  fontsLink.setAttribute("href", s.fonts);
+  slides = [...stage.querySelectorAll(".slide")];
+  stage.querySelectorAll(".blk-cur, .selected").forEach((el) => el.classList.remove("blk-cur", "selected")); // marquages d'édition de l'état restauré
+  for (const sl of slides) {
+    sl.classList.remove("on");
+    for (const el of sl.children) {
+      if (el.tagName === "ASIDE") continue;
+      if (editing) el.setAttribute("contenteditable", "true"); else el.removeAttribute("contenteditable");
+    }
+  }
+  if (panel.classList.contains("on")) syncPanel(readTheme());
+  touch(); checkOverflow(); show(Math.min(s.i, slides.length - 1));
+  if (editing) syncToolbar();
+  if (overview.classList.contains("on")) renderOverview();
+}
+function undo() {
+  if (pendingCommit) commit(); // la frappe en cours devient un pas annulable
+  if (!undoPast.length) return;
+  undoFuture.push(undoCur); undoCur = pastPop(); restore(undoCur);
+}
+function redo() {
+  if (!undoFuture.length) return;
+  pastPush(undoCur); undoCur = undoFuture.pop(); restore(undoCur);
+}
+// Le HTML enregistré : celui de la page, débarrassé de l'état d'affichage et d'édition.
+function serialize() {
+  const root = document.documentElement.cloneNode(true);
+  root.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
+  root.querySelectorAll(".slide.on").forEach((el) => el.classList.remove("on"));
+  root.querySelectorAll(".selected").forEach((el) => el.classList.remove("selected"));
+  root.querySelectorAll(".blk-cur").forEach((el) => el.classList.remove("blk-cur"));
+  root.querySelector("#toolbar .tb-link").hidden = true;
+  root.querySelectorAll(".playing").forEach((el) => el.classList.remove("playing"));
+  root.querySelector("#draft-bar").hidden = true;
+  root.querySelector("#blank").removeAttribute("class");
+  root.querySelector("#progress").removeAttribute("style");
+  root.querySelector("title").textContent = baseTitle;
+  root.querySelector("#help").removeAttribute("class");
+  root.querySelector("#find").hidden = true; root.querySelector("#find .find-count").textContent = "";
+  root.querySelector("#export").removeAttribute("class");
+  root.querySelector("#export .status").textContent = ""; root.querySelector("#export .status").classList.remove("bad"); // garder « status » : la page la cherche par là
+  root.querySelector("#export .cmd code").textContent = "";
+  root.querySelectorAll("#export button[disabled]").forEach((b) => b.removeAttribute("disabled"));
+  root.querySelectorAll("script[data-deck-lib], a[data-deck-dl]").forEach((el) => el.remove()); // bibliothèque PPTX chargée, liens de téléchargement
+  root.querySelector("#theme-panel .palettes").textContent = ""; // recréées au chargement
+  root.querySelector("#theme-panel .yaml").hidden = true; root.querySelector("#theme-panel .yaml").textContent = "";
+  root.querySelector("#toolbar").removeAttribute("style");
+  root.querySelectorAll(".slide.enter").forEach((el) => el.classList.remove("enter"));
+  root.querySelector("#toolbar").removeAttribute("class"); // repli et position : préférences de cet écran, pas du deck
+  root.querySelector("#laser").removeAttribute("style"); root.querySelector("#laser").removeAttribute("class");
+  root.querySelectorAll(".step-item").forEach((el) => el.classList.remove("step-item", "shown"));
+  root.querySelector("body").removeAttribute("class");
+  for (const id of ["notes", "hud"]) { const el = root.querySelector("#" + id); el.textContent = ""; el.removeAttribute("class"); }
+  root.querySelector("#overlay").removeAttribute("class");
+  root.querySelector("#theme-panel").removeAttribute("class");
+  root.querySelector("#overview").removeAttribute("class");
+  root.querySelector("#overview").removeAttribute("style");
+  root.querySelector("#overview .ov-head").removeAttribute("style");
+  root.querySelector("#overview .ov-grid").textContent = "";
+  root.querySelector("#overlay iframe").removeAttribute("src");
+  root.querySelector("#stage").removeAttribute("style");
+  let meta = root.querySelector('meta[name="deck-edited"]');
+  if (!meta) { meta = document.createElement("meta"); meta.name = "deck-edited"; root.querySelector("head").appendChild(meta); }
+  meta.content = new Date().toISOString();
+  return "<!doctype html>\n" + root.outerHTML + "\n";
+}
+async function save() {
+  const html = serialize();
+  const name = decodeURIComponent(location.pathname.split("/").pop() || "deck.html");
+  try {
+    if (window.showSaveFilePicker) {
+      if (!fileHandle) fileHandle = await showSaveFilePicker({ suggestedName: name, types: [{ description: "Page HTML", accept: { "text/html": [".html"] } }] });
+      const w = await fileHandle.createWritable();
+      await w.write(html); await w.close();
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+      a.download = name; a.click(); URL.revokeObjectURL(a.href);
+    }
+    dirty = false; renderHud();
+    clearDraft();
+  } catch (e) { if (e.name !== "AbortError") console.error("Enregistrement impossible :", e); }
+}
+addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
+
+/* ---------- clavier et souris ---------- */
+addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); return; }
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "f") { e.preventDefault(); openFind(); return; }
+  if (e.target instanceof Element && e.target.closest("#find")) return; // la recherche a son propre clavier
+  if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+    const k = e.key.toLowerCase();
+    if (k === "z" && !e.shiftKey) { e.preventDefault(); undo(); return; }
+    if (k === "k" && editing) { e.preventDefault(); format("link"); return; }
+    if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); redo(); return; }
+  }
+  if (overlay.classList.contains("on")) { if (e.key === "Escape" || e.key === "Backspace") closeOverlay(); return; }
+  if (helpBox.classList.contains("on")) { if (e.key === "Escape" || e.key === "?") { e.preventDefault(); toggleHelp(false); } return; }
+  if (expBox.classList.contains("on")) { if (e.key === "Escape" || e.key === "x" || e.key === "X") { e.preventDefault(); closeExport(); } return; }
+  if (e.key === "?" && !(e.target instanceof Element && e.target.closest("[contenteditable], input, select, textarea"))) { e.preventDefault(); toggleHelp(true); return; }
+  if (blankOn && !editing && !e.ctrlKey && !e.metaKey) {
+    if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp", " ", "b", "B", "Escape"].includes(e.key)) { e.preventDefault(); setBlank(false); }
+    return; // écran noir : rien d'autre ne bouge
+  }
+  if (overview.classList.contains("on")) {
+    if (e.target instanceof Element && e.target.closest("#toolbar")) return; // un menu de la barre a le focus
+    if (e.key === "Escape" || e.key === "o" || e.key === "O") { e.preventDefault(); closeOverview(); }
+    else overviewKey(e);
+    return;
+  }
+  const from = e.target instanceof Node ? e.target : null; // un évènement peut venir de window
+  if (from && panel.contains(from)) { if (e.key === "Escape") panel.classList.remove("on"); return; }
+  if (from && editing && toolbar.contains(from) && e.key !== "Escape") return; // barre masquée hors édition : ne plus rien intercepter
+  if (editing) {
+    if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); moveSlide(-1); }
+    else if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); moveSlide(1); }
+    else if (e.key === "PageDown") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if ((e.key === "Delete" || e.key === "Backspace") && selImg) { e.preventDefault(); deleteSelectedImage(); }
+    else if (e.key === "Escape") setEditing(false);
+    return; // le reste du clavier sert à écrire
+  }
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); advance(1); }
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); advance(-1); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+  else if (e.key === "f" || e.key === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  else if (e.key === "n" || e.key === "N") { notes.classList.toggle("on"); fit(); }
+  else if (e.key === "e" || e.key === "E") setEditing(true);
+  else if (e.key === "t" || e.key === "T") togglePanel();
+  else if (e.key === "o" || e.key === "O") openOverview();
+  else if (e.key === "p" || e.key === "P") openPresenter();
+  else if (e.key === "l" || e.key === "L") setLaser(!laserOn);
+  else if (e.key === "b" || e.key === "B") setBlank(true);
+  else if (e.key === "x" || e.key === "X") openExport();
+  else if (e.key === "Escape" && laserOn) setLaser(false);
+});
+stage.addEventListener("click", (e) => { if (!editing && !laserOn && !e.target.closest("a")) advance(1); });
+
+/* ---------- recherche (Ctrl+F) ---------- */
+// Cherche dans le texte des slides (pas dans les notes), sans tenir compte des accents ni de la
+// casse. Les occurrences sont surlignées par l'API CSS Highlight : rien n'est écrit dans le DOM,
+// donc rien ne peut finir dans le fichier enregistré. Entrée / Maj+Entrée : suivante / précédente.
+const findBox = document.getElementById("find");
+const findInput = findBox.querySelector("input");
+const findCount = findBox.querySelector(".find-count");
+let findHits = [], findAt = -1;
+const foldChar = (ch) => ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function searchSlides(q) {
+  const hits = [], fq = [...q].map(foldChar).join("");
+  if (!fq.trim()) return hits;
+  slides.forEach((sl, k) => {
+    const w = document.createTreeWalker(sl, NodeFilter.SHOW_TEXT, { acceptNode: (t) => t.parentElement.closest("aside, .footer") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    for (let t = w.nextNode(); t; t = w.nextNode()) {
+      // Texte replié caractère par caractère, avec la position d'origine de chaque caractère replié.
+      let folded = ""; const at = [];
+      [...t.textContent].reduce((pos, ch) => { const f = foldChar(ch); for (const c of f) { folded += c; at.push(pos); } return pos + ch.length; }, 0);
+      for (let from = folded.indexOf(fq); from >= 0; from = folded.indexOf(fq, from + 1)) {
+        const r = document.createRange();
+        const endIdx = from + fq.length - 1;
+        r.setStart(t, at[from]); r.setEnd(t, at[endIdx] + (t.textContent.codePointAt(at[endIdx]) > 0xffff ? 2 : 1));
+        hits.push({ k, r });
+      }
+    }
+  });
+  return hits;
+}
+function paintFind() {
+  if (!window.CSS?.highlights) return;
+  CSS.highlights.set("deck-find", new Highlight(...findHits.map((h) => h.r)));
+  CSS.highlights.set("deck-find-cur", new Highlight(...(findHits[findAt] ? [findHits[findAt].r] : [])));
+}
+function runFind(step = 0) {
+  const prev = findHits[findAt];
+  findHits = searchSlides(findInput.value);
+  if (!findHits.length) { findAt = -1; findCount.textContent = findInput.value.trim() ? "aucun résultat" : ""; paintFind(); return; }
+  if (step === 0) findAt = Math.max(0, findHits.findIndex((h) => h.k >= (prev?.k ?? i))); // en tapant : à partir de la slide en cours
+  else findAt = (findAt + step + findHits.length) % findHits.length;
+  const h = findHits[findAt];
+  if (h.k !== i) show(h.k);
+  const where = [...new Set(findHits.map((x) => x.k + 1))];
+  findCount.textContent = `${findAt + 1} / ${findHits.length} · slide${where.length > 1 ? "s" : ""} ${where.slice(0, 8).join(", ")}${where.length > 8 ? "…" : ""}`;
+  paintFind();
+}
+function openFind() { findBox.hidden = false; findInput.focus(); findInput.select(); if (findInput.value) runFind(); }
+function closeFind() {
+  // Rendre le focus avant de masquer : un champ masqué le garde un instant, et la touche suivante
+  // (E, une flèche) était avalée par la recherche.
+  findInput.blur();
+  findBox.hidden = true; findHits = []; findAt = -1; paintFind();
+  if (editing) slides[i].querySelector("[contenteditable]")?.focus(); else document.body.focus();
+}
+findInput.addEventListener("input", () => runFind(0));
+findInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); runFind(e.shiftKey ? -1 : 1); }
+  else if (e.key === "Escape") { e.preventDefault(); closeFind(); }
+});
+findBox.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-find]")?.dataset.find;
+  if (a === "next") runFind(1); else if (a === "prev") runFind(-1); else if (a === "close") closeFind();
+});
+
+/* ---------- exporter depuis la page (X, ou ⇩ dans la barre) ---------- */
+// Sans ligne de commande : PDF par l'impression du navigateur, Markdown et PPTX par les fonctions
+// mêmes de deck.mjs, injectées ci-dessous au build (exportLib) — une seule source pour les deux.
+// Le PPTX charge pptxgenjs à la demande (jsDelivr, empreinte SRI vérifiée). Le reste (PNG, planche,
+// PDF avec notes) passe par la commande affichée.
+const PPTX_CDN = {"src":"https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js","integrity":"sha384-Cck14aA9cifjYolcnjebXRfWGkz5ltHMBiG4px/j8GS+xQcb7OhNQWZYyWjQ+UwQ"};
+const IN = (px) => px / 144;
+const PT = (px) => px / 2;
+function pptxRuns(runs) {
+  const out = [];
+  for (const r of runs) {
+    if (r.br) { if (out.length) out.at(-1).options.breakLine = true; continue; }
+    out.push({ text: r.text, options: { fontFace: r.font, fontSize: PT(r.size), bold: r.bold, italic: r.italic, color: r.color, ...(r.href ? { hyperlink: { url: r.href } } : {}) } });
+  }
+  return out;
+}
+function addMeasured(pptx, m, imageSource) {
+  const slide = pptx.addSlide();
+  slide.background = { color: m.bg };
+  for (const s of m.shapes) {
+    const rounded = s.radius > 0;
+    slide.addShape(rounded ? pptx.ShapeType.roundRect : pptx.ShapeType.rect, {
+      x: IN(s.x), y: IN(s.y), w: IN(s.w), h: IN(s.h),
+      fill: s.fill ? { color: s.fill } : { type: 'none' },
+      line: s.line ? { color: s.line, width: PT(s.lineW), dashType: s.dash ? 'dash' : 'solid' } : { type: 'none' },
+      ...(rounded ? { rectRadius: Math.min(IN(s.radius), IN(Math.min(s.w, s.h)) / 2) } : {}),
+    });
+  }
+  for (const im of m.images) {
+    // cover : w/h de l'image = ses proportions naturelles (im.cover = hauteur / largeur), sizing = le cadre.
+    const box = im.cover
+      ? { x: IN(im.x), y: IN(im.y), w: IN(im.w), h: IN(im.w * im.cover), altText: im.alt, sizing: { type: 'cover', w: IN(im.w), h: IN(im.h) } }
+      : { x: IN(im.x), y: IN(im.y), w: IN(im.w), h: IN(im.h), altText: im.alt };
+    const src = im.src.startsWith('data:image/') ? { data: im.src.slice(5) } : imageSource(im); // data: = ajoutée dans l'éditeur
+    if (src) slide.addImage({ ...src, ...box });
+  }
+  if (m.scrimPng) slide.addImage({ data: m.scrimPng, x: 0, y: 0, w: IN(1920), h: IN(1080) }); // au-dessus des images, sous les textes
+  for (const t of m.tables) {
+    const rows = t.rows.map((row) => row.map((c) => ({
+      text: pptxRuns(c.runs),
+      options: {
+        fill: c.fill ? { color: c.fill } : undefined, align: c.align, valign: 'top',
+        margin: c.pad.map(IN),
+        border: [{ type: 'none' }, { type: 'none' }, c.bottom.w > 0 && c.bottom.color ? { pt: PT(c.bottom.w), color: c.bottom.color } : { type: 'none' }, { type: 'none' }],
+      },
+    })));
+    slide.addTable(rows, { x: IN(t.x), y: IN(t.y), w: IN(t.w), colW: t.colW.map(IN), rowH: t.rowH.map(IN), autoPage: false });
+  }
+  for (const t of m.texts) {
+    // La marge mesurée (t.slack) s'ajoute à droite ; centré, elle se répartit des deux côtés.
+    const left = t.align === 'center' ? t.slack / 2 : t.align === 'right' ? t.slack : 0;
+    slide.addText(pptxRuns(t.runs), {
+      // isTextBox : zone de texte et non forme, sinon un lecteur d'écran l'annonce comme un graphique (skill pptx, Anthropic).
+      x: IN(t.x - left), y: IN(t.y), w: IN(t.w + t.slack), h: IN(t.h), margin: 0, isTextBox: true,
+      align: t.align, valign: t.valign, wrap: t.wrap, fit: 'none',
+      ...(t.lineHeight ? { lineSpacing: PT(t.lineHeight) } : {}),
+      ...(t.charSpacing ? { charSpacing: PT(t.charSpacing) } : {}),
+      ...(t.bullet ? { bullet: { indent: PT(40) } } : {}),
+    });
+  }
+  if (m.notes) slide.addNotes(m.notes);
+}
+function measureSlide(k) {
+  /* global show, slides */
+  show(k);
+  const slide = slides[k];
+  const S = document.getElementById('stage').getBoundingClientRect();
+  const R = (r) => ({ x: r.left - S.left, y: r.top - S.top, w: r.width, h: r.height });
+  // Couleur calculée → { hex, a } ; Chromium rend color-mix() en « color(srgb r g b / a) ».
+  const color = (c) => {
+    let v, a = 1;
+    let m = c.match(/^rgba?\(([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); v = p.slice(0, 3); if (p.length > 3) a = p[3]; }
+    else if ((m = c.match(/^color\(srgb ([^)]+)\)$/))) {
+      const p = m[1].split(/[\s/]+/).filter(Boolean).map(Number); v = p.slice(0, 3).map((x) => x * 255); if (p.length > 3) a = p[3];
+    } else return null;
+    if (a === 0) return null;
+    return { hex: v.map((x) => Math.round(x).toString(16).padStart(2, '0')).join('').toUpperCase(), a };
+  };
+  const font = (st) => ({
+    font: st.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
+    size: parseFloat(st.fontSize), bold: parseInt(st.fontWeight, 10) >= 600,
+    italic: st.fontStyle === 'italic', color: color(st.color)?.hex ?? '000000',
+  });
+  const runs = (el) => {
+    const out = [];
+    const rec = (n) => {
+      for (const c of n.childNodes) {
+        if (c.nodeType === 3) {
+          let t = c.textContent.replace(/\s+/g, ' ');
+          if (!t) continue;
+          const st = getComputedStyle(c.parentElement);
+          if (st.textTransform === 'uppercase') t = t.toUpperCase();
+          const a = c.parentElement.closest('a');
+          out.push({ text: t, ...font(st), href: a && /^https?:/.test(a.href) ? a.href : null });
+        } else if (c.nodeType === 1) {
+          if (c.tagName === 'BR') out.push({ br: true });
+          else if (getComputedStyle(c).display !== 'none') rec(c);
+        }
+      }
+    };
+    rec(el);
+    if (out.length && out[0].text) out[0].text = out[0].text.trimStart();
+    if (out.length && out.at(-1).text) out.at(-1).text = out.at(-1).text.trimEnd();
+    return out.filter((r) => r.br || r.text);
+  };
+  const box = (el, st) => {
+    const r = el.getBoundingClientRect();
+    const pad = (s) => parseFloat(st[`padding${s}`]) + parseFloat(st[`border${s}Width`]);
+    return { x: r.left - S.left + pad('Left'), y: r.top - S.top + pad('Top'), w: r.width - pad('Left') - pad('Right'), h: r.height - pad('Top') - pad('Bottom') };
+  };
+  const isTextBlock = (el) => el.textContent.trim() &&
+    [...el.children].every((c) => c.tagName === 'BR' || getComputedStyle(c).display === 'inline');
+  const out = { bg: color(getComputedStyle(slide).backgroundColor)?.hex ?? 'FFFFFF', shapes: [], texts: [], tables: [], images: [] };
+
+  const shape = (el, st) => {
+    const fill = color(st.backgroundColor);
+    const bw = parseFloat(st.borderLeftWidth), bt = parseFloat(st.borderTopWidth);
+    const line = bw > 0 && st.borderLeftStyle !== 'none' ? color(st.borderLeftColor) : null;
+    if (!fill && !line && !(bt > 0)) return;
+    const r = R(el.getBoundingClientRect());
+    // Bordure à gauche seulement (citation) : une barre, pas un cadre.
+    if (line && !(parseFloat(st.borderRightWidth) > 0) && !(bt > 0)) {
+      if (fill) out.shapes.push({ ...r, fill: fill.hex, radius: parseFloat(st.borderTopLeftRadius) || 0 });
+      out.shapes.push({ ...r, w: bw, fill: line.hex, radius: 0 });
+      return;
+    }
+    out.shapes.push({ ...r, fill: fill?.hex, line: line?.hex, lineW: line ? bw : 0, dash: st.borderLeftStyle === 'dashed', radius: parseFloat(st.borderTopLeftRadius) || 0 });
+    // Bordure haute plus épaisse que les autres (étapes d'un flux) : un bandeau à part.
+    if (bt > bw + 1 && st.borderTopStyle !== 'none') out.shapes.push({ ...r, h: bt, fill: color(st.borderTopColor)?.hex, radius: 0 });
+  };
+  const text = (el, st) => {
+    const li = el.tagName === 'LI' && st.display === 'list-item';
+    const b = box(el, st);
+    const lh = parseFloat(st.lineHeight);
+    const filled = !!color(st.backgroundColor);
+    // PowerPoint dessine un peu plus large que Chromium : un texte qui tenait de justesse sur une
+    // ligne passerait à la suivante. Il peut donc déborder dans la marge libre de son conteneur.
+    const host = el.parentElement.closest('.card, .col, .step, .timeline > li, .slide');
+    const hr = host.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const slack = filled ? 12 : Math.max(0, Math.min((hr.right - parseFloat(getComputedStyle(host).borderRightWidth) - er.right) * 0.75, 120));
+    out.texts.push({
+      ...(li ? { ...b, x: b.x - 40, w: b.w + 40 } : b),
+      slack,
+      runs: runs(el), bullet: li,
+      align: filled ? 'center' : (['center', 'right'].includes(st.textAlign) ? st.textAlign : 'left'),
+      valign: filled ? 'middle' : 'top',
+      lineHeight: Number.isFinite(lh) ? lh : null,
+      charSpacing: parseFloat(st.letterSpacing) || 0,
+      wrap: st.whiteSpace !== 'nowrap',
+    });
+  };
+  const table = (el) => {
+    const rows = [...el.rows];
+    out.tables.push({
+      ...R(el.getBoundingClientRect()),
+      colW: [...rows[0].cells].map((c) => c.getBoundingClientRect().width),
+      rowH: rows.map((r) => r.getBoundingClientRect().height),
+      rows: rows.map((tr) => {
+        const fill = color(getComputedStyle(tr).backgroundColor)?.hex;
+        return [...tr.cells].map((td) => {
+          const st = getComputedStyle(td);
+          return {
+            runs: runs(td), fill,
+            pad: ['Top', 'Right', 'Bottom', 'Left'].map((s) => parseFloat(st[`padding${s}`])),
+            bottom: { w: parseFloat(st.borderBottomWidth), color: color(st.borderBottomColor)?.hex },
+            align: st.textAlign === 'center' ? 'center' : st.textAlign === 'right' ? 'right' : 'left',
+          };
+        });
+      }),
+    });
+  };
+  const walk = (el) => {
+    for (const c of el.children) {
+      if (c.tagName === 'ASIDE') continue;
+      const st = getComputedStyle(c);
+      if (st.display === 'none' || st.visibility === 'hidden') continue;
+      if (c.tagName === 'TABLE') { table(c); continue; }
+      // SVG (graphique, QR code) : capturé en image tel qu'affiché, par export.
+      if (c.matches('svg.chart, svg.qr')) { out.images.push({ ...R(c.getBoundingClientRect()), chart: [...slide.querySelectorAll('svg.chart, svg.qr')].indexOf(c), alt: c.getAttribute('aria-label') }); continue; }
+      if (c.tagName === 'IMG') {
+        const r = R(c.getBoundingClientRect());
+        // Image pleine page (@photo) : object-fit: cover, recadrée par PowerPoint de la même façon.
+        if (st.objectFit === 'cover') { out.images.push({ ...r, cover: c.naturalHeight / c.naturalWidth, src: c.src, alt: c.alt }); continue; }
+        // object-fit: contain → le rectangle réellement occupé par l'image.
+        const s = Math.min(r.w / c.naturalWidth, r.h / c.naturalHeight);
+        const w = c.naturalWidth * s, h = c.naturalHeight * s;
+        out.images.push({ x: r.x + (r.w - w) / 2, y: r.y + (r.h - h) / 2, w, h, src: c.src, alt: c.alt });
+        continue;
+      }
+      shape(c, st);
+      if (isTextBlock(c)) { text(c, st); continue; }
+      walk(c);
+    }
+  };
+  walk(slide);
+  // @photo : le voile qui rend le texte lisible sur l'image est un dégradé CSS (::before), que le
+  // relevé ne voit pas : export le rend en PNG transparent (un aplat laissait une arête nette, des
+  // bandes des lignes) et le pose entre l'image et les textes.
+  out.scrim = slide.classList.contains('photo') ? getComputedStyle(slide, '::before').backgroundImage : null;
+  out.notes = slide.querySelector('aside')?.textContent.trim() ?? '';
+  return out;
+}
+function deckToMarkdown() {
+  /* global slides */
+  const inl = (el) => {
+    let s = '';
+    for (const c of el.childNodes) {
+      if (c.nodeType === 3) { s += c.textContent.replace(/\s+/g, ' '); continue; }
+      if (c.nodeType !== 1) continue;
+      const t = inl(c);
+      if (c.tagName === 'B' || c.tagName === 'STRONG') s += t.trim() ? `**${t.trim()}**${/\s$/.test(t) ? ' ' : ''}` : t;
+      else if (c.tagName === 'I' || c.tagName === 'EM') s += t.trim() ? `*${t.trim()}*${/\s$/.test(t) ? ' ' : ''}` : t;
+      else if (c.tagName === 'CODE') s += '`' + c.textContent + '`';
+      else if (c.tagName === 'A') s += `[${t.trim()}](${c.getAttribute('href')})`;
+      else if (c.tagName === 'BR') s += ' // ';
+      else s += t; // span, div ajoutés par l'édition : leur texte seul
+    }
+    return s;
+  };
+  // Un <br> ne garde son sens (« // ») que dans un titre de couverture ; l'édition en laisse
+  // souvent un en fin de ligne, qui ne doit rien produire.
+  const one = (el) => {
+    const s = inl(el).replace(/\s+/g, ' ').trim().replace(/(\s*\/\/)+$/, '').trim();
+    return el.tagName === 'H1' ? s : s.replace(/ \/\/ /g, ' ');
+  };
+  const blocks = (parent) => {
+    const out = [];
+    for (const el of parent.children) {
+      const c = el.classList;
+      if (el.tagName === 'ASIDE' || c.contains('footer')) continue;
+      if (c.contains('eyebrow')) out.push(`^ ${one(el)}`);
+      else if (el.tagName === 'H1') out.push(`# ${one(el)}`);
+      else if (el.tagName === 'H2') out.push(`## ${one(el)}`);
+      else if (el.tagName === 'H3') out.push(`### ${one(el)}`);
+      else if (c.contains('big')) out.push(`!! ${one(el)}`);
+      else if (el.tagName === 'IMG') out.push(`![${el.getAttribute('alt') || ''}](${el.getAttribute('src')})`);
+      else if (c.contains('btn-row')) out.push([...el.querySelectorAll('a.btn')].map((a) => `=> [${one(a)}](${a.getAttribute('href')})`).join('\n'));
+      else if (c.contains('roadmap')) {
+        const mark = { done: 'x', wip: '~', todo: ' ' };
+        out.push([...el.children].map((li) => `- [${mark[li.className] ?? ' '}] ${one(li.lastElementChild)}`).join('\n'));
+      } else if (el.tagName === 'UL') out.push([...el.children].map((li) => `- ${one(li)}`).join('\n'));
+      else if (el.tagName === 'TABLE') {
+        const rows = [...el.rows].map((tr) => '| ' + [...tr.cells].map((td) => one(td).replace(/\|/g, '\\|')).join(' | ') + ' |' + (tr.classList.contains('ok') ? ' {.ok}' : ''));
+        rows.splice(1, 0, '|' + [...el.rows[0].cells].map(() => '---').join('|') + '|');
+        out.push(rows.join('\n'));
+      } else if (c.contains('chart') && el.dataset.chart) {
+        const d = JSON.parse(el.dataset.chart);
+        const rows = [[d.axis, ...d.series.map((s) => s.name)], ...d.cats.map((c2, n) => [c2, ...d.series.map((s) => String(s.values[n]).replace('.', ','))])];
+        // (exécuté dans la page : les options sont réécrites ici, dans l'ordre ref, min, focus, pct)
+        const oo = d.opts || {}, nb = (n) => String(n).replace('.', ',');
+        const op = [oo.ref != null ? `ref=${nb(oo.ref)}` : '', oo.min != null ? `min=${nb(oo.min)}` : '', oo.focus != null ? `focus="${oo.focus}"` : '', oo.pct ? 'pct' : ''].filter(Boolean).join(' ');
+        out.push(`::: chart ${d.type}${op ? ' ' + op : ''}\n` + rows.map((r, n) => '| ' + r.join(' | ') + ' |' + (n === 0 ? '\n|' + r.map(() => '---').join('|') + '|' : '')).join('\n') + '\n:::');
+      } else if (el.tagName === 'BLOCKQUOTE') {
+        const ps = [...el.children].filter((p) => !p.classList.contains('cite') && p.textContent.trim()).map((p) => `> ${one(p)}`);
+        const src = el.querySelector('.cite') && one(el.querySelector('.cite')).replace(/^(—|--)\s*/, '');
+        out.push(ps.join('\n>\n') + (src ? `\n> — ${src}` : ''));
+      } else if (c.contains('qr-box')) {
+        const cap = el.querySelector('figcaption');
+        out.push(`!qr ${el.dataset.url}${cap && one(cap) ? ' ' + one(cap) : ''}`);
+      } else if (c.contains('timeline')) {
+        out.push('::: timeline\n' + [...el.children].map((li) => `- ${one(li.querySelector('.when'))} | ${one(li.querySelector('.what'))}`).join('\n') + '\n:::');
+      } else if (c.contains('compare')) {
+        out.push('::: compare\n' + [...el.querySelectorAll(':scope > .card')].map((p) => blocks(p).join('\n\n')).join('\n+++\n') + '\n:::');
+      } else if (c.contains('flow')) out.push('::: flow\n' + [...el.querySelectorAll('.step')].map((s) => `- ${one(s.lastElementChild)}`).join('\n') + '\n:::');
+      else if (c.contains('grid')) {
+        const kind = el.querySelector(':scope > .card') ? 'cards' : 'cols';
+        out.push(`::: ${kind}\n` + [...el.children].map((p) => {
+          const v = ['warn', 'pending'].find((x) => p.classList.contains(x));
+          // Ligne vide entre les blocs : deux paragraphes collés fusionneraient au build.
+          return (v ? `@${v}\n` : '') + blocks(p).join('\n\n');
+        }).join('\n+++\n') + '\n:::');
+      } else if (el.textContent.trim()) out.push(one(el)); // paragraphe, ou bloc créé à l'édition
+    }
+    return out;
+  };
+  const theme = getComputedStyle(document.documentElement);
+  const v = (n) => theme.getPropertyValue(n).trim().replace(/^["']|["']$/g, '');
+  const footer = document.querySelector('.slide .footer')?.textContent.replace(/\s·\s\d+\s*$/, '').trim();
+  const head = ['---', `title: ${JSON.stringify(document.title.replace(/^• /, ''))}`]; // sans la marque « non enregistré » de l'onglet
+  const dur = document.querySelector('meta[name="deck-duration"]')?.content;
+  if (dur) head.push(`duration: ${dur}`);
+  if (footer) head.push(`footer: ${JSON.stringify(footer)}`);
+  head.push('theme:', `  accent: "${v('--accent')}"`, `  dark: "${v('--dark')}"`, `  light: "${v('--light')}"`, `  light2: "${v('--light-2')}"`,
+    `  heading: ${v('--font-heading')}`, `  body: ${v('--font-body')}`);
+  const deckStyle = document.querySelector('meta[name="deck-style"]')?.content;
+  if (deckStyle && deckStyle !== 'standard') head.push(`  style: ${deckStyle}`);
+  head.push('---');
+  const body = slides.map((s) => {
+    const variants = ['cover', 'dark', 'alt', 'photo', 'steps'].filter((x) => s.classList.contains(x)).map((x) => '@' + x).join(' ');
+    const note = s.querySelector('aside')?.textContent.trim();
+    return [variants, ...blocks(s), note ? `Note: ${note}` : ''].filter(Boolean).join('\n\n');
+  });
+  return head.join('\n') + '\n\n' + body.join('\n\n---\n\n') + '\n';
+}
+const expBox = document.getElementById("export");
+const expStatus = expBox.querySelector(".status");
+const deckFile = () => decodeURIComponent(location.pathname.split("/").pop() || "deck.html");
+const deckBase = () => deckFile().replace(/\.html?$/i, "") || "deck";
+function say(msg, bad = false) { expStatus.textContent = msg; expStatus.classList.toggle("bad", bad); }
+function openExport() {
+  const p = decodeURIComponent(location.pathname);
+  const where = location.protocol === "file:" ? p.replace(/^\/([A-Za-z]:)/, "$1") : deckFile();
+  expBox.querySelector(".cmd code").textContent = `node TOOLS/deck.mjs export "${where}" --pdf --handout --png --pptx --sheet`;
+  say(""); expBox.classList.add("on");
+  expBox.querySelector("[data-exp]").focus();
+}
+function closeExport() { expBox.classList.remove("on"); document.activeElement?.blur?.(); }
+expBox.addEventListener("click", async (e) => {
+  if (e.target === expBox) return closeExport();
+  const act = e.target.closest("[data-exp]")?.dataset.exp;
+  if (act === "pdf" || act === "pdf-bw") { closeExport(); printDeck(act === "pdf-bw"); }
+  else if (act === "md") { download(deckBase() + ".md", new Blob([deckToMarkdown()], { type: "text/markdown;charset=utf-8" })); say(`✓ ${deckBase()}.md téléchargé`); }
+  else if (act === "pptx") await exportPptx();
+  else if (act === "copy") {
+    const t = expBox.querySelector(".cmd code").textContent;
+    try { await navigator.clipboard.writeText(t); say("✓ Commande copiée"); } catch { say("Sélectionner la commande et la copier (Ctrl+C)", true); }
+  }
+});
+function download(name, blob) {
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
+  a.dataset.deckDl = ""; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+/** Impression = PDF du navigateur. Noir et blanc : palette grise, slides sombres repassées en
+    claires le temps de l'impression (window.print() attend la fermeture de la boîte). */
+function printDeck(bw) {
+  const dark = bw ? [...document.querySelectorAll(".slide.dark")] : [];
+  if (bw) { document.documentElement.classList.add("bw"); dark.forEach((s) => s.classList.remove("dark")); }
+  try { window.print(); }
+  finally { if (bw) { document.documentElement.classList.remove("bw"); dark.forEach((s) => s.classList.add("dark")); } }
+}
+function loadPptx() {
+  if (window.PptxGenJS) return Promise.resolve();
+  if (!PPTX_CDN) return Promise.reject(new Error("bibliothèque PPTX non prévue dans ce deck : utiliser la commande ci-dessous"));
+  return new Promise((ok, ko) => {
+    const s = Object.assign(document.createElement("script"), { src: PPTX_CDN.src, integrity: PPTX_CDN.integrity, crossOrigin: "anonymous" });
+    s.dataset.deckLib = "";
+    s.onload = ok; s.onerror = () => { s.remove(); ko(new Error("bibliothèque PPTX injoignable (hors connexion ?) : utiliser la commande ci-dessous")); };
+    document.head.appendChild(s);
+  });
+}
+/** SVG (graphique, QR) → PNG : styles calculés recopiés en ligne (le SVG isolé n'a plus la feuille
+    de style de la page), rendu au double de sa taille. */
+async function svgPng(svg) {
+  const r = svg.getBoundingClientRect(), clone = svg.cloneNode(true);
+  const src = [svg, ...svg.querySelectorAll("*")], dst = [clone, ...clone.querySelectorAll("*")];
+  src.forEach((el, k) => { const cs = getComputedStyle(el); for (const p of ["fill", "stroke", "stroke-width", "stroke-opacity", "fill-opacity", "opacity", "font-family", "font-size", "font-weight"]) dst[k].style.setProperty(p, cs.getPropertyValue(p)); });
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg"); clone.setAttribute("width", r.width); clone.setAttribute("height", r.height);
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+  await img.decode();
+  const c = Object.assign(document.createElement("canvas"), { width: Math.round(r.width * 2), height: Math.round(r.height * 2) });
+  const g = c.getContext("2d"); g.scale(2, 2); g.drawImage(img, 0, 0, r.width, r.height);
+  return c.toDataURL("image/png");
+}
+/** Image du disque → PNG intégré. Lève une SecurityError si la page est ouverte en file:// : le
+    navigateur interdit alors de lire les pixels (l'image est ignorée et signalée). */
+function imgPng(el) {
+  const c = Object.assign(document.createElement("canvas"), { width: el.naturalWidth, height: el.naturalHeight });
+  c.getContext("2d").drawImage(el, 0, 0);
+  return c.toDataURL("image/png");
+}
+/** Voile d'une slide @photo : son dégradé CSS (« to top », arrêts rgba + %) redessiné en PNG. */
+function scrimPng(bg) {
+  const c = Object.assign(document.createElement("canvas"), { width: 480, height: 270 }), g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 270, 0, 0);
+  for (const m of bg.matchAll(/(rgba?\([^)]+\))\s+([\d.]+)%/g)) grad.addColorStop(Math.min(1, +m[2] / 100), m[1]);
+  g.fillStyle = grad; g.fillRect(0, 0, 480, 270);
+  return c.toDataURL("image/png").slice(5);
+}
+let exporting = false;
+async function exportPptx() {
+  if (exporting) return;
+  exporting = true;
+  const btns = [...expBox.querySelectorAll(".exp-btns button")];
+  btns.forEach((b) => { b.disabled = true; });
+  const inline = document.getElementById("deck-fonts-inline");
+  const keep = { theme: themeStyle.textContent, href: fontsLink.getAttribute("href"), inline: inline?.textContent, cur: i };
+  const skipped = [];
+  try {
+    say("Chargement de la bibliothèque PowerPoint…");
+    await loadPptx();
+    // Comme la ligne de commande : mesurer en Georgia et Arial, que PowerPoint a partout (il
+    // remplacerait les polices Google par d'autres, plus larges, et casserait les lignes ailleurs).
+    fontsLink.setAttribute("href", "data:text/css,");
+    if (inline) inline.textContent = "";
+    themeStyle.textContent = keep.theme.replace(/--font-heading:[^;]+;/, '--font-heading: "Georgia";').replace(/--font-body:[^;]+;/, '--font-body: "Arial";');
+    stage.style.transform = "translate(-50%, -50%)"; // échelle 1 : les mesures sont en px du canevas
+    await document.fonts.ready;
+    const pptx = new PptxGenJS();
+    pptx.layout = "LAYOUT_WIDE";
+    pptx.title = baseTitle;
+    for (let k = 0; k < slides.length; k++) {
+      say(`Slide ${k + 1} / ${slides.length}…`);
+      const imgs = [...slides[k].querySelectorAll("img")];
+      const m = measureSlide(k);
+      const svgs = [...slides[k].querySelectorAll("svg.chart, svg.qr")];
+      for (const im of m.images) {
+        if (im.chart !== undefined) { im.src = await svgPng(svgs[im.chart]); continue; }
+        if (im.src.startsWith("data:")) continue;
+        const el = imgs.find((x) => x.src === im.src);
+        try { im.src = imgPng(el); } catch { /* lu depuis le disque : ignorée ci-dessous */ }
+      }
+      if (m.scrim) m.scrimPng = scrimPng(m.scrim);
+      addMeasured(pptx, m, (im) => { skipped.push(`${k + 1} (${decodeURIComponent(im.src.split("/").pop())})`); return null; });
+    }
+    await pptx.writeFile({ fileName: deckBase() + ".pptx" });
+    say(`✓ ${deckBase()}.pptx téléchargé` + (skipped.length ? ` — image(s) non reprise(s), slide ${skipped.join(", ")} : ouvert depuis le disque, le navigateur ne les laisse pas lire ; la commande ci-dessous les reprend.` : ""), skipped.length > 0);
+  } catch (e) {
+    say("✗ " + e.message, true);
+  } finally {
+    themeStyle.textContent = keep.theme;
+    fontsLink.setAttribute("href", keep.href);
+    if (inline) inline.textContent = keep.inline;
+    show(keep.cur); fit(); checkOverflow(); renderHud();
+    btns.forEach((b) => { b.disabled = false; });
+    exporting = false;
+  }
+}
+
+/* ---------- blocs : ajouter, supprimer, monter, descendre ---------- */
+// Un bloc = un enfant de la slide (paragraphe, liste, tableau, cartes…) ou d'une carte / colonne.
+// Le bloc courant est celui du curseur. Les blocs ajoutés ont le HTML de deck.mjs (blocks()) :
+// exports et export --md les traitent comme du .md (TOOLS/deck-tests/blocs.mjs le vérifie).
+const blockSel = toolbar.querySelector("[data-act=block]");
+const fileInput = toolbar.querySelector("[data-act=file]");
+const linkBox = toolbar.querySelector(".tb-link"), linkInput = linkBox.querySelector("input");
+let curBlock = null;
+const isHost = (el) => el && (el.matches("section.slide") || el.matches(".card, .col"));
+/** Bloc qui contient node, dans la slide courante (pied de page et notes exclus). */
+function blockOf(node) {
+  let el = node instanceof Element ? node : node?.parentElement;
+  if (!el || !slides[i].contains(el) || el === slides[i]) return null;
+  while (el.parentElement && !isHost(el.parentElement)) el = el.parentElement;
+  return el.matches(".footer, aside") ? null : el;
+}
+const topBlock = (b) => { let el = b; while (el && el.parentElement !== slides[i]) el = el.parentElement; return el; };
+function setCurBlock(b) {
+  if (curBlock === b) return;
+  curBlock?.classList.remove("blk-cur");
+  curBlock = b; curBlock?.classList.add("blk-cur");
+  if (typeof syncLink === "function") syncLink();
+  toolbar.querySelector("[data-act=blk-del]").disabled = toolbar.querySelector("[data-act=blk-up]").disabled =
+    toolbar.querySelector("[data-act=blk-down]").disabled = !curBlock;
+}
+// Seuls les mouvements du curseur dans les slides comptent : taper dans le champ Lien ou ouvrir
+// un menu de la barre ne doit pas faire perdre le bloc courant.
+document.addEventListener("selectionchange", () => {
+  if (!editing) return;
+  const n = getSelection()?.anchorNode;
+  if (n && stage.contains(n)) setCurBlock(blockOf(n));
+});
+/** Place le curseur au début du premier texte d'un bloc (pour taper aussitôt dedans). */
+function caretInto(el) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (t) => t.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP });
+  const t = w.nextNode(); if (!t) return;
+  const r = document.createRange(); r.setStart(t, 0); r.collapse(true);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
+stage.addEventListener("click", (e) => { if (editing) setCurBlock(blockOf(e.target)); });
+const ph = (t) => `[${t}]`;
+const BLOCKS = {
+  para: (inner) => `<p${inner ? "" : ' class="lead"'}>${ph("Texte du paragraphe.")}</p>`,
+  h3: () => `<h3>${ph("Sous-titre")}</h3>`,
+  list: () => `<ul><li>${ph("Premier point")}</li><li>${ph("Deuxième point")}</li></ul>`,
+  big: () => `<p class="big">${ph("0")}</p>`,
+  button: () => `<div class="btn-row"><a class="btn" href="https://exemple.fr" target="_blank" rel="noopener">${ph("Libellé →")}</a></div>`,
+  table: () => '<table>\n<tr><th>[Colonne]</th><th>[Colonne]</th></tr>\n<tr><td>[…]</td><td>[…]</td></tr>\n<tr><td>[…]</td><td>[…]</td></tr>\n</table>',
+  cards: () => '<div class="grid">' + [1, 2, 3].map(() => card('<h3>[Titre]</h3>\n<p>[Une ou deux phrases.]</p>')).join("") + '</div>',
+  cols: () => '<div class="grid">' + [1, 2].map(() => card('<h3>[Titre]</h3>\n<p>[Une ou deux phrases.]</p>', "col")).join("") + '</div>',
+  flow: () => '<div class="flow">' + [1, 2, 3].map((n) => (n > 1 ? '<span class="arrow" aria-hidden="true">→</span>' : "") + `<div class="step"><span class="num">${n}</span><span>[Étape]</span></div>`).join("") + '</div>',
+  quote: () => QUOTE_HTML,
+  compare: () => COMPARE_HTML,
+  timeline: () => TIMELINE_HTML(3),
+};
+const CONTAINERS = new Set(["table", "cards", "cols", "flow", "compare", "timeline"]); // jamais dans une carte : au niveau de la slide
+function insertBlock(kind) {
+  const sl = slides[i];
+  // Où : après le bloc courant ; dans sa carte si c'est un bloc simple ; sinon avant le pied de page.
+  let after = curBlock && sl.contains(curBlock) ? curBlock : null;
+  if (after && CONTAINERS.has(kind)) after = topBlock(after);
+  const inner = !!after && after.parentElement !== sl;
+  const tmp = document.createElement("div");
+  tmp.innerHTML = BLOCKS[kind](inner);
+  const el = tmp.firstElementChild;
+  if (after) after.after(el);
+  else { const ref = sl.querySelector(":scope > .footer, :scope > aside"); ref ? ref.before(el) : sl.appendChild(el); }
+  if (editing && el.parentElement === sl) el.setAttribute("contenteditable", "true");
+  setCurBlock(el);
+  caretInto(el); // le curseur suit : le prochain ajout se fera après ce bloc
+  touch(); checkOverflow(); renderHud(); commit();
+  return el;
+}
+blockSel.addEventListener("change", () => {
+  const kind = blockSel.value; blockSel.value = "";
+  if (!kind) return;
+  if (kind === "image") { fileInput.click(); return; }
+  insertBlock(kind);
+});
+fileInput.addEventListener("change", async () => {
+  const f = fileInput.files?.[0]; fileInput.value = "";
+  if (f) await insertImage(f, null, curBlock);
+});
+function moveBlock(d) {
+  if (!curBlock) return;
+  const sib = d < 0 ? curBlock.previousElementSibling : curBlock.nextElementSibling;
+  if (!sib || sib.matches(".footer, aside")) return;
+  d < 0 ? sib.before(curBlock) : sib.after(curBlock);
+  touch(); checkOverflow(); renderHud(); commit();
+}
+function deleteBlock() {
+  if (!curBlock) return;
+  const b = curBlock; setCurBlock(null); b.remove();
+  touch(); checkOverflow(); renderHud(); commit();
+}
+linkInput.addEventListener("input", () => {
+  const a = linkElOf(); if (!a) return;
+  const href = linkInput.value.trim();
+  a.setAttribute("href", href);
+  // même règle que deck.mjs : une page locale s'ouvre par-dessus les slides, une URL dans un onglet
+  const local = href && !/^[a-z][a-z0-9+.-]*:/i.test(href) && !href.startsWith("#");
+  if (local) { a.setAttribute("data-overlay", ""); a.removeAttribute("target"); a.removeAttribute("rel"); }
+  else { a.removeAttribute("data-overlay"); a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+  touch(); scheduleCommit();
+});
+linkInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); const a = linkElOf(); if (a) caretInto(a); } });
+
+/* ---------- barre : repli, position ; mise en forme du texte ---------- */
+// Repli et position sont des préférences de cet écran : gardées dans le navigateur.
+const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem("deck-" + k); localStorage.setItem("deck-" + k, v); } catch { return null; } };
+function setCollapsed(on) { toolbar.classList.toggle("collapsed", on); pref("toolbar-collapsed", on ? "1" : "0"); if (overview.classList.contains("on")) placeOverview(); fit(); }
+function setDock(bottom) { toolbar.classList.toggle("bottom", bottom); pref("toolbar-bottom", bottom ? "1" : "0"); if (overview.classList.contains("on")) placeOverview(); fit(); }
+// La barre et les notes changent de taille (repli, retour à la ligne, notes plus longues) : refaire la place.
+new ResizeObserver(() => fit()).observe(toolbar);
+new ResizeObserver(() => fit()).observe(notes);
+setCollapsed(pref("toolbar-collapsed") === "1");
+setDock(pref("toolbar-bottom") === "1");
+const linkElOf = () => {
+  const a = anchorEl?.closest?.("a");
+  if (a && slides[i].contains(a)) return a;
+  return curBlock?.matches?.(".btn-row") ? curBlock.querySelector("a.btn") : null;
+};
+function syncLink() {
+  const a = linkElOf();
+  linkBox.hidden = !a;
+  if (a && document.activeElement !== linkInput) linkInput.value = a.getAttribute("href") || "";
+}
+function format(kind) {
+  if (!editing) return;
+  if (kind === "bold" || kind === "italic") document.execCommand(kind);
+  else if (kind === "link") {
+    const sel = getSelection();
+    if (!sel || sel.isCollapsed || !stage.contains(sel.anchorNode)) return; // rien de sélectionné
+    document.execCommand("createLink", false, "https://");
+    anchorEl = sel.anchorNode instanceof Element ? sel.anchorNode : sel.anchorNode.parentElement;
+    const a = anchorEl.closest("a") ?? stage.querySelector('a[href="https://"]');
+    if (a) { anchorEl = a; syncLink(); linkInput.focus(); linkInput.select(); }
+  }
+  touch(); scheduleCommit();
+}
+toolbar.addEventListener("mousedown", (e) => { if (e.target.closest("[data-fmt]")) e.preventDefault(); }); // garder la sélection
+toolbar.addEventListener("click", (e) => { const f = e.target.closest("[data-fmt]")?.dataset.fmt; if (f) format(f); });
+
+/* ---------- structures : lignes, colonnes, cartes, étapes, points ---------- */
+// Selon la structure où est le curseur, la ligne « Bloc » propose ses boutons. Les éléments
+// ajoutés ont la forme que produit deck.mjs (aller-retour .md : TOOLS/deck-tests/structures.mjs).
+const ctxBox = toolbar.querySelector(".tb-ctx");
+let anchorEl = null; // élément du curseur, dans la slide
+const PLACE = "[…]";
+function structureOf(el) {
+  const s = el?.closest("table, .grid, .flow, .timeline, ul");
+  return s && slides[i].contains(s) ? s : null;
+}
+const CTX = {
+  table: [["row+", "+ Ligne"], ["row-", "− Ligne"], ["col+", "+ Colonne"], ["col-", "− Colonne"]],
+  grid: [["card+", "+ Carte"], ["card-", "− Carte"]],
+  flow: [["step+", "+ Étape"], ["step-", "− Étape"]],
+  list: [["item+", "+ Point"], ["item-", "− Point"]],
+  timeline: [["date+", "+ Date"], ["date-", "− Date"]],
+};
+// Avant / après : toujours deux cartes, rien à ajouter ni retirer.
+const kindOf = (s) => !s ? null : s.tagName === "TABLE" ? "table" : s.tagName === "UL" ? "list" : s.tagName === "OL" ? "timeline" : s.classList.contains("flow") ? "flow" : s.classList.contains("compare") ? null : "grid";
+let ctxKind = null;
+function syncCtx() {
+  const k = kindOf(structureOf(anchorEl));
+  if (k === ctxKind) return;
+  ctxKind = k;
+  ctxBox.innerHTML = (CTX[k] || []).map(([a, l]) => `<button type="button" data-ctx="${a}">${l}</button>`).join("");
+}
+document.addEventListener("selectionchange", () => {
+  if (!editing) return;
+  const n = getSelection()?.anchorNode;
+  if (n && stage.contains(n)) { anchorEl = n instanceof Element ? n : n.parentElement; syncCtx(); syncLink(); }
+});
+stage.addEventListener("click", (e) => {
+  if (!editing) return;
+  anchorEl = e.target; syncCtx(); syncLink();
+  // Feuille de route : un clic sur la pastille fait tourner le statut
+  const st = e.target.closest(".roadmap .st");
+  if (st) {
+    const li = st.closest("li"), order = [["done", "Fait"], ["wip", "En cours"], ["todo", "Prévu"]];
+    const k = (order.findIndex(([c]) => li.classList.contains(c)) + 1) % order.length;
+    li.className = order[k][0]; st.textContent = order[k][1];
+    afterStructure();
+  }
+});
+function afterStructure() { touch(); checkOverflow(); renderHud(); commit(); }
+function regridCount(g) { g.classList.toggle("g4", g.children.length === 4); } // comme deck.mjs : 4 parts = 2×2
+function renumberFlow(f) {
+  [...f.querySelectorAll(":scope > .arrow")].forEach((a) => a.remove());
+  [...f.querySelectorAll(":scope > .step")].forEach((s, n) => {
+    s.querySelector(".num").textContent = String(n + 1);
+    if (n) { const a = document.createElement("span"); a.className = "arrow"; a.setAttribute("aria-hidden", "true"); a.textContent = "→"; s.before(a); }
+  });
+}
+ctxBox.addEventListener("mousedown", (e) => e.preventDefault()); // garder le curseur dans la slide
+ctxBox.addEventListener("click", (e) => {
+  const act = e.target.closest("button")?.dataset.ctx;
+  const s = structureOf(anchorEl);
+  if (!act || !s) return;
+  if (s.tagName === "TABLE") {
+    const rows = [...s.rows], cell = anchorEl.closest("td, th"), tr = cell?.closest("tr") ?? rows.at(-1);
+    const col = cell ? cell.cellIndex : rows[0].cells.length - 1;
+    if (act === "row+") {
+      const nr = document.createElement("tr");
+      for (let c = 0; c < rows[0].cells.length; c++) { const td = document.createElement("td"); td.textContent = PLACE; nr.appendChild(td); }
+      tr.after(nr); anchorEl = nr.cells[Math.min(col, nr.cells.length - 1)];
+    } else if (act === "row-") {
+      if (tr === rows[0] || rows.length <= 2) return; // garder l'en-tête et au moins une ligne
+      anchorEl = (tr.nextElementSibling || tr.previousElementSibling).cells[0]; tr.remove();
+    } else if (act === "col+") {
+      rows.forEach((r, n) => { const c = document.createElement(n ? "td" : "th"); c.textContent = n ? PLACE : "[Colonne]"; r.cells[col].after(c); });
+      anchorEl = (tr.cells[col + 1]);
+    } else if (act === "col-") {
+      if (rows[0].cells.length <= 1) return;
+      rows.forEach((r) => r.cells[col].remove());
+      anchorEl = tr.cells[Math.max(0, col - 1)];
+    }
+  } else if (s.classList.contains("grid")) {
+    const part = anchorEl.closest(".card, .col") ?? s.lastElementChild;
+    if (act === "card+") {
+      const c = document.createElement("div"); c.className = part.classList.contains("col") ? "col" : "card";
+      c.innerHTML = "<h3>[Titre]</h3>\n<p>[Une ou deux phrases.]</p>";
+      part.after(c); anchorEl = c.querySelector("h3");
+    } else if (act === "card-") {
+      if (s.children.length <= 1) return;
+      anchorEl = part.previousElementSibling || part.nextElementSibling; part.remove();
+    }
+    regridCount(s);
+  } else if (s.classList.contains("flow")) {
+    const step = anchorEl.closest(".step") ?? [...s.querySelectorAll(":scope > .step")].at(-1);
+    if (act === "step+") {
+      const n = document.createElement("div"); n.className = "step";
+      n.innerHTML = '<span class="num"></span><span>[Étape]</span>';
+      step.after(n); anchorEl = n.lastElementChild;
+    } else if (act === "step-") {
+      if (s.querySelectorAll(":scope > .step").length <= 1) return;
+      anchorEl = s; step.remove();
+    }
+    renumberFlow(s);
+  } else if (s.tagName === "OL") {
+    const li = anchorEl.closest("li") ?? s.lastElementChild;
+    if (act === "date+") { li.insertAdjacentHTML("afterend", TIMELINE_LI); anchorEl = li.nextElementSibling.querySelector(".when"); }
+    else if (act === "date-") {
+      if (s.children.length <= 1) return;
+      anchorEl = li.previousElementSibling || li.nextElementSibling; li.remove();
+    }
+  } else if (s.tagName === "UL") {
+    const li = anchorEl.closest("li") ?? s.lastElementChild;
+    if (act === "item+") {
+      const n = document.createElement("li");
+      if (s.classList.contains("roadmap")) { n.className = "todo"; n.innerHTML = '<span class="st">Prévu</span><span>[Chantier]</span>'; }
+      else n.textContent = "[Point]";
+      li.after(n); anchorEl = n;
+    } else if (act === "item-") {
+      if (s.children.length <= 1) return;
+      anchorEl = li.previousElementSibling || li.nextElementSibling; li.remove();
+    }
+  }
+  if (anchorEl instanceof Element && slides[i].contains(anchorEl)) caretInto(anchorEl);
+  afterStructure();
+});
+
+/* ---------- images : glisser-déposer, coller (Ctrl+V), clic + Suppr ---------- */
+// L'image est intégrée au fichier (data:), qui reste autonome. Une grande image est ramenée à
+// 1920 px de large. Déposée sur une carte ou une colonne, elle y entre ; sur une image, la remplace.
+// export --md la ressort en fichier à côté du .md ; le PPTX la reprend telle quelle.
+const IMG_MAX = 1920;
+let selImg = null;
+const readAsDataURL = (file) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); });
+async function shrinkImage(url, type) {
+  const im = new Image(); im.src = url; await im.decode();
+  if (im.naturalWidth <= IMG_MAX && url.length < 1.5e6) return url;
+  const k = Math.min(1, IMG_MAX / im.naturalWidth);
+  const c = document.createElement("canvas");
+  c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+  c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+  return type === "image/png" ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.85);
+}
+async function insertImage(file, target, afterBlock = null) {
+  if (!/^image\/(png|jpeg|webp|gif|svg\+xml)$/.test(file.type)) return false;
+  let url = await readAsDataURL(file);
+  if (!/gif|svg/.test(file.type)) url = await shrinkImage(url, file.type);
+  const el = target instanceof Element ? target : null;
+  const existing = el?.closest("img.pic");
+  if (existing && slides[i].contains(existing)) existing.src = url;
+  else {
+    const img = document.createElement("img");
+    img.className = "pic"; img.src = url;
+    img.alt = (file.name || "image").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim() || "image";
+    const host = el?.closest(".card, .col");
+    if (afterBlock && slides[i].contains(afterBlock)) afterBlock.after(img);
+    else if (host && slides[i].contains(host)) host.appendChild(img);
+    else { const ref = slides[i].querySelector(":scope > .footer, :scope > aside"); ref ? ref.before(img) : slides[i].appendChild(img); }
+  }
+  touch(); checkOverflow(); renderHud(); commit();
+  return true;
+}
+const imageFile = (list) => [...(list || [])].find((f) => f.type.startsWith("image/"));
+stage.addEventListener("dragover", (e) => {
+  if (!editing || ![...e.dataTransfer.types].includes("Files")) return;
+  e.preventDefault(); document.body.classList.add("dropping");
+});
+stage.addEventListener("dragleave", () => document.body.classList.remove("dropping"));
+stage.addEventListener("drop", async (e) => {
+  document.body.classList.remove("dropping");
+  if (!editing) return;
+  const f = imageFile(e.dataTransfer.files);
+  if (!f) return;
+  e.preventDefault();
+  await insertImage(f, e.target);
+});
+// Hors édition, une image lâchée sur la page ne doit pas remplacer le deck par l'image.
+addEventListener("dragover", (e) => e.preventDefault());
+addEventListener("drop", (e) => { if (!stage.contains(e.target)) e.preventDefault(); });
+document.addEventListener("paste", async (e) => {
+  if (!editing) return;
+  const f = imageFile(e.clipboardData?.files);
+  if (!f) return; // du texte : collage normal
+  e.preventDefault();
+  await insertImage(f, document.getSelection()?.anchorNode?.parentElement ?? null);
+});
+stage.addEventListener("click", (e) => {
+  if (!editing) return;
+  const im = e.target.closest("img.pic");
+  selImg?.classList.remove("selected");
+  selImg = im && slides[i].contains(im) ? im : null;
+  selImg?.classList.add("selected");
+});
+function deleteSelectedImage() {
+  if (!selImg) return false;
+  selImg.remove(); selImg = null;
+  touch(); checkOverflow(); renderHud(); commit();
+  return true;
+}
+addEventListener("resize", fit);
+fit();
+show(i);
+undoCur = snapshot(); // état de départ des annulations
+/* ---------- inactivité : effacer bandeau et curseur pendant la présentation ---------- */
+let idleTimer = null;
+function wake() { document.body.classList.remove("idle"); clearTimeout(idleTimer); idleTimer = setTimeout(() => document.body.classList.add("idle"), 2000); }
+addEventListener("mousemove", wake);
+addEventListener("mousedown", wake);
+wake(); // visible 2 s à l'ouverture, le temps de voir les raccourcis
+offerDraft();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { checkOverflow(); renderHud(); });
+</script>
+</body>
+</html>
