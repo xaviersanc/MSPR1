@@ -19,42 +19,44 @@ const data = JSON.parse(readFileSync(new URL('../db/seed-data.json', import.meta
 const num = (v) => (typeof v === 'string' ? Number(v.replace(',', '.')) : v);
 const bool = (v) => (typeof v === 'string' ? ['VRAI', 'TRUE', 'OUI'].includes(v.toUpperCase()) : Boolean(v));
 
+// [table, clé primaire (cible de l'upsert), lignes]. L'ordre respecte les clés étrangères ;
+// les référentiels (category, unit, role, account_status) sont chargés par db/schema.sql.
 const tables = [
-  ['users', data.users.map((u) => ({
-    id: u.userId, email: u.email, display_name: u.displayName, role: u.role,
+  ['users', 'user_id', data.users.map((u) => ({
+    user_id: u.userId, email: u.email, display_name: u.displayName, role: u.role,
     account_status: u.accountStatus, password_hash: bcrypt.hashSync(u.demoPassword, 10),
   }))],
-  ['preferences', data.preferences.map((p) => ({
-    id: p.preferenceId, user_id: p.userId, theme_prioritaire: p.themePrioritaire,
+  ['preferences', 'preference_id', data.preferences.map((p) => ({
+    preference_id: p.preferenceId, user_id: p.userId, theme_prioritaire: p.themePrioritaire,
     notifications: bool(p.notifications), frequence_rappel: p.frequenceRappel,
     moment_prefere: p.momentPrefere, participation_defis: bool(p.participationDefis),
   }))],
-  ['goals', data.goals.map((g) => ({
-    id: g.goalId, user_id: g.userId, category: g.category, label: g.label,
+  ['goals', 'goal_id', data.goals.map((g) => ({
+    goal_id: g.goalId, user_id: g.userId, category: g.category, label: g.label,
     target_value: num(g.targetValue), current_value: num(g.currentValue), unit: g.unit,
     status: g.status, start_date: g.startDate, end_date: g.endDate,
   }))],
-  ['challenges', data.challenges.map((c) => ({
-    id: c.challengeId, title: c.title, category: c.category, description: c.description,
+  ['challenges', 'challenge_id', data.challenges.map((c) => ({
+    challenge_id: c.challengeId, title: c.title, category: c.category, description: c.description,
     start_date: c.startDate, end_date: c.endDate, target_value: num(c.targetValue),
     unit: c.unit, status: c.status, created_by: c.createdBy,
   }))],
-  ['participations', data.participations.map((p) => ({
-    id: p.participationId, challenge_id: p.challengeId, user_id: p.userId,
+  ['participations', 'participation_id', data.participations.map((p) => ({
+    participation_id: p.participationId, challenge_id: p.challengeId, user_id: p.userId,
     joined_at: p.joinedAt, progress_value: num(p.progressValue), status: p.status,
   }))],
-  ['metrics', data.metrics.map((m) => ({
-    id: m.metricId, user_id: m.userId, period_start: m.periodStart, period_end: m.periodEnd,
+  ['progress_metrics', 'metric_id', data.metrics.map((m) => ({
+    metric_id: m.metricId, user_id: m.userId, period_start: m.periodStart, period_end: m.periodEnd,
     metric_type: m.metricType, label: m.label, value: num(m.value), unit: m.unit,
   }))],
-  ['contents', data.contents.map((c) => ({
-    id: c.contentId, title: c.title, type: c.type, category: c.category, status: c.status,
+  ['contents', 'content_id', data.contents.map((c) => ({
+    content_id: c.contentId, title: c.title, type: c.type, category: c.category, status: c.status,
     published_at: c.publishedAt, updated_at: c.updatedAt, author_id: c.authorId,
   }))],
 ];
 
-for (const [table, rows] of tables) {
-  const { error } = await db.from(table).upsert(rows, { onConflict: 'id' });
+for (const [table, key, rows] of tables) {
+  const { error } = await db.from(table).upsert(rows, { onConflict: key });
   if (error) {
     console.error(`Échec sur ${table} : ${error.message}`);
     process.exit(1);

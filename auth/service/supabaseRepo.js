@@ -1,5 +1,8 @@
 // Persistance du service d'auth sur Supabase. Toute erreur est relancée : le service la
 // transforme en 503.
+// `id:user_id` : alias PostgREST, le service continue de lire `user.id` (clé primaire = user_id).
+const USER_COLUMNS = 'id:user_id, email, password_hash, display_name, role, account_status';
+
 export function createSupabaseRepo(db) {
   const check = ({ data, error }) => {
     if (error) throw new Error('db_error');
@@ -11,10 +14,10 @@ export function createSupabaseRepo(db) {
       return row?.value === 'true';
     },
     async findUserByEmail(email) {
-      return check(await db.from('users').select('*').eq('email', email).maybeSingle());
+      return check(await db.from('users').select(USER_COLUMNS).eq('email', email).maybeSingle());
     },
     async findUserById(id) {
-      return check(await db.from('users').select('*').eq('id', id).maybeSingle());
+      return check(await db.from('users').select(USER_COLUMNS).eq('user_id', id).maybeSingle());
     },
     async createSession({ userId, tokenHash, expiresAt }) {
       check(await db.from('sessions').insert({ user_id: userId, token_hash: tokenHash, expires_at: expiresAt }));
