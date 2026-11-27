@@ -12,7 +12,7 @@ Remplacer uniquement la colonne **Nom**. Partout ailleurs, on écrit `M1`, `M2`,
 | **M1** | Xavier | Socle et backend : init du projet, Supabase, Vercel, authentification, sécurité | M2 |
 | **M2** | Membre 2 | Backend métier : préférences, objectifs, défis, progression | M1 |
 | **M3** | Membre 3 | Frontend : écrans utilisateur, responsive, accessibilité | M4 |
-| **M4** | Membre 4 | Admin (F6), recette, documents, pilotage | M3 |
+| **M4** | Alexandre | Admin (F6), recette, documents, pilotage | M3 |
 
 Tout le monde contribue au code, relit un autre membre, et doit savoir expliquer le projet entier et sa propre part à la soutenance.
 
@@ -111,7 +111,7 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 
 ---
 
-## M4 – Admin, recette et documents
+## M4 – Admin, recette et documents (Alexandre)
 
 ### F6 – Administration (US-ADM-01 à 03)
 - [ ] Routes admin défis, réservées à `FUNCTIONAL_ADMIN` (contrôle serveur via `requireRole` de M1)
@@ -122,12 +122,12 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [ ] Livrer REC-11 et 13
 
 ### Documents et pilotage
-- [ ] **L1** `docs/01-prise-en-charge.md` : hypothèses et risques (signaler au Produit RG-CHAL-09 / ACC-CHAL-09 inexistants)
+- [x] **L1** `docs/01-prise-en-charge.md` : hypothèses et risques (signaler au Produit RG-CHAL-09 / ACC-CHAL-09 inexistants)
 - [ ] **L2** `docs/02-pilotage.md` : itérations réelles, arbitrages
 - [ ] **L5** `docs/04-note-technique.md` : à remplir au fil de l'eau avec M1
 - [ ] **L6** `docs/03-recette.md` : exécuter REC-01 à 13, consigner résultats et anomalies
 - [ ] **L7** `docs/05-bilan-v2.md`
-- [ ] **L8** support de revue de version
+- [ ] **L8** `docs/06-revue-de-version.md` : plan de l'oral, démo minutée, questions du jury (fait) ; diapositives à produire
 - [ ] Tenir ce TODO à jour, animer le point d'équipe de début d'itération
 
 ---
@@ -155,7 +155,7 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [ ] Mécanisme du 503 : M1
 - [ ] Ré-inscription après LEFT : nouvelle participation ou réactivation : M2
 - [ ] Réactivation d'un objectif SUSPENDED (optionnelle) : M2
-- [ ] Contenus admin : faire ou non : M4
+- [x] Contenus admin : faire ou non : M4 (itération 3 si capacité, voir `docs/decisions.md`)
 
 ## Planning indicatif (21 h)
 
