@@ -172,7 +172,7 @@ Points de lecture :
 
 ## 3. Vérification
 
-- `GET https://<url>/api/health` → `{"status":"ok","database":"up"}`. Un `503 {"status":"degraded"}` signifie variables manquantes/erronées ou schéma non appliqué.
+- `GET https://<url>/api/health` → `{"status":"ok","database":"up","data":"seeded"}`. Un `503 {"status":"degraded","database":"down"}` signifie variables manquantes/erronées ou schéma non appliqué ; `"data":"empty"` signifie base joignable mais `npm run db:seed` jamais lancé.
 - Les logs Vercel (*Logs*) ne doivent contenir ni mot de passe ni token.
 
 ## 4. Interrupteur du 503 (REC-04)
