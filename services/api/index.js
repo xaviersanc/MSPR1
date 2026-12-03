@@ -9,7 +9,7 @@
 //   faux backend par un `request(...)` vers la vraie route : les écrans ne changent pas.
 //
 // Sécurité :
-// - le jeton est opaque : on ne lit jamais son contenu, on le renvoie tel quel (Bearer) ;
+// - le jeton est dans un cookie httpOnly : ce code ne le lit ni ne le stocke jamais ;
 // - l'identité vient toujours du serveur (GET /api/session), jamais d'une donnée locale ;
 // - aucun message technique n'est affiché : chaque erreur porte un `code` que l'écran traduit.
 import * as demoBackend from './demoBackend';
@@ -17,46 +17,40 @@ import { ApiError } from './errors';
 
 export { ApiError };
 
-const TOKEN_KEY = 'pulse.accessToken';
 const NETWORK_ERROR = 'NETWORK_ERROR';
 
-// ------------------------------------------------------------------ jeton
-// sessionStorage : le jeton disparaît à la fermeture de l'onglet (choix à valider avec M1,
-// voir la revue). Accès protégé pour le rendu serveur, où `window` n'existe pas.
-function readToken() {
-  if (typeof window === 'undefined') return null;
-  return window.sessionStorage.getItem(TOKEN_KEY);
-}
-function writeToken(token) {
-  window.sessionStorage.setItem(TOKEN_KEY, token);
-}
-function clearToken() {
-  if (typeof window !== 'undefined') window.sessionStorage.removeItem(TOKEN_KEY);
-}
+// ------------------------------------------------------------------ session (cookie httpOnly)
+// Le jeton est dans un cookie httpOnly posé par POST /api/session : le JavaScript ne le voit
+// jamais (audit du 27/11). On garde seulement un INDICE non sensible (« une connexion a eu
+// lieu dans cet onglet ») pour distinguer « session expirée » de « jamais connecté ».
+const HINT_KEY = 'pulse.connected';
+const hint = {
+  get: () => typeof window !== 'undefined' && window.sessionStorage.getItem(HINT_KEY) === '1',
+  set: () => window.sessionStorage.setItem(HINT_KEY, '1'),
+  clear: () => { if (typeof window !== 'undefined') window.sessionStorage.removeItem(HINT_KEY); },
+};
 
 // ------------------------------------------------------------------ requêtes
-async function request(path, { method = 'GET', body, auth = true } = {}) {
+async function request(path, { method = 'GET', body } = {}) {
   const headers = { Accept: 'application/json' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
-  if (auth) {
-    const token = readToken();
-    if (!token) throw new ApiError(401, 'AUTH_INVALID_TOKEN', 'Session absente.');
-    headers.Authorization = `Bearer ${token}`;
-  }
 
   let res;
   try {
-    res = await fetch(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' });
+    res = await fetch(path, {
+      method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+      cache: 'no-store', credentials: 'same-origin',
+    });
   } catch {
     throw new ApiError(0, NETWORK_ERROR, 'Réseau indisponible.');
   }
 
+  if (res.status === 204) return null;
   const data = await res.json().catch(() => null);
   if (res.ok) return data;
 
   // Réponse d'erreur : on ne garde que le code (le message serveur n'est jamais affiché).
   const code = data && typeof data.code === 'string' ? data.code : `HTTP_${res.status}`;
-  if (res.status === 401 && auth) clearToken();
   throw new ApiError(res.status, code, 'Erreur');
 }
 
@@ -72,16 +66,13 @@ function parseIdentity(b) {
 
 // ------------------------------------------------------------------ session (M1)
 export const session = {
-  hasToken: () => Boolean(readToken()),
+  // Indice : une connexion a eu lieu dans cet onglet (ce n'est PAS une preuve de session).
+  wasConnected: () => hint.get(),
 
-  // Connexion. Renvoie l'identité ; le jeton est rangé ici et nulle part ailleurs.
+  // Connexion. Le serveur pose le cookie ; on ne reçoit que l'identité.
   async login(email, password) {
-    const data = await request('/api/session', { method: 'POST', body: { email, password }, auth: false });
-    const identity = parseIdentity(data);
-    if (typeof data.accessToken !== 'string' || !data.accessToken) {
-      throw new ApiError(503, 'AUTH_SERVICE_UNAVAILABLE', 'Réponse inattendue.');
-    }
-    writeToken(data.accessToken);
+    const identity = parseIdentity(await request('/api/session', { method: 'POST', body: { email, password } }));
+    hint.set();
     return identity;
   },
 
@@ -90,10 +81,13 @@ export const session = {
     return parseIdentity(await request('/api/session'));
   },
 
-  // HAC-API-001 ne prévoit pas de route de déconnexion : PULSE oublie le jeton.
-  logout() {
-    clearToken();
+  // Déconnexion : le serveur efface le cookie. On oublie l'indice même si l'appel échoue.
+  async logout() {
+    hint.clear();
+    await request('/api/session', { method: 'DELETE' }).catch(() => {});
   },
+
+  forget: () => hint.clear(),
 };
 
 // ------------------------------------------------------------------ données métier
