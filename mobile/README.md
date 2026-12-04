@@ -2,7 +2,7 @@
 
 Espace **utilisateur** de PULSE V1 (M3) en React Native : connexion (F1), préférences (F2),
 objectifs (F3), défis (F4) et progression (F5). Une seule base de code pour **le web**
-(Expo Router + React Native Web) et, en bonus, **Android et iOS**.
+(Expo Router + React Native Web) et, à terme, **Android et iOS**.
 
 **C'est le seul front de l'espace utilisateur.** `npm run build` à la racine l'exporte en web
 dans `public/` (`scripts/build-front.mjs`) et Next le sert sur `/`, `/connexion` et
@@ -15,9 +15,23 @@ Le serveur reste l'application Next.js à la racine du dépôt : l'app appelle s
 par HTTP (session, puis routes métier F2 à F5). L'administration des défis (F6, M4) reste sur
 le web (`/admin`) : un compte FUNCTIONAL_ADMIN qui se connecte dans l'app est orienté vers elle.
 
+## Pourquoi React Native
+
+- **Le client est une plateforme web et mobile.** PULSE en est un module : en React Native, les
+  mêmes écrans servent le web aujourd'hui et pourront rejoindre l'application mobile en V2,
+  sans réécriture.
+- **Le livrable V1 reste l'application web responsive** du sujet : l'app est exportée en web et
+  servie par Next, sur `/connexion` et `/espace`, même origine que l'API (cookie httpOnly, pas de CORS).
+- **Rien ne change côté sécurité** : règles et droits contrôlés par le serveur (routes de M2,
+  `withAuth`) ; l'app n'affiche que ce que le serveur renvoie et ne voit jamais le jeton.
+- **Accessible** : React Native Web produit du HTML avec rôles et `aria-*` (0 violation axe,
+  voir `docs/accessibilite.md`).
+- **Contreparties** : une étape de construction du front (environ 1 min) et un bundle plus lourd
+  qu'une page Next simple. Pas de publication sur les stores en V1 (hors périmètre).
+
 ## Prérequis
 
-- Node.js ≥ 20 (testé avec Node 24) et npm.
+- Node.js 22.13+ ou 24.3+ (minimum d'Expo SDK 58, testé avec Node 24) et npm.
 - Le serveur PULSE lancé (racine du dépôt : `npm run dev`, voir `docs/deploiement.md`).
 - Pour un téléphone : l'application **Expo Go** (Android / iOS), téléphone et PC sur le même réseau.
 

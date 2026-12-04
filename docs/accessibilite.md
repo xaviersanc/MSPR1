@@ -1,6 +1,6 @@
 # Accessibilité de l'espace utilisateur (M3)
 
-Mesure du 4 décembre 2026, sur l'espace utilisateur servi par Next (`npm run build` puis `npm start`), vraie base Supabase, compte d'Alex (`usr-10027`). La mesure date d'avant le branchement des routes de M2 (PR #40, #42) : F2 à F5 tournaient alors sur des données simulées, avec le même affichage. À rejouer sur la version finale avant la soutenance.
+Mesure du 4 décembre 2026 (2e passe), sur `dev` au commit `cf7930d` : espace utilisateur servi par Next (`npm run build` puis `npm start`), vraie base Supabase, compte d'Alex (`usr-10027`). **F2 à F5 lisent les routes de M2** (PR #24, #40, #42) : plus aucune donnée simulée. La 1re passe, faite le même jour sur les données simulées, donnait aussi 0 violation.
 
 ## Méthode
 
@@ -15,18 +15,20 @@ Mesure du 4 décembre 2026, sur l'espace utilisateur servi par Next (`npm run bu
 |---|---|---|---|
 | Connexion | 0 violation | 0 violation | 11 / 11 |
 | Connexion avec erreurs (champs vides) | 0 | 0 | 13 / 13 |
-| Accueil `/espace` | 0 | 0 | 24 / 37 |
-| Objectifs | 0 | 0 | 31 / 59 |
-| Défis | 0 | 0 | 28 / 42 |
-| Progression | 0 | 0 | 27 / 51 |
-| Préférences | 0 | 0 | 29 / 41 |
+| Accueil `/espace` | 0 | 0 | 25 / 36 |
+| Objectifs | 0 | 0 | 30 / 58 |
+| Défis | 0 | 0 | 29 / 43 |
+| Progression | 0 | 0 | 28 / 50 |
+| Préférences | 0 | 0 | 29 / 40 |
+
+Total : **0 violation sur 14 états d'écran** (7 écrans × 2 largeurs).
 
 | Contrôle | Résultat |
 |---|---|
 | Ordre au clavier sur la connexion : e-mail → mot de passe → « Se connecter » | OK |
 | Envoi du formulaire de connexion avec Entrée | OK |
 | « Enregistrer les modifications » (préférences) atteint au clavier | OK |
-| Aucun débordement horizontal à 375 px sur les 5 écrans | OK |
+| Aucun débordement horizontal à 375 px sur les 5 écrans | OK (aussi constaté par l'audit du 04/12, 2e passe) |
 | Cibles tactiles d'au moins 44 px (`TAP` dans `mobile/src/theme.js`) | OK, par construction |
 
 ## Corrections faites pendant la mesure
@@ -49,4 +51,14 @@ Mesure du 4 décembre 2026, sur l'espace utilisateur servi par Next (`npm run bu
 
 - Mesure automatique et clavier seulement : pas de passe complète avec un lecteur d'écran (NVDA, VoiceOver, TalkBack).
 - Pas encore de test sur un téléphone physique avec Expo Go.
-- À rejouer quand F2 à F5 seront branchés sur les routes de M2.
+- Mesure faite en lecture : les messages après une écriture (préférences enregistrées, objectif créé, défi rejoint) sont vérifiés en développement mais pas mesurés par axe sur la base commune.
+
+## Rejouer la mesure
+
+Script versionné : [`scripts/a11y-front.mjs`](../scripts/a11y-front.mjs). Playwright et axe-core sont installés pour la mesure sans être ajoutés aux dépendances du projet.
+
+```bash
+npm install --no-save playwright axe-core && npx playwright install chromium
+npm run build && npm start          # dans un autre terminal
+node scripts/a11y-front.mjs         # code de sortie 1 s'il reste une violation
+```
