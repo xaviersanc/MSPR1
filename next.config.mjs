@@ -12,6 +12,8 @@ const nextConfig = {
       fallback: FRONT_ROUTES.map((source) => ({ source, destination: '/pulse.html' })),
     };
   },
+  // unauthorized() et forbidden() (pages admin) : vrai statut HTTP 401 ou 403 pour un refus.
+  experimental: { authInterrupts: true },
   async headers() {
     return [
       {
