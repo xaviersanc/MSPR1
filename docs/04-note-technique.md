@@ -24,7 +24,7 @@ Navigateur ──► espace utilisateur (React Native / Expo, mobile/, servi par
 
 ```
 app/api/v1/auth/{login,me}     Simulateur HAC-API-001 (routes HTTP minces)
-app/api/session                Connexion et identité côté PULSE (passe par le client auth)
+app/api/session                Connexion et identité côté PULSE (passe par le client auth) ; POST pose le cookie de session, DELETE l'efface
 app/api/admin/challenges       API d'administration des défis (F6), réservée à FUNCTIONAL_ADMIN
 app/api/admin/ping             Route modèle réservée à FUNCTIONAL_ADMIN (REC-12)
 app/api/health                 Santé du déploiement et de la base
@@ -42,7 +42,8 @@ lib/supabase.js                Client Supabase serveur (clé secrète, `server-o
 mobile/src/api/                Seul point d'appel du backend pour les écrans ; demoBackend simule les fonctions F2 à F5 pas encore livrées
 mobile/src/session, components Session (SessionProvider), mise en page, composants d'interface accessibles
 db/, scripts/                  Schéma SQL, données de démo, seed, interrupteur 503, recette du service d'auth
-tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, règles et routes admin)
+mobile/                        Application React Native (Expo) de l'espace utilisateur F1 à F5 (M3), hors périmètre : le sujet précise qu'« aucune application mobile native n'est attendue »
+tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, cookie de session, identité admin, règles et routes admin)
 ```
 
 ## Composants métier principaux
@@ -51,7 +52,7 @@ tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, règles
 |---|---|---|
 | Service d'authentification | `auth/service/` | `login` et `me` conformes à HAC-API-001 ; mots de passe bcrypt, jetons opaques, sessions en base |
 | Client d'authentification | `auth/authClient.js` | Appelle le service, **contrôle chaque réponse** avant usage, transforme toute réponse anormale en 503 |
-| Gardes d'accès | `lib/guards.js` | Lit le jeton `Bearer`, demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
+| Gardes d'accès | `lib/guards.js` | Lit le jeton dans l'en-tête `Bearer` (outils, recette) ou, à défaut, dans le cookie de session (navigateur, application mobile), demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
 | Règles des défis | `lib/domain/challenge-rules.mjs` | Champs obligatoires, listes fermées (catégorie, unité, statut), dates, cible > 0 ; un défi CLOSED n'est plus modifiable |
 | Administration des défis (F6) | `lib/domain/admin-challenges.mjs`, `lib/admin/` | Lister, créer, modifier ; contrôle du rôle refait dans le service (défense en profondeur) ; réponses sans participant ni progression individuelle |
 | Accès aux données des écrans | `mobile/src/api/client.js` | Session par cookie httpOnly (`credentials: include`), appels au backend ; branchement route par route (`EXPO_PUBLIC_LIVE_FEATURES`), les fonctions F2 à F5 pas encore livrées passent par `demoBackend` (voir Limites) |
