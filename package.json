@@ -9,7 +9,10 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "predev": "node scripts/build-front.mjs --if-absent",
+    "build": "node scripts/build-front.mjs && next build",
+    "build:front": "node scripts/build-front.mjs",
+    "dev:front": "npm --prefix mobile run web",
     "start": "next start",
     "test": "node --test",
     "db:seed": "node --env-file=.env.local scripts/seed.mjs",

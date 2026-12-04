@@ -167,6 +167,8 @@ Points de lecture :
    | `SUPABASE_SECRET_KEY` | clé secrète `sb_secret_...` |
    | `AUTH_SERVICE_URL` | URL publique du déploiement (ex. `https://pulse-xxx.vercel.app`) |
 
+   La commande de build (`npm run build`) construit d'abord l'espace utilisateur React Native (`mobile/`, export web dans `public/`, voir `scripts/build-front.mjs`), puis Next. Les variables `EXPO_PUBLIC_*` finissent dans le navigateur : jamais de secret.
+
 3. *Deploy*. `main` déploie en production, chaque PR obtient une URL de preview.
 4. Une fois l'URL connue, mettre à jour `AUTH_SERVICE_URL` puis *Redeploy*.
 

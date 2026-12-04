@@ -1,6 +1,6 @@
 # L8 – Revue de version : plan du support et démo
 
-> Responsable : M4 (voir `TODO.md`). Base du support de soutenance ; le jeu de diapositives est produit à l'itération 4 à partir de ce plan.
+> Responsable : M4 (voir `TODO.md`). Base du support de soutenance ; le jeu de diapositives (`docs/soutenance/`, 18 diapositives, produit le 27/11) est mis à jour à partir de ce plan ; dernière mise à jour : 04/12.
 > Format : **20 min d'oral** (toute l'équipe parle) puis **30 min d'entretien**. Démo obligatoire : connexion via le simulateur **et** au moins une erreur (401 ou 503).
 
 ## 1. Plan de l'oral (20 min)
@@ -12,7 +12,7 @@
 | 3 | Architecture et intégration auth | 3 min | M1 | Code PULSE / code du simulateur, client auth unique, `AUTH_SERVICE_URL`, contrôle des réponses, mécanisme du 503 | L5 |
 | 4 | Démonstration | 8 min | M3 (pilote), M2 et M4 commentent | Déroulé du §2 | L4 |
 | 5 | Sécurité et confidentialité | 2 min | M1 | Droits côté serveur, aucune fuite (réponses, écrans, journaux), séparation données individuelles / admin | L5, L6 §6 |
-| 6 | Recette | 1 min 30 | M4 | REC-01 à 13 et scénarios complémentaires : résultats, anomalies critiques corrigées, écarts restants | L6 |
+| 6 | Recette | 1 min 30 | M4 | REC-01 à 13 et scénarios complémentaires : résultats des deux campagnes (27/11 et 04/12), anomalies critiques corrigées, écarts restants, ce qui reste simulé | L6 |
 | 7 | Bilan et recommandations V2 | 1 min 30 | M2 | Limites, dette technique, sujets V2 (architecture, persistance, API, frontend) | L7 |
 
 Chacun cite en une phrase sa propre contribution pendant sa partie. Diapositive de secours : l'URL de l'appli, les comptes de démo et la commande de lancement local.
@@ -20,6 +20,8 @@ Chacun cite en une phrase sa propre contribution pendant sa partie. Diapositive 
 ## 2. Déroulé de la démo (8 min)
 
 Préparation la veille : base rejouée (seed), REC-01 à 13 passés, mécanisme du 503 testé, onglet privé, zoom navigateur à 125 %.
+
+**État au 04/12 (à relire avant la répétition)** : seule la route des préférences (F2) est livrée (PR #24) ; REC-07 à 10 s'appuient sur des données **simulées dans le navigateur** tant que les routes de M2 (F3 à F5) ne sont pas livrées. La démo doit le dire en une phrase plutôt que le cacher ; si les routes sont livrées, rejouer REC-06 à 10 et retirer cette mention. La connexion garde le cookie de session `httpOnly` : ne jamais montrer le jeton dans les outils du navigateur comme s'il était lisible, c'est justement la protection.
 
 | Temps | Compte | Action | Ce qu'on montre | REC |
 |---|---|---|---|---|
@@ -52,4 +54,7 @@ Réponses à valider en équipe ; tout le monde doit savoir répondre à toutes 
 | Comment protégez-vous les données individuelles ? | Chaque requête filtre sur l'utilisateur du jeton, jamais sur un identifiant envoyé par le client ; l'admin ne voit que des défis (RG-ADM-06) ; aucun classement nominatif. |
 | Pourquoi le statut des défis n'est-il pas calculé depuis les dates ? | Les données de référence ont des dates passées : le recalcul fermerait tous les défis. Le statut stocké fait foi (L1 A3). |
 | Quelles limites pour V2 ? | Voir L7 : persistance cible, API documentée OpenAPI, découpage en services, tests plus larges, renouvellement de jeton. |
+| Pourquoi un cookie `httpOnly` plutôt que `sessionStorage` ? | Le jeton n'est plus lisible par le JavaScript de la page (vol par XSS) ni renvoyé dans le corps de la réponse ; `SameSite=Lax` et `Secure` en production. Les pages admin rendues côté serveur peuvent aussi le lire, ce qui a corrigé KAN-7 (ANO-01). Limite : pas de route de déconnexion côté service, le jeton reste valide jusqu'à son expiration (3600 s). |
+| Pourquoi une application mobile ? | Le sujet précise : « PULSE V1 est une application web responsive ; aucune application mobile native n'est attendue ». L'app React Native (`mobile/`, M3) n'est donc pas un livrable obligatoire : c'est un prolongement qui réutilise les mêmes routes et le même contrat d'API, sans toucher au périmètre F1 à F6 ni à la clé Supabase. À présenter après F1 à F6, jamais à la place d'une fonction obligatoire. Réponse à valider avec M3. |
+| Qu'est-ce qui est encore simulé ? | F3 à F5 côté serveur : au 04/12 seule la route des préférences (F2) est livrée ; les écrans objectifs, défis et progression utilisent des données simulées (même format que l'API). La connexion, l'authentification, les gardes de rôle et l'administration des défis sont réels (base Supabase). À dire franchement, avec le plan : brancher les routes sans changer les écrans. |
 | Comment avez-vous utilisé l'IA ? | Réponse honnête et individuelle : pour quoi, comment le résultat a été vérifié, ce que chacun sait expliquer sans elle. |

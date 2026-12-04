@@ -2,9 +2,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApi } from '../api/client.js';
-import { setDemoLatency } from '../api/demoBackend.js';
-
-setDemoLatency(0);
 
 const ALEX = { userId: 'usr-10027', email: 'alex.martin@demo.healthaicoach.fr', displayName: 'Alex Martin', role: 'USER', accountStatus: 'ACTIVE' };
 const reply = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
@@ -54,32 +51,34 @@ test('déconnexion : DELETE /api/session, sans erreur même hors ligne', async (
   await createApi({ fetchImpl: recorder([new Error('offline')]).fetchImpl }).session.logout();
 });
 
-test('mode api : routes F2 à F5 du contrat proposé', async () => {
+test('routes F2 à F5 de M2 : méthodes et adresses (identifiant encodé, aucun userId envoyé)', async () => {
   const { calls, fetchImpl } = recorder(() => reply(200, {}));
-  const api = createApi({ fetchImpl, dataSource: 'api' });
-  assert.equal(api.usingDemoData, false);
+  const api = createApi({ fetchImpl });
   await api.preferences.update({ themePrioritaire: 'SOMMEIL' });
+  await api.goals.list();
   await api.goals.create({ label: 'x' });
+  await api.goals.update('goal-1', { label: 'y' });
   await api.goals.updateProgress('goal/1', 3);
+  await api.goals.suspend('goal-1');
   await api.goals.close('goal-1');
+  await api.challenges.list();
   await api.challenges.join('chl-001');
   await api.challenges.leave('chl-001');
   await api.progress.summary();
   assert.deepEqual(calls.map((c) => `${c.method} ${c.url}`), [
-    'PUT /api/preferences', 'POST /api/goals', 'PUT /api/goals/goal%2F1/progress', 'PUT /api/goals/goal-1/status',
-    'POST /api/challenges/chl-001/participation', 'DELETE /api/challenges/chl-001/participation', 'GET /api/progress',
+    'PATCH /api/preferences', 'GET /api/goals', 'POST /api/goals', 'PATCH /api/goals/goal-1',
+    'PATCH /api/goals/goal%2F1/progress', 'PATCH /api/goals/goal-1/status', 'PATCH /api/goals/goal-1/status',
+    'GET /api/challenges', 'POST /api/challenges/chl-001/join', 'POST /api/challenges/chl-001/leave', 'GET /api/progress',
   ]);
-  assert.equal(calls[3].body, JSON.stringify({ status: 'CLOSED' }));
+  assert.equal(calls[4].body, JSON.stringify({ currentValue: 3 }));
+  assert.equal(calls[5].body, JSON.stringify({ status: 'SUSPENDED' }));
+  assert.equal(calls[6].body, JSON.stringify({ status: 'CLOSED' }));
+  assert.ok(calls.every((c) => c.credentials === 'include' && !/usr-/.test(`${c.url}${c.body ?? ''}`)));
 });
 
-test('mode demo : l’identité vient du serveur à chaque appel ; un 401 remonte tel quel', async () => {
-  const { calls, fetchImpl } = recorder(() => reply(200, ALEX));
-  const api = createApi({ fetchImpl });
-  assert.equal(api.usingDemoData, true);
-  const goals = await api.goals.list();
-  assert.ok(goals.length > 0);
-  assert.equal(calls.at(-1).url, '/api/session');
-
-  const expired = createApi({ fetchImpl: recorder(() => reply(401, { code: 'AUTH_INVALID_TOKEN' })).fetchImpl });
-  await assert.rejects(expired.goals.list(), (err) => err.status === 401);
+test('refus métier : le code du serveur remonte tel quel, jamais son message', async () => {
+  for (const [status, code] of [[400, 'VALIDATION_ERROR'], [404, 'GOAL_NOT_FOUND'], [409, 'ALREADY_JOINED'], [409, 'CHALLENGE_CLOSED'], [401, 'AUTH_INVALID_TOKEN']]) {
+    const api = createApi({ fetchImpl: recorder(() => reply(status, { code, message: 'texte serveur' })).fetchImpl });
+    await assert.rejects(api.challenges.join('chl-004'), (err) => err.status === status && err.code === code && err.message === 'Erreur');
+  }
 });
