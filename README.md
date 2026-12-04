@@ -61,12 +61,10 @@ Vérifier l'installation : http://localhost:3000/api/health doit répondre `"sta
 ## Organisation du dépôt
 
 ```
-app/            Écrans (connexion, espace, admin) et routes API, dont le simulateur /api/v1/auth
+app/            Écrans d'administration et routes API, dont le simulateur /api/v1/auth
 auth/           Client du service d'auth (seul point d'appel) et simulateur
 lib/            Gardes de rôle, erreurs, journalisation, logique d'administration
-services/api/   Seul point d'appel du backend pour les écrans utilisateur
-components/     Composants d'interface
-mobile/         Application React Native (Expo) de l'espace utilisateur F1–F5 (M3) : voir mobile/README.md
+mobile/         Espace utilisateur F1–F5 (M3) en React Native (Expo) : servi en web par Next sur /, /connexion, /espace ; aussi lançable sur téléphone. Voir mobile/README.md
 db/             Schéma, données de démo (HAC-DATA-001), scripts SQL
 scripts/        Seed, interrupteur du 503, recette du service d'auth
 tests/          Tests unitaires

@@ -28,7 +28,7 @@ export function parseIdentity(b) {
   return { userId: b.userId, displayName: b.displayName, role: b.role, accountStatus: b.accountStatus };
 }
 
-export function createApi({ baseUrl = '', fetchImpl = (...args) => fetch(...args), dataSource = 'demo', timeoutMs = 10000 } = {}) {
+export function createApi({ baseUrl = '', fetchImpl = (...args) => fetch(...args), dataSource = 'demo', liveFeatures = [], timeoutMs = 10000 } = {}) {
   const root = baseUrl.replace(/\/+$/, '');
 
   async function request(path, { method = 'GET', body } = {}) {
@@ -115,7 +115,7 @@ export function createApi({ baseUrl = '', fetchImpl = (...args) => fetch(...args
   const http = {
     preferences: {
       get: () => request(ROUTES.preferences),
-      update: (changes) => request(ROUTES.preferences, { method: 'PUT', body: changes }),
+      update: (changes) => request(ROUTES.preferences, { method: 'PATCH', body: changes }),
     },
     goals: {
       list: () => request(ROUTES.goals),
@@ -135,6 +135,11 @@ export function createApi({ baseUrl = '', fetchImpl = (...args) => fetch(...args
     },
   };
 
-  const usingDemoData = dataSource !== 'api';
-  return { session, usingDemoData, baseUrl: root, ...(usingDemoData ? demo : http) };
+  // Branchement route par route : `liveFeatures` liste les fonctions déjà servies par M2
+  // (ex. ['preferences']) ; elles passent par le serveur même si dataSource vaut « demo ».
+  const FEATURES = ['preferences', 'goals', 'challenges', 'progress'];
+  const isLive = (f) => dataSource === 'api' || liveFeatures.includes(f);
+  const features = Object.fromEntries(FEATURES.map((f) => [f, isLive(f) ? http[f] : demo[f]]));
+  const usingDemoData = !FEATURES.every(isLive);
+  return { session, usingDemoData, baseUrl: root, ...features };
 }

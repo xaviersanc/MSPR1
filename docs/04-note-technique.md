@@ -11,8 +11,8 @@ Une seule application **Next.js 15** (React 19, JavaScript ES modules), héberg�
 - **PULSE V1** : les écrans et les routes métier, qui ne parlent au service d'authentification que **par HTTP**, via un seul client (`auth/authClient.js`) et l'adresse `AUTH_SERVICE_URL`.
 
 ```
-Navigateur ──► écrans PULSE (app/(pulse), app/admin)
-                 │  services/api (seul point d'appel des écrans)
+Navigateur ──► espace utilisateur (React Native / Expo, mobile/, servi par Next) · écrans admin (app/admin)
+                 │  mobile/src/api (seul point d'appel des écrans utilisateur), cookie httpOnly
                  ▼
            routes PULSE (app/api/session, app/api/admin/*)
                  │  lib/guards.js → auth/authClient.js ──HTTP──► /api/v1/auth/{login,me}
@@ -24,11 +24,11 @@ Navigateur ──► écrans PULSE (app/(pulse), app/admin)
 
 ```
 app/api/v1/auth/{login,me}     Simulateur HAC-API-001 (routes HTTP minces)
-app/api/session                Connexion et identité côté PULSE (passe par le client auth)
+app/api/session                Connexion et identité côté PULSE (passe par le client auth) ; POST pose le cookie de session, DELETE l'efface
 app/api/admin/challenges       API d'administration des défis (F6), réservée à FUNCTIONAL_ADMIN
 app/api/admin/ping             Route modèle réservée à FUNCTIONAL_ADMIN (REC-12)
 app/api/health                 Santé du déploiement et de la base
-app/(pulse)/connexion, espace  Écrans utilisateur : connexion, tableau de bord, objectifs, défis, progression, préférences
+mobile/src/app                 Écrans utilisateur (React Native, Expo Router) : connexion, tableau de bord, objectifs, défis, progression, préférences ; exportés en web dans public/ et servis par Next sur /, /connexion, /espace/* (next.config.mjs)
 app/admin                      Écrans d'administration : liste, création, modification d'un défi
 auth/service/                  Zone ISOLÉE du simulateur : logique (authService), jetons, accès Supabase
 auth/authClient.js             SEUL appelant du service dans PULSE (URL = AUTH_SERVICE_URL)
@@ -39,10 +39,11 @@ lib/admin/                     Branchement du domaine admin : routes, dépôt Su
 lib/http.js, lib/errors.js     Format d'erreur {code, message}, 500 générique sans détail
 lib/logger.js                  Journal à liste blanche (jamais de mot de passe ni de jeton)
 lib/supabase.js                Client Supabase serveur (clé secrète, `server-only`)
-services/api/                  Seul point d'appel du backend pour les écrans ; demoBackend simule F2 à F5
-components/pulse/              Session (SessionProvider), mise en page, composants d'interface
+mobile/src/api/                Seul point d'appel du backend pour les écrans ; demoBackend simule les fonctions F2 à F5 pas encore livrées
+mobile/src/session, components Session (SessionProvider), mise en page, composants d'interface accessibles
 db/, scripts/                  Schéma SQL, données de démo, seed, interrupteur 503, recette du service d'auth
-tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, règles et routes admin)
+mobile/                        Application React Native (Expo) de l'espace utilisateur F1 à F5 (M3), hors périmètre : le sujet précise qu'« aucune application mobile native n'est attendue »
+tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, cookie de session, identité admin, règles et routes admin)
 ```
 
 ## Composants métier principaux
@@ -51,11 +52,11 @@ tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, règles
 |---|---|---|
 | Service d'authentification | `auth/service/` | `login` et `me` conformes à HAC-API-001 ; mots de passe bcrypt, jetons opaques, sessions en base |
 | Client d'authentification | `auth/authClient.js` | Appelle le service, **contrôle chaque réponse** avant usage, transforme toute réponse anormale en 503 |
-| Gardes d'accès | `lib/guards.js` | Lit le jeton `Bearer`, demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
+| Gardes d'accès | `lib/guards.js` | Lit le jeton dans l'en-tête `Bearer` (outils, recette) ou, à défaut, dans le cookie de session (navigateur, application mobile), demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
 | Règles des défis | `lib/domain/challenge-rules.mjs` | Champs obligatoires, listes fermées (catégorie, unité, statut), dates, cible > 0 ; un défi CLOSED n'est plus modifiable |
 | Administration des défis (F6) | `lib/domain/admin-challenges.mjs`, `lib/admin/` | Lister, créer, modifier ; contrôle du rôle refait dans le service (défense en profondeur) ; réponses sans participant ni progression individuelle |
-| Accès aux données des écrans | `services/api/index.js` | Session (jeton en `sessionStorage`), appels au backend ; F2 à F5 passent pour l'instant par `demoBackend` (voir Limites) |
-| Session côté écran | `components/pulse/SessionProvider.js` | Redemande l'identité au serveur à chaque page ; renvoie vers la connexion si la session est absente ou expirée |
+| Accès aux données des écrans | `mobile/src/api/client.js` | Session par cookie httpOnly (`credentials: include`), appels au backend ; branchement route par route (`EXPO_PUBLIC_LIVE_FEATURES`), les fonctions F2 à F5 pas encore livrées passent par `demoBackend` (voir Limites) |
+| Session côté écran | `mobile/src/session/SessionProvider.js` | Redemande l'identité au serveur à chaque page ; renvoie vers la connexion si la session est absente ou expirée |
 
 Les règles métier sont écrites **sans dépendance à Next.js ni à Supabase** : le stockage est injecté (`repository`). Les tests les vérifient avec un stockage en mémoire et un client d'authentification simulé.
 
@@ -79,7 +80,7 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 - Le client contrôle chaque réponse avant usage (forme, rôle, statut, `tokenType`, code d'erreur attendu pour le statut). Réponse invalide, inattendue, timeout (5 s) ou erreur réseau = **503 `AUTH_SERVICE_UNAVAILABLE`**, jamais un 500 ni un crash (HAC-TECH-001 §4.5). Le texte d'erreur du service n'est pas relayé.
 - **503 reproductible (REC-04)** : `npm run auth:503 -- on` (puis `off`) bascule `app_settings.auth_service_unavailable`, sans redéploiement. Équivalent SQL dans `docs/deploiement.md`.
 - 401 identique pour « email inconnu » et « mauvais mot de passe » (hachage factice comparé dans les deux cas) ; 403 seulement si email et mot de passe sont corrects.
-- Côté écran, le jeton n'est jamais lu : il est rangé tel quel dans `sessionStorage` et renvoyé en `Bearer`. L'identité affichée vient toujours de `GET /api/session`, jamais d'une donnée locale.
+- Côté écran, le jeton n'est jamais visible : `POST /api/session` le pose dans un cookie `httpOnly` (`pulse_session`, SameSite=Lax, Secure en production) que le navigateur renvoie seul ; `DELETE /api/session` l'efface. L'identité affichée vient toujours de `GET /api/session`, jamais d'une donnée locale.
 - `scripts/recette-auth.mjs` vérifie le contrat en boîte noire : il doit passer contre tout service conforme, y compris le vrai.
 
 ## Choix de sécurité et contrôles
@@ -93,7 +94,7 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 ## Limites connues
 
 - **Espace admin fermé dans l'interface (KAN-7)** : les pages `app/admin` sont rendues côté serveur et ne reçoivent pas le jeton, qui reste dans le `sessionStorage` du navigateur. `lib/admin/identity.js` renvoie donc `null` et l'espace répond « session expirée », même pour Léa : fermé par défaut, jamais ouvert par défaut. L'API admin, elle, fonctionne. Deux corrections possibles, à choisir avec M1 et M3 : cookie `httpOnly` posé à la connexion, ou pages admin rendues côté client qui appellent `/api/admin/*` avec le jeton.
-- **F2 à F5 simulés dans le navigateur** : en attendant les routes de M2, `services/api/demoBackend.js` simule préférences, objectifs, défis et progression avec les mêmes formats. Les données ne sont pas persistées et les règles ne sont pas contrôlées côté serveur. Brancher les vraies routes ne change pas les écrans.
+- **F2 à F5 simulés dans le navigateur** : en attendant les routes de M2, `mobile/src/api/demoBackend.js` simule préférences, objectifs, défis et progression avec les mêmes formats (bandeau « données simulées » affiché). Les données ne sont pas persistées et les règles ne sont pas contrôlées côté serveur. Brancher les vraies routes ne change pas les écrans.
 - Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
 - Pas de limitation de débit sur `/login` (force brute) ni de purge des sessions expirées : à traiter en V2.
 - Pas de route de déconnexion dans HAC-API-001 : PULSE oublie le jeton, la session reste valide en base jusqu'à son expiration.

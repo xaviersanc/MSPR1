@@ -92,7 +92,6 @@ export default function Defis() {
         return (
           <Pressable key={c.challengeId} onPress={() => select(c.challengeId)} accessibilityRole="button"
             aria-pressed={isSelected}
-            accessibilityLabel={`${c.title}, ${LABELS.challengeStatus[c.status]}${line ? `, ${line.text}` : ''}${isSelected ? ', affiché' : ''}`}
             accessibilityHint="Affiche le détail du défi"
             style={({ hovered }) => [{ borderRadius: radius.md }, hovered && { opacity: 0.9 }]}>
             <Card selected={isSelected}>

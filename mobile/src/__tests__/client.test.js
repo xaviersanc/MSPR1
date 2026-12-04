@@ -66,10 +66,24 @@ test('mode api : routes F2 à F5 du contrat proposé', async () => {
   await api.challenges.leave('chl-001');
   await api.progress.summary();
   assert.deepEqual(calls.map((c) => `${c.method} ${c.url}`), [
-    'PUT /api/preferences', 'POST /api/goals', 'PUT /api/goals/goal%2F1/progress', 'PUT /api/goals/goal-1/status',
+    'PATCH /api/preferences', 'POST /api/goals', 'PUT /api/goals/goal%2F1/progress', 'PUT /api/goals/goal-1/status',
     'POST /api/challenges/chl-001/participation', 'DELETE /api/challenges/chl-001/participation', 'GET /api/progress',
   ]);
   assert.equal(calls[3].body, JSON.stringify({ status: 'CLOSED' }));
+});
+
+test('branchement route par route : seules les fonctions livrées passent par le serveur', async () => {
+  const { calls, fetchImpl } = recorder((url) => reply(200, url.endsWith('/api/session') ? ALEX : { preferenceId: 'pref-001' }));
+  const api = createApi({ fetchImpl, liveFeatures: ['preferences'] });
+  assert.equal(api.usingDemoData, true, 'le bandeau « démo » reste tant que tout n’est pas branché');
+  await api.preferences.update({ momentPrefere: 'SOIR' });
+  await api.goals.list();
+  assert.deepEqual(calls.map((c) => `${c.method} ${c.url}`), [
+    'PATCH /api/preferences', // vraie route de M2
+    'GET /api/session', // objectifs : encore simulés, identité redemandée au serveur
+  ]);
+  const all = createApi({ fetchImpl, liveFeatures: ['preferences', 'goals', 'challenges', 'progress'] });
+  assert.equal(all.usingDemoData, false);
 });
 
 test('mode demo : l’identité vient du serveur à chaque appel ; un 401 remonte tel quel', async () => {

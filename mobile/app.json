@@ -21,7 +21,7 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "output": "single",
-      "name": "PULSE – HealthAI Coach",
+      "name": "PULSE â€“ HealthAI Coach",
       "lang": "fr"
     },
     "plugins": [

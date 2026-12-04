@@ -1,8 +1,15 @@
 # PULSE – application React Native (Expo)
 
 Espace **utilisateur** de PULSE V1 (M3) en React Native : connexion (F1), préférences (F2),
-objectifs (F3), défis (F4) et progression (F5). Une seule base de code pour **Android, iOS et
-le web** (Expo Router + React Native Web).
+objectifs (F3), défis (F4) et progression (F5). Une seule base de code pour **le web**
+(Expo Router + React Native Web) et, en bonus, **Android et iOS**.
+
+**C'est le seul front de l'espace utilisateur.** `npm run build` à la racine l'exporte en web
+dans `public/` (`scripts/build-front.mjs`) et Next le sert sur `/`, `/connexion` et
+`/espace/*`, sur la même origine que l'API : le cookie de session marche sans CORS, en local
+comme sur Vercel. `npm run dev` à la racine le construit au premier lancement ; après une
+modification de `mobile/`, relancer `npm run build:front` (ou travailler avec
+`npm run web` ci-dessous, rechargement à chaud sur le port 8081).
 
 Le serveur reste l'application Next.js à la racine du dépôt : l'app appelle ses routes `/api`
 par HTTP (session, puis routes métier F2 à F5). L'administration des défis (F6, M4) reste sur
@@ -28,6 +35,7 @@ npm start                       # QR code à scanner avec Expo Go (Android / iOS
 | --- | --- | --- |
 | `EXPO_PUBLIC_API_URL` | URL du serveur PULSE (Next.js) | `http://localhost:3000` ; téléphone : `http://<IP du PC>:3000` ; émulateur Android : `http://10.0.2.2:3000` |
 | `EXPO_PUBLIC_DATA_SOURCE` | `demo` (données simulées sur l'appareil) ou `api` (vraies routes F2 à F5) | `demo` tant que les routes de M2 ne sont pas livrées |
+| `EXPO_PUBLIC_LIVE_FEATURES` | Fonctions déjà livrées par M2, branchées sur le serveur même en mode `demo` (`preferences,goals,challenges,progress`) | `preferences` par défaut (route F2 de M2 fusionnée) |
 
 Les variables `EXPO_PUBLIC_*` sont incluses dans l'app : **jamais de secret**.
 
@@ -81,6 +89,7 @@ src/
 ## Brancher les routes de M2
 
 1. Valider avec M2 le contrat de `src/api/routes.js` (noms, JSON, codes d'erreur).
-2. Passer `EXPO_PUBLIC_DATA_SOURCE=api`.
+2. Route par route : ajouter la fonction livrée à `EXPO_PUBLIC_LIVE_FEATURES` (ex. `preferences`),
+   en local et dans les variables Vercel ; quand tout est livré, `EXPO_PUBLIC_DATA_SOURCE=api`.
 3. Une fois validé, supprimer `src/api/demoBackend.js`, `src/api/demoData.js` et le mode `demo`
    de `client.js` (et le bandeau « Version de développement »).
