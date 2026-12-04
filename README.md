@@ -24,6 +24,8 @@ npm run db:seed                # une seule fois : charge les données de démo
 npm run dev                    # PULSE + simulateur sur http://localhost:3000
 ```
 
+**Premier `npm run dev` : environ 1 à 5 minutes, connexion internet nécessaire.** Avant de démarrer, il construit l'espace utilisateur (application React Native de `mobile/`) : installation de ses dépendances puis export web dans `public/`. Les lancements suivants sont immédiats. Détails : [installation](docs/installation.md#espace-utilisateur-application-expo).
+
 Ouvrir http://localhost:3000/connexion et se connecter avec un compte de démo :
 
 | Compte | Mot de passe | Rôle |
@@ -38,7 +40,9 @@ Vérifier l'installation : http://localhost:3000/api/health doit répondre `"sta
 
 | Commande | Effet |
 |---|---|
-| `npm run dev` | Lance l'application en développement |
+| `npm run dev` | Lance l'application en développement (construit l'espace utilisateur au premier lancement) |
+| `npm run build:front` | Reconstruit l'espace utilisateur après une modification de `mobile/` |
+| `npm run dev:front` | Espace utilisateur avec rechargement à chaud sur http://localhost:8081 (Next lancé à côté) |
 | `npm test` | Tests unitaires |
 | `npm run auth:503 -- on` / `off` | Rend le service d'auth indisponible (503), puis le rétablit (recette REC-04) |
 | `node scripts/recette-auth.mjs` | Recette automatique du contrat HAC-API-001 (application lancée, `AUTH_SERVICE_URL` défini) |

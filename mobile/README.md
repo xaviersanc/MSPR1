@@ -15,6 +15,15 @@ Le serveur reste l'application Next.js à la racine du dépôt : l'app appelle s
 par HTTP (session, puis routes métier F2 à F5). L'administration des défis (F6, M4) reste sur
 le web (`/admin`) : un compte FUNCTIONAL_ADMIN qui se connecte dans l'app est orienté vers elle.
 
+## Ce qu'il faut dire au jury
+
+- Le livrable est une **application web responsive** (exigence du sujet). Cette app React Native
+  est **exportée en web et servie par Next** : c'est elle que le jury voit sur `/connexion` et `/espace`.
+- Ce n'est **pas** une application mobile native livrée. Le lancement sur téléphone (Expo Go)
+  est un bonus, non demandé, qui réutilise les mêmes routes et la même sécurité.
+- Les règles et les droits restent **côté serveur** (routes de M2, `withAuth`) : l'app n'affiche
+  que ce que le serveur renvoie et ne connaît jamais le jeton (cookie httpOnly).
+
 ## Prérequis
 
 - Node.js ≥ 20 (testé avec Node 24) et npm.
