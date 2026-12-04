@@ -58,3 +58,6 @@ desktop.ini
 
 # Outils d'assistance locaux
 .claude/settings.local.json
+
+# Accès privés à transmettre à l'équipe
+*.local.md

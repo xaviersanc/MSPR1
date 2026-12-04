@@ -49,3 +49,21 @@ test('journal : liste blanche, aucun mot de passe ni jeton', () => {
   assert.ok(!/DemoPassword|tok|a@b\.fr/.test(out[0]));
   assert.match(out[0], /"status":401/);
 });
+
+// Session par cookie httpOnly (audit du 27/11) : le jeton peut venir du cookie pulse_session.
+const reqCookie = (cookie, auth) => new Request('http://x/api', { headers: { cookie, ...(auth ? { authorization: auth } : {}) } });
+const userRoute = () => withAuth(({ identity }) => json({ role: identity.role }), { getClient: () => fakeClient('USER') });
+
+test('cookie de session valide : accès accordé sans en-tête Authorization', async () => {
+  assert.equal((await userRoute()(reqCookie('autre=1; pulse_session=bon'))).status, 200);
+});
+
+test('cookie absent, vide ou invalide : 401', async () => {
+  assert.equal((await userRoute()(reqCookie('autre=1'))).status, 401);
+  assert.equal((await userRoute()(reqCookie('pulse_session='))).status, 401);
+  assert.equal((await userRoute()(reqCookie('pulse_session=mauvais'))).status, 401);
+});
+
+test('en-tête Authorization mal formé : 401 même avec un cookie valide', async () => {
+  assert.equal((await userRoute()(reqCookie('pulse_session=bon', 'Basic abc'))).status, 401);
+});

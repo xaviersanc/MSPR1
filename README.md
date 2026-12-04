@@ -66,6 +66,7 @@ auth/           Client du service d'auth (seul point d'appel) et simulateur
 lib/            Gardes de rôle, erreurs, journalisation, logique d'administration
 services/api/   Seul point d'appel du backend pour les écrans utilisateur
 components/     Composants d'interface
+mobile/         Application React Native (Expo) de l'espace utilisateur F1–F5 (M3) : voir mobile/README.md
 db/             Schéma, données de démo (HAC-DATA-001), scripts SQL
 scripts/        Seed, interrupteur du 503, recette du service d'auth
 tests/          Tests unitaires

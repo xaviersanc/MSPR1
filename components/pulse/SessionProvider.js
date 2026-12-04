@@ -3,7 +3,8 @@
 //
 // - À l'ouverture d'une page, l'identité est redemandée au SERVEUR (GET /api/session). Le rôle
 //   affiché vient donc toujours du service d'authentification, jamais d'une donnée locale.
-// - Sans jeton → page de connexion. Jeton refusé (401) → connexion avec « Session expirée ».
+// - Session absente (401, jamais connecté) → connexion. Session refusée après une connexion
+//   → « Session expirée ». Compte désactivé en cours de session (403) → « Compte désactivé ».
 // - Service indisponible → message clair et bouton « Réessayer », sans déconnecter.
 // - La garde est un CONFORT d'affichage : la vraie protection est faite par le serveur sur
 //   chaque appel (ACC-AUTH-15).
@@ -23,16 +24,28 @@ export function SessionProvider({ children, roles = ALL_ROLES }) {
   const router = useRouter();
   const [state, setState] = useState({ status: 'loading', identity: null });
 
-  const expire = useCallback(() => {
+  // Fin de session imposée par le serveur. `reason` : 'session' (401) ou 'desactive' (403).
+  const endSession = useCallback((reason) => {
+    const known = session.wasConnected();
     session.logout();
-    router.replace('/connexion?raison=session');
+    router.replace(reason === 'desactive' || known ? `/connexion?raison=${reason}` : '/connexion');
   }, [router]);
 
-  const check = useCallback(async () => {
-    if (!session.hasToken()) {
-      router.replace('/connexion');
-      return;
+  // Une erreur d'authentification sur n'importe quel appel : 401 = session expirée (REC-S10),
+  // 403 AUTH_ACCOUNT_DISABLED = compte désactivé pendant la session. Renvoie true si traitée.
+  const handleAuthError = useCallback((err) => {
+    if (err?.status === 401) {
+      endSession('session');
+      return true;
     }
+    if (err?.status === 403 && err.code === 'AUTH_ACCOUNT_DISABLED') {
+      endSession('desactive');
+      return true;
+    }
+    return false;
+  }, [endSession]);
+
+  const check = useCallback(async () => {
     setState({ status: 'loading', identity: null });
     try {
       const identity = await session.current();
@@ -42,24 +55,14 @@ export function SessionProvider({ children, roles = ALL_ROLES }) {
       }
       setState({ status: 'ready', identity });
     } catch (err) {
-      if (err.status === 401 || err.status === 403) expire();
-      else setState({ status: 'unavailable', identity: null });
+      if (!handleAuthError(err)) setState({ status: 'unavailable', identity: null });
     }
-  }, [router, expire, roles]);
+  }, [handleAuthError, roles]);
 
   useEffect(() => { check(); }, [check]);
 
-  // Pour les pages : une erreur 401 sur n'importe quel appel = session expirée (REC-S10).
-  const handleAuthError = useCallback((err) => {
-    if (err?.status === 401) {
-      expire();
-      return true;
-    }
-    return false;
-  }, [expire]);
-
-  const logout = useCallback(() => {
-    session.logout();
+  const logout = useCallback(async () => {
+    await session.logout();
     router.replace('/connexion');
   }, [router]);
 
