@@ -7,24 +7,30 @@ import { session } from '@/services/api';
 import { Alert, Field, PrivacyNote, fieldA11y } from '@/components/pulse/ui';
 import { LOGIN_MESSAGES, loginMessage } from '@/components/pulse/labels';
 
+// Raison de retour sur la connexion, posée par la garde de l'espace (SessionProvider).
+const REASON_MESSAGES = {
+  session: LOGIN_MESSAGES.SESSION_EXPIRED,
+  desactive: LOGIN_MESSAGES.AUTH_ACCOUNT_DISABLED,
+};
+
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState(params.get('raison') === 'session' ? LOGIN_MESSAGES.SESSION_EXPIRED : null);
+  const [message, setMessage] = useState(REASON_MESSAGES[params.get('raison')] ?? null);
   const [busy, setBusy] = useState(false);
   const alertRef = useRef(null);
 
   // Déjà connecté (onglet rouvert) : on redemande l'identité au serveur et on ouvre l'espace
   // du rôle retourné, comme après une connexion. Jeton refusé : on reste sur la connexion.
   useEffect(() => {
-    if (!session.hasToken()) return;
+    if (!session.wasConnected() || params.get('raison')) return;
     session.current()
       .then((identity) => router.replace(identity.role === 'FUNCTIONAL_ADMIN' ? '/admin' : '/espace'))
       .catch(() => {});
-  }, [router]);
+  }, [router, params]);
 
   // Le message d'erreur reçoit le focus pour être lu immédiatement au clavier / lecteur d'écran.
   useEffect(() => {
