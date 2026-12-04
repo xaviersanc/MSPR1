@@ -60,7 +60,7 @@ Version de production : `npm run build && npm start`. Sur Vercel, `AUTH_SERVICE_
 
 ## Espace utilisateur (application Expo)
 
-L'espace utilisateur (`/`, `/connexion`, `/espace/*`) est une application **React Native (Expo)** rangée dans `mobile/`. Elle est **exportée en web** puis **servie par Next sur la même origine que l'API** : le cookie de session httpOnly fonctionne sans CORS. Le livrable reste une application web responsive ; le lancement sur téléphone (Expo Go) est un bonus. L'administration (`/admin`) est faite en Next et n'est pas concernée.
+L'espace utilisateur (`/`, `/connexion`, `/espace/*`) est une application **React Native (Expo)** rangée dans `mobile/`. Elle est **exportée en web** puis **servie par Next sur la même origine que l'API** : le cookie de session httpOnly fonctionne sans CORS. Le livrable V1 est l'application web responsive ; le même code pourra servir l'application mobile de la plateforme en V2. L'administration (`/admin`) est faite en Next et n'est pas concernée.
 
 **Ce que fait le premier `npm run dev`** (script `predev` → `scripts/build-front.mjs --if-absent`) :
 
@@ -76,7 +76,7 @@ Durée mesurée le 04/12 sur un clone neuf (Windows 11, Node 24, cache npm déj�
 | Après une modification de `mobile/` | `npm run build:front`, puis recharger la page |
 | Travailler sur les écrans avec rechargement à chaud | `npm run dev` dans un terminal, `npm run dev:front` dans un autre, puis http://localhost:8081 (l'origine 8081 est autorisée en CORS en développement) |
 | Version de production (identique à Vercel) | `npm run build && npm start` : `build` reconstruit toujours le front, puis Next |
-| Lancer sur téléphone (bonus) | voir [`mobile/README.md`](../mobile/README.md) |
+| Lancer sur téléphone (hors périmètre V1, préparation V2) | voir [`mobile/README.md`](../mobile/README.md) |
 
 **Dépannage**
 
