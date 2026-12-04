@@ -26,7 +26,7 @@
 .OPEN { color: #0f7a3a; }
 .UPCOMING { color: #9a5b00; }
 .CLOSED { color: #4a5763; }
-.notice { margin-top: 1rem; padding: .8rem 1rem; border-radius: 8px; background: #fbeaea; color: #8a1f1f; font-weight: 600;
+.notice { margin-top: 1rem; padding: .8rem 1rem; border-radius: 8px; background: #e8f1f6; color: #1c4a63; font-weight: 600;
   text-align: center; }
 .success { margin-bottom: 1rem; padding: .8rem 1rem; border-radius: 8px; background: #e3f4ea; color: #145c33; font-weight: 600; }
 .error { margin-bottom: 1rem; padding: .8rem 1rem; border-radius: 8px; background: #fbeaea; color: #8a1f1f; }
