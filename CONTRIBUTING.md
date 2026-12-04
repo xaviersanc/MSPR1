@@ -39,7 +39,7 @@ npm run dev                  # http://localhost:3000, santé : /api/health
 ```
  Déploiement : Vercel (`main`), base : Supabase.
 
-Prérequis : Node.js 20 ou plus.
+Prérequis : Node.js 22.13 ou plus (ou 24.3 ou plus) (minimum d'Expo SDK 58).
 
 ## Décisions
 

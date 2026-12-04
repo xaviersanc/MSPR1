@@ -31,7 +31,7 @@ le web (`/admin`) : un compte FUNCTIONAL_ADMIN qui se connecte dans l'app est or
 
 ## Prérequis
 
-- Node.js ≥ 20 (testé avec Node 24) et npm.
+- Node.js 22.13+ ou 24.3+ (minimum d'Expo SDK 58, testé avec Node 24) et npm.
 - Le serveur PULSE lancé (racine du dépôt : `npm run dev`, voir `docs/deploiement.md`).
 - Pour un téléphone : l'application **Expo Go** (Android / iOS), téléphone et PC sur le même réseau.
 

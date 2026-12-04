@@ -6,7 +6,7 @@ PULSE V1 et le simulateur du service d'authentification (HAC-API-001) forment **
 
 ## Prérequis
 
-- **Node.js 20 ou plus** (`node -v`) et npm.
+- **Node.js 22.13 ou plus (ou 24.3 ou plus)** (`node -v`) et npm. C'est le minimum d'Expo SDK 58 et de React Native 0.88, qui construisent l'espace utilisateur ; avec Node 20, `npm run dev` échoue à l'export du front. Testé avec Node 24.
 - Un projet **Supabase** (PostgreSQL, offre gratuite suffisante) : le simulateur y lit les comptes de démo, PULSE y range les données métier. Création du projet et application du schéma : [`deploiement.md`](deploiement.md) §1.
 - **Connexion internet** au premier lancement (dépendances npm de la racine et de `mobile/`).
 - **Environ 1 Go d'espace disque** : `node_modules` de la racine (≈ 335 Mo) et de `mobile/` (≈ 430 Mo).

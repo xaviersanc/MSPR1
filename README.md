@@ -15,7 +15,7 @@ PULSE V1 et le **simulateur du service d'authentification** (contrat HAC-API-001
 
 ## Lancer le projet
 
-Prérequis : **Node.js 20 ou plus** et un **projet Supabase** dont le schéma est appliqué (`db/schema.sql`, voir [installation](docs/installation.md)).
+Prérequis : **Node.js 22.13 ou plus (ou 24.3 ou plus)**, exigé par Expo SDK 58 pour construire l'espace utilisateur, et un **projet Supabase** dont le schéma est appliqué (`db/schema.sql`, voir [installation](docs/installation.md)).
 
 ```bash
 npm install
