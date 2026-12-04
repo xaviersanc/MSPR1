@@ -21,9 +21,8 @@
   - Vérifié en local contre la vraie base : sans cookie et cookie bidon → « session expirée » ; cookie de Léa → liste des défis
   - [ ] Prévenir M4 qu'il n'a plus à l'écrire : il rejoue REC-11, 12, 13 à l'écran et passe ANO-01 à « Vérifiée »
 - [ ] Base de recette rejouable (procédure écrite dans `docs/deploiement.md` §5) :
-  - [ ] Choisir : second projet Supabase « recette » (recommandé) ou même base avec `auth:503 -- off` systématique
-  - [ ] Si second projet : créer le projet, `db/schema.sql`, `npm run db:seed`, `.env` de recette pour M4
-  - [ ] Juste avant la campagne : `reset.sql` > `schema.sql` > `db:seed` > `verify.sql`
+  - [x] Décision : pas de second projet Supabase, recette sur la base commune avec `auth:503 -- off` systématique
+  - [ ] Juste avant la campagne, après avoir prévenu l'équipe : `npm run db:reset-data -- --yes` puis `verify.sql`
   - [x] Écart du 04/12 expliqué (requête en lecture seule) : 2 comptes de test hors seed, `usr-test-admin` et `usr-test-user`, créés le 04/12 à 08:52. `npm run db:reset-data -- --yes` les supprime (branche `feat/recette-reset-data`)
   - [x] Commande `npm run db:reset-data -- --yes` : remet les données à l'état du seed sans toucher au schéma, à lancer sur la base de recette seulement
   - [ ] Jouer REC-04 (503) avec M4, puis `npm run auth:503 -- off` et `-- status`
