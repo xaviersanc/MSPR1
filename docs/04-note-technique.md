@@ -1,6 +1,6 @@
 # L5 – Note technique
 
-> Responsable : M4, avec M1 (authentification). État du code au 2026-11-27 (branche `dev`).
+> Responsable : M4, avec M1 (authentification). État du code au 2026-12-04 (branche `dev`, commit cf7930d).
 > Lancer le projet : [README](../README.md) · installation détaillée : [installation.md](installation.md).
 
 ## Vue d'ensemble
@@ -14,7 +14,7 @@ Une seule application **Next.js 15** (React 19, JavaScript ES modules), héberg�
 Navigateur ──► espace utilisateur (React Native / Expo, mobile/, servi par Next) · écrans admin (app/admin)
                  │  mobile/src/api (seul point d'appel des écrans utilisateur), cookie httpOnly
                  ▼
-           routes PULSE (app/api/session, app/api/admin/*)
+           routes PULSE (app/api/session, preferences, goals, challenges, progress, admin/*)
                  │  lib/guards.js → auth/authClient.js ──HTTP──► /api/v1/auth/{login,me}
                  ▼                                                    │ auth/service/
            Supabase (données métier)  ◄───────────────────────────────┘ (comptes, sessions)
@@ -25,6 +25,10 @@ Navigateur ──► espace utilisateur (React Native / Expo, mobile/, servi par
 ```
 app/api/v1/auth/{login,me}     Simulateur HAC-API-001 (routes HTTP minces)
 app/api/session                Connexion et identité côté PULSE (passe par le client auth) ; POST pose le cookie de session, DELETE l'efface
+app/api/preferences           Préférences (F2) : lecture et modification de SES préférences
+app/api/goals                  Objectifs (F3) : liste, création, modification, progression, statut (SUSPENDED, CLOSED)
+app/api/challenges             Défis côté utilisateur (F4) : liste, détail, rejoindre, quitter
+app/api/progress               Synthèse de progression (F5), strictement personnelle
 app/api/admin/challenges       API d'administration des défis (F6), réservée à FUNCTIONAL_ADMIN
 app/api/admin/ping             Route modèle réservée à FUNCTIONAL_ADMIN (REC-12)
 app/api/health                 Santé du déploiement et de la base
@@ -34,7 +38,8 @@ auth/service/                  Zone ISOLÉE du simulateur : logique (authService
 auth/authClient.js             SEUL appelant du service dans PULSE (URL = AUTH_SERVICE_URL)
 auth/errors.js                 Codes et messages d'erreur HAC-API-001
 lib/guards.js                  requireAuth, requireRole, withAuth (contrôle d'accès serveur)
-lib/domain/                    Règles métier pures, sans framework : règles des défis, service admin
+lib/domain/                    Règles métier pures, sans framework : préférences, objectifs, défis, progression, règles des défis, service admin
+lib/preferences, goals, challenges, progress   Routes (fabriques testables) et dépôts Supabase de F2 à F5 ; chaque requête filtre sur user_id
 lib/admin/                     Branchement du domaine admin : routes, dépôt Supabase, identité des pages
 lib/http.js, lib/errors.js     Format d'erreur {code, message}, 500 générique sans détail
 lib/logger.js                  Journal à liste blanche (jamais de mot de passe ni de jeton)
@@ -42,7 +47,7 @@ lib/supabase.js                Client Supabase serveur (clé secrète, `server-o
 mobile/src/api/                Seul point d'appel du backend pour les écrans (routes F2 à F5 de M2)
 mobile/src/session, components Session (SessionProvider), mise en page, composants d'interface accessibles
 db/, scripts/                  Schéma SQL, données de démo, seed, interrupteur 503, recette du service d'auth
-mobile/                        Application React Native (Expo) de l'espace utilisateur F1 à F5 (M3), hors périmètre : le sujet précise qu'« aucune application mobile native n'est attendue »
+mobile/                        Application React Native (Expo) de l'espace utilisateur F1 à F5 (M3), exportée en web et servie par Next : le livrable est une application web responsive (le sujet n'attend aucune application mobile native) ; l'usage sur téléphone via Expo est un bonus non évalué
 tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, cookie de session, identité admin, limitation de connexion, règles et routes admin)
 ```
 
