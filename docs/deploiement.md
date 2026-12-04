@@ -181,7 +181,16 @@ Commande : `npm run auth:503 -- on` (indisponible), `-- off` (normal), `-- statu
 `update app_settings set value = 'true', updated_at = now() where key = 'auth_service_unavailable';`
 
 
-## 5. Points d'attention
+## 5. Base de recette (campagne 2)
+
+REC-04 coupe le service d'auth pour **tous** ceux qui utilisent la même base, production comprise. Deux options :
+
+- **Recommandé : un second projet Supabase « recette »** (gratuit). Appliquer `db/schema.sql` puis `npm run db:seed` avec un `.env.local` qui pointe dessus, et lancer l'application en local (`npm run dev`) ou sur un déploiement *preview* dont les variables `SUPABASE_URL` et `SUPABASE_SECRET_KEY` visent ce projet. `npm run auth:503` n'agit alors que sur la recette.
+- **Même base que la production** : prévenir l'équipe, jouer REC-04 en dernier, puis exécuter `npm run auth:503 -- off` et vérifier avec `-- status`. Ne jamais laisser le 503 actif.
+
+Avant la campagne : rejouer `db/reset.sql`, `db/schema.sql`, `npm run db:seed`, puis `db/verify.sql` (REC-07, 08, 13 modifient les données). Contrôle rapide : `GET /api/health` renvoie `seeded`.
+
+## 6. Points d'attention
 
 - **`AUTH_SERVICE_URL` et previews** : PULSE appelle le service d'auth par HTTP sur cette URL. Mettre l'URL de production stable. Les URL *preview* sont protégées par défaut (Vercel Authentication) : un appel serveur vers une preview recevrait une page de connexion Vercel, donc un 503. Sur une preview, pointer `AUTH_SERVICE_URL` vers la production, ou désactiver la protection pour les previews.
 

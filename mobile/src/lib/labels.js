@@ -64,6 +64,11 @@ export const LOGIN_MESSAGES = {
     title: 'Compte désactivé',
     text: 'Ce compte n’est plus autorisé à se connecter. Rapprochez-vous de votre référent HealthAI Coach.',
   },
+  RATE_LIMITED: {
+    tone: 'warning',
+    title: 'Trop de tentatives',
+    text: 'Pour protéger votre compte, la connexion est suspendue quelques minutes. Réessayez plus tard.',
+  },
   AUTH_SERVICE_UNAVAILABLE: {
     tone: 'info',
     title: 'Service momentanément indisponible',

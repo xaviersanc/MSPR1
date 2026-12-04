@@ -42,7 +42,7 @@ lib/supabase.js                Client Supabase serveur (clé secrète, `server-o
 services/api/                  Seul point d'appel du backend pour les écrans ; demoBackend simule F2 à F5
 components/pulse/              Session (SessionProvider), mise en page, composants d'interface
 db/, scripts/                  Schéma SQL, données de démo, seed, interrupteur 503, recette du service d'auth
-tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, règles et routes admin)
+tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, identité admin, limitation, règles et routes admin)
 ```
 
 ## Composants métier principaux
@@ -51,10 +51,12 @@ tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, règles
 |---|---|---|
 | Service d'authentification | `auth/service/` | `login` et `me` conformes à HAC-API-001 ; mots de passe bcrypt, jetons opaques, sessions en base |
 | Client d'authentification | `auth/authClient.js` | Appelle le service, **contrôle chaque réponse** avant usage, transforme toute réponse anormale en 503 |
-| Gardes d'accès | `lib/guards.js` | Lit le jeton `Bearer`, demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
+| Gardes d'accès | `lib/guards.js` | Lit le jeton (en-tête `Bearer`, sinon cookie `pulse_session`), demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
 | Règles des défis | `lib/domain/challenge-rules.mjs` | Champs obligatoires, listes fermées (catégorie, unité, statut), dates, cible > 0 ; un défi CLOSED n'est plus modifiable |
 | Administration des défis (F6) | `lib/domain/admin-challenges.mjs`, `lib/admin/` | Lister, créer, modifier ; contrôle du rôle refait dans le service (défense en profondeur) ; réponses sans participant ni progression individuelle |
 | Accès aux données des écrans | `services/api/index.js` | Session (jeton en `sessionStorage`), appels au backend ; F2 à F5 passent pour l'instant par `demoBackend` (voir Limites) |
+| Identité des pages admin | `lib/admin/identity.js`, `identity-core.js` | Lit le cookie de session, valide le jeton via `authClient.me` ; `null` (espace fermé) si cookie absent, invalide ou service indisponible |
+| Limitation de connexion | `lib/rate-limit.js`, `app/api/session/route.js` | 429 après 10 échecs en 15 min par IP + email (en mémoire, par instance) |
 | Session côté écran | `components/pulse/SessionProvider.js` | Redemande l'identité au serveur à chaque page ; renvoie vers la connexion si la session est absente ou expirée |
 
 Les règles métier sont écrites **sans dépendance à Next.js ni à Supabase** : le stockage est injecté (`repository`). Les tests les vérifient avec un stockage en mémoire et un client d'authentification simulé.
@@ -79,7 +81,7 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 - Le client contrôle chaque réponse avant usage (forme, rôle, statut, `tokenType`, code d'erreur attendu pour le statut). Réponse invalide, inattendue, timeout (5 s) ou erreur réseau = **503 `AUTH_SERVICE_UNAVAILABLE`**, jamais un 500 ni un crash (HAC-TECH-001 §4.5). Le texte d'erreur du service n'est pas relayé.
 - **503 reproductible (REC-04)** : `npm run auth:503 -- on` (puis `off`) bascule `app_settings.auth_service_unavailable`, sans redéploiement. Équivalent SQL dans `docs/deploiement.md`.
 - 401 identique pour « email inconnu » et « mauvais mot de passe » (hachage factice comparé dans les deux cas) ; 403 seulement si email et mot de passe sont corrects.
-- Côté écran, le jeton n'est jamais lu : il est rangé tel quel dans `sessionStorage` et renvoyé en `Bearer`. L'identité affichée vient toujours de `GET /api/session`, jamais d'une donnée locale.
+- Côté écran, le jeton n'est jamais lu : `POST /api/session` le pose dans un cookie `httpOnly` (`SameSite=Lax`, `Secure` en production) et ne le renvoie pas dans le corps. Les gardes le lisent dans ce cookie (ou dans l'en-tête `Bearer` pour les outils et la recette). L'identité affichée vient toujours de `GET /api/session`, jamais d'une donnée locale. `DELETE /api/session` efface le cookie.
 - `scripts/recette-auth.mjs` vérifie le contrat en boîte noire : il doit passer contre tout service conforme, y compris le vrai.
 
 ## Choix de sécurité et contrôles
@@ -92,10 +94,12 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 
 ## Limites connues
 
-- **Espace admin fermé dans l'interface (KAN-7)** : les pages `app/admin` sont rendues côté serveur et ne reçoivent pas le jeton, qui reste dans le `sessionStorage` du navigateur. `lib/admin/identity.js` renvoie donc `null` et l'espace répond « session expirée », même pour Léa : fermé par défaut, jamais ouvert par défaut. L'API admin, elle, fonctionne. Deux corrections possibles, à choisir avec M1 et M3 : cookie `httpOnly` posé à la connexion, ou pages admin rendues côté client qui appellent `/api/admin/*` avec le jeton.
+- **Espace admin (ANO-01, corrigé)** : les pages `app/admin` sont rendues côté serveur ; `lib/admin/identity.js` lit le cookie de session et valide le jeton auprès du service d'auth. Sans cookie valide, l'identité est `null` et l'espace reste fermé (jamais ouvert par défaut). À rejouer à l'écran en recette (REC-11, 12, 13).
 - **F2 à F5 simulés dans le navigateur** : en attendant les routes de M2, `services/api/demoBackend.js` simule préférences, objectifs, défis et progression avec les mêmes formats. Les données ne sont pas persistées et les règles ne sont pas contrôlées côté serveur. Brancher les vraies routes ne change pas les écrans.
 - Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
-- Pas de limitation de débit sur `/login` (force brute) ni de purge des sessions expirées : à traiter en V2.
+- Limitation de débit de la connexion **en mémoire** (par instance serverless) : elle freine un essai répété mais n'est pas partagée entre instances ; une limite globale demande un stockage partagé (V2). Elle ne s'applique pas à `/api/v1/auth/login`, dont le contrat HAC-API-001 est inchangé. Les sessions expirées sont purgées à chaque connexion, sans tâche planifiée.
+- CORS pour l'application Expo : en production, seules les origines de `PULSE_APP_ORIGINS` sont autorisées (vide sur Vercel par défaut) ; `localhost:8081` n'est accepté qu'en développement.
+- `GET /api/health` lit `app_settings` et `users` (tables du service d'auth) pour vérifier que la base est joignable et alimentée : écart assumé, c'est un contrôle de déploiement, voir `docs/decisions.md` (ANO-03).
 - Pas de route de déconnexion dans HAC-API-001 : PULSE oublie le jeton, la session reste valide en base jusqu'à son expiration.
 - Le service d'auth est hébergé dans le même déploiement que PULSE (isolé dans `auth/`, appelé par HTTP) : il partage donc la même base et la même disponibilité.
 - Sur les déploiements *preview* Vercel, la protection d'accès de Vercel peut bloquer l'appel du service vers `AUTH_SERVICE_URL` (voir `docs/deploiement.md`).
