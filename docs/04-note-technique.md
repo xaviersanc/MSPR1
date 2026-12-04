@@ -1,27 +1,76 @@
 # L5 – Note technique
 
-> À remplir au fil du développement. Peut être intégrée au README.
+> Responsable : M4, avec M1 (authentification). État du code au 2026-11-27 (branche `dev`).
+> Lancer le projet : [README](../README.md) · installation détaillée : [installation.md](installation.md).
+
+## Vue d'ensemble
+
+Une seule application **Next.js 15** (React 19, JavaScript ES modules), hébergée sur **Vercel**, avec une base **Supabase** (PostgreSQL). Elle contient deux parties séparées dans le code :
+
+- le **simulateur du service d'authentification** (HAC-API-001), isolé dans `auth/service/` et exposé en HTTP sur `/api/v1/auth/*` ;
+- **PULSE V1** : les écrans et les routes métier, qui ne parlent au service d'authentification que **par HTTP**, via un seul client (`auth/authClient.js`) et l'adresse `AUTH_SERVICE_URL`.
+
+```
+Navigateur ──► écrans PULSE (app/(pulse), app/admin)
+                 │  services/api (seul point d'appel des écrans)
+                 ▼
+           routes PULSE (app/api/session, app/api/admin/*)
+                 │  lib/guards.js → auth/authClient.js ──HTTP──► /api/v1/auth/{login,me}
+                 ▼                                                    │ auth/service/
+           Supabase (données métier)  ◄───────────────────────────────┘ (comptes, sessions)
+```
 
 ## Organisation du code
 
 ```
-app/api/v1/auth/{login,me}   Service d'authentification HAC-API-001 (routes HTTP minces)
-app/api/session              Connexion/identité côté PULSE (passe par le client auth)
-app/api/admin/ping           Modèle de route réservée à FUNCTIONAL_ADMIN (REC-12)
-auth/service/                Zone ISOLÉE du service : logique (authService), jetons, persistance Supabase
-auth/authClient.js           SEUL appelant du service dans PULSE (URL = AUTH_SERVICE_URL)
-auth/errors.js               Codes et messages d'erreur HAC-API-001
-lib/guards.js                requireAuth, requireRole, withAuth (contrôle d'accès serveur)
-lib/http.js, lib/errors.js   Format d'erreur {code, message}, 500 générique sans détail
-lib/logger.js                Journal à liste blanche (jamais de mot de passe ni de jeton)
-lib/supabase.js              Client Supabase serveur (clé secrète, `server-only`)
-db/, scripts/                Schéma SQL, données de démo, seed, interrupteur 503
-tests/                       Tests node:test (service, client, gardes)
+app/api/v1/auth/{login,me}     Simulateur HAC-API-001 (routes HTTP minces)
+app/api/session                Connexion et identité côté PULSE (passe par le client auth)
+app/api/admin/challenges       API d'administration des défis (F6), réservée à FUNCTIONAL_ADMIN
+app/api/admin/ping             Route modèle réservée à FUNCTIONAL_ADMIN (REC-12)
+app/api/health                 Santé du déploiement et de la base
+app/(pulse)/connexion, espace  Écrans utilisateur : connexion, tableau de bord, objectifs, défis, progression, préférences
+app/admin                      Écrans d'administration : liste, création, modification d'un défi
+auth/service/                  Zone ISOLÉE du simulateur : logique (authService), jetons, accès Supabase
+auth/authClient.js             SEUL appelant du service dans PULSE (URL = AUTH_SERVICE_URL)
+auth/errors.js                 Codes et messages d'erreur HAC-API-001
+lib/guards.js                  requireAuth, requireRole, withAuth (contrôle d'accès serveur)
+lib/domain/                    Règles métier pures, sans framework : règles des défis, service admin
+lib/admin/                     Branchement du domaine admin : routes, dépôt Supabase, identité des pages
+lib/http.js, lib/errors.js     Format d'erreur {code, message}, 500 générique sans détail
+lib/logger.js                  Journal à liste blanche (jamais de mot de passe ni de jeton)
+lib/supabase.js                Client Supabase serveur (clé secrète, `server-only`)
+services/api/                  Seul point d'appel du backend pour les écrans ; demoBackend simule F2 à F5
+components/pulse/              Session (SessionProvider), mise en page, composants d'interface
+db/, scripts/                  Schéma SQL, données de démo, seed, interrupteur 503, recette du service d'auth
+tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, règles et routes admin)
 ```
 
 ## Composants métier principaux
 
+| Composant | Fichiers | Rôle |
+|---|---|---|
+| Service d'authentification | `auth/service/` | `login` et `me` conformes à HAC-API-001 ; mots de passe bcrypt, jetons opaques, sessions en base |
+| Client d'authentification | `auth/authClient.js` | Appelle le service, **contrôle chaque réponse** avant usage, transforme toute réponse anormale en 503 |
+| Gardes d'accès | `lib/guards.js` | Lit le jeton `Bearer`, demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
+| Règles des défis | `lib/domain/challenge-rules.mjs` | Champs obligatoires, listes fermées (catégorie, unité, statut), dates, cible > 0 ; un défi CLOSED n'est plus modifiable |
+| Administration des défis (F6) | `lib/domain/admin-challenges.mjs`, `lib/admin/` | Lister, créer, modifier ; contrôle du rôle refait dans le service (défense en profondeur) ; réponses sans participant ni progression individuelle |
+| Accès aux données des écrans | `services/api/index.js` | Session (jeton en `sessionStorage`), appels au backend ; F2 à F5 passent pour l'instant par `demoBackend` (voir Limites) |
+| Session côté écran | `components/pulse/SessionProvider.js` | Redemande l'identité au serveur à chaque page ; renvoie vers la connexion si la session est absente ou expirée |
+
+Les règles métier sont écrites **sans dépendance à Next.js ni à Supabase** : le stockage est injecté (`repository`). Les tests les vérifient avec un stockage en mémoire et un client d'authentification simulé.
+
 ## Dépendances externes
+
+| Dépendance | Usage | Remarque |
+|---|---|---|
+| Next.js 15, React 19 | Écrans et routes API | Rendu serveur pour l'admin, rendu client pour l'espace utilisateur |
+| `@supabase/supabase-js` | Accès à la base PostgreSQL | Clé secrète côté serveur uniquement |
+| `bcryptjs` | Hachage des mots de passe de démo | Utilisé par le simulateur et le seed |
+| `server-only` | Empêche l'import d'un module serveur dans le navigateur | Protège la clé Supabase |
+| Supabase | Base PostgreSQL hébergée | Offre gratuite : mise en pause après ~7 jours d'inactivité |
+| Vercel | Hébergement et URL publique | Région `cdg1` (Paris) |
+
+Les tests utilisent le module `node:test` de Node.js, sans dépendance supplémentaire.
 
 ## Intégration du service d'authentification
 
@@ -30,15 +79,23 @@ tests/                       Tests node:test (service, client, gardes)
 - Le client contrôle chaque réponse avant usage (forme, rôle, statut, `tokenType`, code d'erreur attendu pour le statut). Réponse invalide, inattendue, timeout (5 s) ou erreur réseau = **503 `AUTH_SERVICE_UNAVAILABLE`**, jamais un 500 ni un crash (HAC-TECH-001 §4.5). Le texte d'erreur du service n'est pas relayé.
 - **503 reproductible (REC-04)** : `npm run auth:503 -- on` (puis `off`) bascule `app_settings.auth_service_unavailable`, sans redéploiement. Équivalent SQL dans `docs/deploiement.md`.
 - 401 identique pour « email inconnu » et « mauvais mot de passe » (hachage factice comparé dans les deux cas) ; 403 seulement si email et mot de passe sont corrects.
+- Côté écran, le jeton n'est jamais lu : il est rangé tel quel dans `sessionStorage` et renvoyé en `Bearer`. L'identité affichée vient toujours de `GET /api/session`, jamais d'une donnée locale.
+- `scripts/recette-auth.mjs` vérifie le contrat en boîte noire : il doit passer contre tout service conforme, y compris le vrai.
 
 ## Choix de sécurité et contrôles
 
-- Identité issue du jeton validé (`requireAuth`), jamais d'un identifiant fourni par le client ; rôle contrôlé côté serveur (`requireRole`), 403 `FORBIDDEN` pour un USER sur une route admin.
+- Identité issue du jeton validé (`requireAuth`), jamais d'un identifiant fourni par le client ; rôle contrôlé côté serveur (`requireRole`), 403 `FORBIDDEN` pour un USER sur une route admin. Pour F6, le service refait ce contrôle (défense en profondeur, ACC-SEC-04).
+- L'API admin ne renvoie que des défis : aucun participant, aucune progression individuelle (RG-ADM-06).
+- Entrées validées sur listes fermées (catégorie, unité, statut) : une valeur hors liste donne 400 sur le champ, jamais une erreur de base.
 - Clé secrète Supabase serveur uniquement (`server-only`, jamais `NEXT_PUBLIC_*`) ; RLS activé sans policy sur toutes les tables.
-- Erreurs `{code, message}`, 500 générique sans stack trace. Journal à liste blanche (`status`, `code`, `route`...) : mot de passe, jeton, email jamais écrits. Réponses `Cache-Control: no-store`.
+- Erreurs `{code, message}`, 500 générique sans stack trace ; les écrans n'affichent jamais le message du serveur, seulement un texte associé au code. Journal à liste blanche (`status`, `code`, `route`...) : mot de passe, jeton, email jamais écrits. Réponses `Cache-Control: no-store`.
 
 ## Limites connues
 
+- **Espace admin fermé dans l'interface (KAN-7)** : les pages `app/admin` sont rendues côté serveur et ne reçoivent pas le jeton, qui reste dans le `sessionStorage` du navigateur. `lib/admin/identity.js` renvoie donc `null` et l'espace répond « session expirée », même pour Léa : fermé par défaut, jamais ouvert par défaut. L'API admin, elle, fonctionne. Deux corrections possibles, à choisir avec M1 et M3 : cookie `httpOnly` posé à la connexion, ou pages admin rendues côté client qui appellent `/api/admin/*` avec le jeton.
+- **F2 à F5 simulés dans le navigateur** : en attendant les routes de M2, `services/api/demoBackend.js` simule préférences, objectifs, défis et progression avec les mêmes formats. Les données ne sont pas persistées et les règles ne sont pas contrôlées côté serveur. Brancher les vraies routes ne change pas les écrans.
+- Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
 - Pas de limitation de débit sur `/login` (force brute) ni de purge des sessions expirées : à traiter en V2.
+- Pas de route de déconnexion dans HAC-API-001 : PULSE oublie le jeton, la session reste valide en base jusqu'à son expiration.
 - Le service d'auth est hébergé dans le même déploiement que PULSE (isolé dans `auth/`, appelé par HTTP) : il partage donc la même base et la même disponibilité.
 - Sur les déploiements *preview* Vercel, la protection d'accès de Vercel peut bloquer l'appel du service vers `AUTH_SERVICE_URL` (voir `docs/deploiement.md`).

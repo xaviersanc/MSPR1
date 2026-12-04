@@ -9,7 +9,18 @@
 
 ## Dette technique identifiée
 
-<!-- Itération 4 : à alimenter depuis les revues de code et L6 (anomalies non critiques laissées ouvertes). -->
+<!-- Itération 4 : compléter depuis les revues de code et L6 (anomalies non critiques laissées ouvertes). -->
+
+Constatée au 27/11 (campagne de recette 1, revue du code de `dev` ad0f44f) :
+
+| Dette | Effet | Piste | Source |
+|---|---|---|---|
+| Écrans F2 à F5 branchés sur un backend simulé dans le navigateur (`services/api/demoBackend.js`) | Données non persistées, règles non contrôlées côté serveur | Brancher les routes de M2 ; seul `services/api/index.js` change | L5, Limites |
+| Deux mécanismes de session : jeton en `sessionStorage` pour l'espace utilisateur, pages admin rendues côté serveur sans accès au jeton | Espace admin inaccessible à l'écran (ANO-01) | Un seul mécanisme pour toute l'application (cookie `httpOnly` ou pages client) | L6 ANO-01 |
+| Données de démo du navigateur recopiées à la main depuis `db/seed-data.json` | Écarts possibles avec la base : types de métriques tronqués (ANO-02) | Générer `demoData.js` depuis le seed, ou le supprimer une fois M2 branché | L6 ANO-02 |
+| `/api/health` lit des tables du simulateur | Couplage PULSE ↔ simulateur, contraire à ACC-AUTH-10 | Santé du simulateur exposée par le simulateur lui-même | L6 ANO-03 |
+| Interrupteur du 503 en base partagée | Tester REC-04 rend aussi la production indisponible | Base de recette séparée, ou interrupteur par environnement | L6 §2 |
+| Pas de limitation de débit sur `/login`, pas de purge des sessions expirées | Force brute possible, table `sessions` qui grossit | Limiteur par IP et par compte ; purge planifiée | L5, Limites |
 
 ## Limites de PULSE V1
 
@@ -24,14 +35,16 @@ Limites choisies et documentées dès le cadrage :
 | Stockage simple, sans modèle de données cible | Persistance cible renvoyée en V2 | Cahier des charges §3.6 |
 | Le simulateur n'est pas un IAM (mots de passe de démonstration, pas de MFA, pas de gestion de comptes) | Hors périmètre V1 | HAC-API-001 §9 |
 | Pas de suppression de défi | Non demandé (RG-ADM-02 : créer et modifier) | L1 §7 |
-<!-- Ajouter : écarts de recette restants (L6 §7), contenus admin si non réalisés. -->
+| Contenus admin (ARTICLE, FICHE, CONSEIL) non réalisés | SHOULD, priorité donnée aux MUST F1 à F6 | Cahier des charges, MoSCoW |
+| Pas de déconnexion côté serveur : PULSE oublie le jeton, qui reste valide jusqu'à son expiration | HAC-API-001 ne prévoit pas de route de déconnexion | HAC-API-001 |
+<!-- Ajouter : écarts de recette restants (L6 §7). -->
 
 ## Recommandations V2 (architecture, persistance, données, services, frontend)
 
-Thèmes imposés par le cahier des charges (§5.7) ; contenu à préciser après la recette.
+Thèmes imposés par le cahier des charges (§5.7). **Proposition de M4 au 27/11, à valider en équipe** après la recette.
 
-- **Architecture applicative** : <!-- ex. séparer nettement couches métier / accès aux données / routes, à partir des modules de `lib/domain/` -->
-- **Persistance et modélisation des données** : <!-- modèle relationnel cible, place éventuelle de MongoDB, migrations versionnées -->
-- **Organisation des services et API** : <!-- contrat OpenAPI des API PULSE, comme HAC-API-001 pour l'authentification -->
-- **Évolution du frontend** : <!-- composants, accessibilité mesurée, tests d'interface -->
-- **Qualité** (préparation de V3) : <!-- tests automatisés plus larges, recette rejouable en CI, Docker -->
+- **Architecture applicative** : généraliser le découpage de F6 à toutes les fonctions : règles métier pures (`lib/domain/`), stockage injecté, routes minces. Il rend les règles testables sans base ni framework.
+- **Persistance et modélisation des données** : migrations versionnées à la place d'un `schema.sql` rejoué à la main ; base de recette séparée de la production ; modèle relationnel cible à partir du schéma V1 (voir `docs/deploiement.md`), NoSQL seulement pour un besoin identifié (journaux d'activité, par exemple).
+- **Organisation des services et API** : un contrat OpenAPI pour les API PULSE, comme HAC-API-001 pour l'authentification ; service d'authentification déployé séparément (aujourd'hui dans le même déploiement), ce qui ne change que `AUTH_SERVICE_URL`.
+- **Évolution du frontend** : un seul mécanisme de session pour toute l'application ; accessibilité mesurée (contrastes, clavier) ; tests d'interface sur les parcours de recette.
+- **Qualité** (préparation de V3) : exécuter `npm test` et `scripts/recette-auth.mjs` en intégration continue à chaque PR ; étendre la recette automatisée aux API métier ; environnement Docker reproductible pour la préproduction.
