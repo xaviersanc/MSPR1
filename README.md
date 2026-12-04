@@ -147,6 +147,7 @@ TODO.md                  Seul fichier de tâches : équipe (noms), tâches par m
 CONTRIBUTING.md          Branches, commits, revues, checklist sécurité, lancement
 .env.example             Supabase, AUTH_SERVICE_URL (à copier en .env.local)
 app/, lib/               Next.js (pages + routes API), client Supabase serveur
+mobile/                  Application React Native (Expo) de l'espace utilisateur F1–F5 (M3) : voir mobile/README.md
 db/                      schema.sql, seed-data.json (HAC-DATA-001), reset.sql
 scripts/seed.mjs         Chargement des données de démo dans Supabase
 docs/                    L1, L2, L6, L5, L7, journal des décisions, deploiement.md

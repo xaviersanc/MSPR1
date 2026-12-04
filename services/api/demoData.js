@@ -150,8 +150,8 @@ export const DEMO_DATA = {
           "metricId": "met-001",
           "periodStart": "2026-02-09",
           "periodEnd": "2026-02-15",
-          "metricType": "WEEKLY_ACT",
-          "label": "Jours avec",
+          "metricType": "WEEKLY_ACTIVE_DAYS",
+          "label": "Jours avec activité enregistrée",
           "value": 5,
           "unit": "jours"
         },
@@ -159,8 +159,8 @@ export const DEMO_DATA = {
           "metricId": "met-002",
           "periodStart": "2026-02-09",
           "periodEnd": "2026-02-15",
-          "metricType": "STREAK_DAY",
-          "label": "Série de s",
+          "metricType": "STREAK_DAYS",
+          "label": "Série de suivi en cours",
           "value": 4,
           "unit": "jours"
         }
