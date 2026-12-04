@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DEMO_DATA } from '../services/api/demoData.js';
+import { DEMO_DATA } from '../mobile/src/api/demoData.js';
 
 const seed = JSON.parse(readFileSync(new URL('../db/seed-data.json', import.meta.url), 'utf8'));
 // Collecte tous les metricType, où qu'ils soient dans la structure.
