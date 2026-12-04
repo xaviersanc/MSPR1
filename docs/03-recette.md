@@ -155,7 +155,7 @@ Certains critères ne se voient pas à l'écran ; ils sont vérifiés une fois, 
 
 - [x] Aucun secret dans le dépôt : `git grep -nE "service_role|eyJ|sk_|password\s*[:=]"` ne trouve que des exemples ou les mots de passe de démonstration (ACC-SEC-01).
 - [x] Un seul module appelle le service d'authentification, via `AUTH_SERVICE_URL` (ACC-AUTH-10, 11, ACC-QUAL-02).
-- [ ] **ANO-03 corrigée, PR #36 en relecture** (`app/api/health`), à cocher à la fusion. Avant correction : écart accepté. Le code de PULSE ne devrait jamais lire les tables du simulateur (`users`, `sessions`, `app_settings`) (ACC-AUTH-10, condition bloquante). La route technique `/api/health` lit `app_settings` (une ligne) et compte les lignes de `users`, sans renvoyer aucune donnée, pour signaler une base sans seed (503 `degraded`). Aucune page ni route métier ne lit ces tables. Accepté pour V1 car non critique ; V2 : déplacer ce contrôle dans le service d'auth.
+- [x] **ANO-03 corrigée et fusionnée dans `dev`** (`app/api/health`, commit 8732467). Avant correction : écart accepté. Le code de PULSE ne devrait jamais lire les tables du simulateur (`users`, `sessions`, `app_settings`) (ACC-AUTH-10, condition bloquante). La route technique `/api/health` lit `app_settings` (une ligne) et compte les lignes de `users`, sans renvoyer aucune donnée, pour signaler une base sans seed (503 `degraded`). Aucune page ni route métier ne lit ces tables. Accepté pour V1 car non critique ; V2 : déplacer ce contrôle dans le service d'auth.
 - [x] Code de PULSE et code du simulateur dans des dossiers distincts (ACC-QUAL-01).
 - [x] Chaque route admin appelle `requireRole('FUNCTIONAL_ADMIN')` côté serveur (ACC-SEC-04).
 
