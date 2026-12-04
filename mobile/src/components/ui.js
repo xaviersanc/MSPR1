@@ -97,9 +97,10 @@ export function Card({ tone, children, style, selected = false }) {
 }
 
 // Carte entièrement cliquable (lien vers un autre écran).
-export function LinkCard({ tone, onPress, accessibilityLabel, children }) {
+// Nom accessible = texte visible de la carte (WCAG 2.5.3) ; les icônes sont masquées.
+export function LinkCard({ tone, onPress, children }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="link" accessibilityLabel={accessibilityLabel}
+    <Pressable onPress={onPress} accessibilityRole="link"
       style={({ pressed, hovered }) => [{ borderRadius: radius.md }, (pressed || hovered) && { opacity: 0.85 }]}>
       <Card tone={tone}>{children}</Card>
     </Pressable>
@@ -315,7 +316,7 @@ export function SwitchRow({ label, value, onChange }) {
     <View style={styles.switchRow}>
       <Text style={styles.p} aria-hidden onPress={() => onChange(!value)}>{label}</Text>
       <Switch value={value} onValueChange={onChange} trackColor={{ true: colors.teal, false: colors.grey }}
-        thumbColor={colors.surface} accessibilityLabel={label} aria-checked={value} />
+        thumbColor={colors.surface} accessibilityLabel={label} />
     </View>
   );
 }

@@ -28,7 +28,7 @@ function HeaderUser() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginRight: 12 }}>
       <View aria-hidden
-        style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: colors.teal, alignItems: 'center', justifyContent: 'center' }}>
+        style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: colors.tealStrong, alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ color: colors.onDark, fontWeight: '700', fontSize: font.sm }}>{initials(identity.displayName)}</Text>
       </View>
       <Pressable onPress={logout} accessibilityRole="button" accessibilityLabel={`Déconnexion de ${identity.displayName}`}
@@ -72,7 +72,6 @@ export default function EspaceLayout() {
         <Tabs.Screen key={t.name} name={t.name} options={{
           title: `${t.label} – PULSE`,
           tabBarLabel: t.title,
-          tabBarAccessibilityLabel: t.label,
           tabBarIcon: ({ color, size }) => <Icon name={t.icon} size={size ?? 22} color={color} />,
         }} />
       ))}
