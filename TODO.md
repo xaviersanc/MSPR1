@@ -119,13 +119,13 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [ ] Écrans admin (Léa Bernard : adm-10001) et refus propre pour un USER. *Fait : écrans `app/admin` (liste, création, détail). Auth branchée (cookie) ; reste la passe navigateur : refus USER et écrans de Léa (recette 2).*
 - [ ] *(SHOULD, itération 3 si capacité)* Contenus ARTICLE/FICHE/CONSEIL, statuts DRAFT/PUBLISHED, un DRAFT n'est pas publié
 - [x] Pas d'accès admin générique aux données personnelles (l'admin ne lit que la table des défis)
-- [ ] Livrer REC-11 et 13 (dès que l'auth de M1 est dans `dev`)
+- [ ] Livrer REC-11 et 13 (l'auth de M1 est dans `dev`). *REC-11 conforme en passe locale le 04/12 ; REC-13 : page de création accessible, création non exécutée (base commune), à rejouer sur une base rejouée.*
 
 ### Documents et pilotage
 - [x] **L1** `docs/01-prise-en-charge.md` : hypothèses et risques (signaler au Produit RG-CHAL-09 / ACC-CHAL-09 inexistants)
-- [ ] **L2** `docs/02-pilotage.md` : itérations réelles, arbitrages. *Fait : backlog opérationnel, charge, définition de terminé. Reste : consigner les itérations réelles au fil de l'eau.*
-- [ ] **L5** `docs/04-note-technique.md` : à remplir au fil de l'eau avec M1
-- [ ] **L6** `docs/03-recette.md` : exécuter REC-01 à 13, consigner résultats et anomalies. *Fait : plan de recette, comptes de démo, REC-01 à 05 automatisées. Reste : exécution et résultats.*
+- [x] **L2** `docs/02-pilotage.md` : itérations réelles, arbitrages. *Fait : backlog opérationnel, charge, définition de terminé ; colonne « Réalisé » remplie au 04/12 à partir de l'historique git et des PR (PR #29).*
+- [x] **L5** `docs/04-note-technique.md` : à jour au 04/12 (session par cookie, pages admin, limites ; PR #27). À relire après les routes de M2.
+- [ ] **L6** `docs/03-recette.md` : exécuter REC-01 à 13, consigner résultats et anomalies. *Fait : plan de recette, campagne 1 (27/11, API) et campagne 2 (04/12, passe HTTP locale : REC-11 et 12 conformes), ANO-01 et 02 corrigées, ANO-03 acceptée (PR #26). Reste : REC-06 à 10 (routes de M2), REC-04 et 13 en API (base rejouée), REC-S11 (journaux Vercel), passe visuelle dans un navigateur pour passer ANO-01 et 02 en « Vérifiée ».*
 - [ ] **L7** `docs/05-bilan-v2.md`. *Pré-rempli avec les limites assumées dès le cadrage ; retour d'expérience et dette à l'itération 4.*
 - [ ] **L8** `docs/06-revue-de-version.md` : plan de l'oral, démo minutée, questions du jury (fait) ; diapositives à produire
 - [ ] Tenir ce TODO à jour, animer le point d'équipe de début d'itération
