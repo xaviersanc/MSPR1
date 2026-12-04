@@ -68,7 +68,7 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 *Démarre après le socle de M1 (schéma + auth). En attendant : préparer les règles de gestion et les cas de test.*
 
 ### F2 – Préférences (US-PREF-01, 02)
-- [x] Lire et modifier ses préférences. Thème : ACTIVITE, SOMMEIL, HYDRATATION, STRESS, NUTRITION. Fréquence : QUOTIDIEN, HEBDOMADAIRE, AUCUN. Moment : MATIN, MIDI, SOIR. Notifications et participation aux défis : booléens. *Fait : `GET/PATCH /api/preferences` (`lib/domain/preferences.mjs`, tests `node:test`). Reste : vérifier REC-06 sur Supabase réel.*
+- [x] Lire et modifier ses préférences. Thème : ACTIVITE, SOMMEIL, HYDRATATION, STRESS, NUTRITION. Fréquence : QUOTIDIEN, HEBDOMADAIRE, AUCUN. Moment : MATIN, MIDI, SOIR. Notifications et participation aux défis : booléens. *Fait : `GET/PATCH /api/preferences` (`lib/domain/preferences.mjs`, tests `node:test`). REC-06 vérifié sur Supabase réel le 4/12.*
 - [x] Toute autre valeur est refusée (400)
 
 ### F3 – Objectifs (US-GOAL-01 à 04)
@@ -100,7 +100,7 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [x] Layout responsive, navigation, composants communs (boutons, formulaires, messages)
 - [x] Écran de connexion : messages **distincts** pour 401 (identifiants), 403 (compte désactivé), 503 (service indisponible)
 - [x] Contexte utilisateur et rôle, déconnexion, session expirée (cookie httpOnly, « compte désactivé » distinct)
-- [x] Écran préférences (F2) avec validation et confirmation visible *(branché sur la route de M2 dès sa fusion)*
+- [x] Écran préférences (F2) avec validation et confirmation visible *(branché sur `/api/preferences` de M2)*
 - [x] Écrans objectifs (F3) : liste, création, modification, suspension, clôture, progression
 - [x] Écrans défis (F4) : liste, détail, rejoindre, quitter, messages de refus clairs (doublon, CLOSED, UPCOMING)
 - [x] Écran progression (F5) avec états vides utiles

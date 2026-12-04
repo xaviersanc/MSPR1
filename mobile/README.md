@@ -35,7 +35,7 @@ npm start                       # QR code à scanner avec Expo Go (Android / iOS
 | --- | --- | --- |
 | `EXPO_PUBLIC_API_URL` | URL du serveur PULSE (Next.js) | `http://localhost:3000` ; téléphone : `http://<IP du PC>:3000` ; émulateur Android : `http://10.0.2.2:3000` |
 | `EXPO_PUBLIC_DATA_SOURCE` | `demo` (données simulées sur l'appareil) ou `api` (vraies routes F2 à F5) | `demo` tant que les routes de M2 ne sont pas livrées |
-| `EXPO_PUBLIC_LIVE_FEATURES` | Fonctions déjà livrées par M2, branchées sur le serveur même en mode `demo` (`preferences,goals,challenges,progress`) | vide, puis `preferences` quand la route F2 est fusionnée |
+| `EXPO_PUBLIC_LIVE_FEATURES` | Fonctions déjà livrées par M2, branchées sur le serveur même en mode `demo` (`preferences,goals,challenges,progress`) | `preferences` par défaut (route F2 de M2 fusionnée) |
 
 Les variables `EXPO_PUBLIC_*` sont incluses dans l'app : **jamais de secret**.
 

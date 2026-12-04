@@ -8,7 +8,7 @@
 // Les routes servies (/, /connexion, /espace/...) sont déclarées dans next.config.mjs.
 // Variables reprises de l'environnement (jamais de secret, elles finissent dans le navigateur) :
 //   EXPO_PUBLIC_DATA_SOURCE   demo (défaut) ou api, quand toutes les routes F2 à F5 existent ;
-//   EXPO_PUBLIC_LIVE_FEATURES fonctions déjà livrées par M2, ex. « preferences,goals ».
+//   EXPO_PUBLIC_LIVE_FEATURES fonctions déjà livrées par M2 (défaut : « preferences »).
 import { execSync } from 'node:child_process';
 import { cpSync, existsSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
@@ -35,7 +35,7 @@ run('npx expo export --platform web --output-dir dist', mobile, {
   // « / » : les appels partent vers la même origine que la page (le serveur Next).
   EXPO_PUBLIC_API_URL: '/',
   EXPO_PUBLIC_DATA_SOURCE: process.env.EXPO_PUBLIC_DATA_SOURCE || 'demo',
-  EXPO_PUBLIC_LIVE_FEATURES: process.env.EXPO_PUBLIC_LIVE_FEATURES || '',
+  // EXPO_PUBLIC_LIVE_FEATURES : repris tel quel s'il est défini, sinon défaut de mobile/src/api/index.js.
 });
 
 for (const name of OUTPUTS) rmSync(join(pub, name), { recursive: true, force: true });
