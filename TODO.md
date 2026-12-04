@@ -68,28 +68,31 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 *Démarre après le socle de M1 (schéma + auth). En attendant : préparer les règles de gestion et les cas de test.*
 
 ### F2 – Préférences (US-PREF-01, 02)
-- [x] Lire et modifier ses préférences. Thème : ACTIVITE, SOMMEIL, HYDRATATION, STRESS, NUTRITION. Fréquence : QUOTIDIEN, HEBDOMADAIRE, AUCUN. Moment : MATIN, MIDI, SOIR. Notifications et participation aux défis : booléens. *Fait : `GET/PATCH /api/preferences` (`lib/domain/preferences.mjs`, tests `node:test`). REC-06 vérifié sur Supabase réel le 4/12.*
+- [x] Lire et modifier ses préférences. Thème : ACTIVITE, SOMMEIL, HYDRATATION, STRESS, NUTRITION. Fréquence : QUOTIDIEN, HEBDOMADAIRE, AUCUN. Moment : MATIN, MIDI, SOIR. Notifications et participation aux défis : booléens. *Fait : `GET/PATCH /api/preferences` (`lib/domain/preferences.mjs`, tests `node:test`). REC-06 vérifié sur Supabase réel le 4/12 (`scripts/recette-metier.mjs`).*
 - [x] Toute autre valeur est refusée (400)
 
 ### F3 – Objectifs (US-GOAL-01 à 04)
-- [ ] Création : libellé, catégorie, **cible > 0**, unité obligatoires, état ACTIVE
-- [ ] Modifier (ACTIVE), suspendre, clôturer, mettre à jour la progression (jamais négative)
-- [ ] SUSPENDED : consultable et clôturable. **CLOSED : plus modifiable**
-- [ ] Un utilisateur ne voit et ne modifie que **ses** objectifs (changer l'id dans l'URL donne 403 ou 404)
+*Fait : `GET/POST /api/goals`, `GET/PATCH /api/goals/:id`, `PATCH /api/goals/:id/progress`, `PATCH /api/goals/:id/status` (`lib/domain/goals.mjs`).*
+- [x] Création : libellé, catégorie, **cible > 0**, unité obligatoires, état ACTIVE
+- [x] Modifier (ACTIVE), suspendre, clôturer, mettre à jour la progression (jamais négative)
+- [x] SUSPENDED : consultable et clôturable. **CLOSED : plus modifiable**
+- [x] Un utilisateur ne voit et ne modifie que **ses** objectifs (changer l'id dans l'URL donne 403 ou 404) *(404 : on ne révèle pas l'existence de l'objectif d'un autre)*
 
 ### F4 – Défis côté utilisateur (US-CHAL-01 à 05)
-- [ ] Lister, consulter (UPCOMING et CLOSED restent consultables)
-- [ ] Rejoindre : seulement si OPEN. Doublon refusé (**Alex a déjà chl-001**). Répéter l'action ne crée pas de doublon
-- [ ] Quitter → LEFT. Après LEFT, on peut rejoindre de nouveau (chl-002) : trancher « nouvelle participation ou réactivation » dans `docs/decisions.md`
-- [ ] Cas de démo : chl-005 (inscription normale), chl-001 (doublon), chl-002 (après LEFT), chl-003 et chl-004 (refus)
+*Fait : `GET /api/challenges`, `GET /api/challenges/:id`, `POST /api/challenges/:id/join`, `POST /api/challenges/:id/leave` (`lib/domain/challenges.mjs`).*
+- [x] Lister, consulter (UPCOMING et CLOSED restent consultables)
+- [x] Rejoindre : seulement si OPEN. Doublon refusé (**Alex a déjà chl-001**). Répéter l'action ne crée pas de doublon *(vérifié : 5 envois simultanés → une seule participation)*
+- [x] Quitter → LEFT. Après LEFT, on peut rejoindre de nouveau (chl-002) : *tranché dans `docs/decisions.md` : nouvelle ligne de participation, la LEFT est conservée*
+- [x] Cas de démo : chl-005 (inscription normale), chl-001 (doublon), chl-002 (après LEFT), chl-003 et chl-004 (refus)
 
 ### F5 – Progression (US-PROG-01, 02)
-- [ ] Synthèse personnelle : objectifs, participations, métriques. Aucun classement nominatif
-- [ ] État vide explicite (pas une erreur) : Alex n'a aucune métrique `WELLBEING_CHECKINS` ni `HYDRATION_DAYS`
+*Fait : `GET /api/progress` (`lib/domain/progress.mjs`).*
+- [x] Synthèse personnelle : objectifs, participations, métriques. Aucun classement nominatif
+- [x] État vide explicite (pas une erreur) : Alex n'a aucune métrique `WELLBEING_CHECKINS` ni `HYDRATION_DAYS` *(liste `missingMetrics` dans la réponse)*
 
 ### Qualité
-- [ ] Tests `node:test` sur les règles de gestion (RG-GOAL, RG-CHAL)
-- [ ] Livrer REC-06 à 10
+- [x] Tests `node:test` sur les règles de gestion (RG-GOAL, RG-CHAL) *(`lib/domain/goals.test.mjs`, `challenges.test.mjs`, `progress.test.mjs` : 35 tests)*
+- [x] Livrer REC-06 à 10 *(API vérifiée sur Supabase réel avec REC-S3 à S5, S7, S8 : `PULSE_URL=… node --env-file=.env.local scripts/recette-metier.mjs`, 42 vérifications, la base est remise en état à la fin. Branchement des écrans `mobile/` : M3. Reste à M4 : exécution à l'écran dans `docs/03-recette.md`)*
 
 ---
 
@@ -152,10 +155,10 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 
 ## Décisions à consigner dans `docs/decisions.md`
 
-- [ ] Stack (Next.js + Supabase + Vercel) : M1
-- [ ] Mécanisme du 503 : M1
-- [ ] Ré-inscription après LEFT : nouvelle participation ou réactivation : M2
-- [ ] Réactivation d'un objectif SUSPENDED (optionnelle) : M2
+- [x] Stack (Next.js + Supabase + Vercel) : M1
+- [x] Mécanisme du 503 : M1
+- [x] Ré-inscription après LEFT : nouvelle participation ou réactivation : M2 (nouvelle ligne de participation, la LEFT est conservée)
+- [ ] Réactivation d'un objectif SUSPENDED (optionnelle) : M2 (implémenté sans réactivation en V1 : SUSPENDED → CLOSED seulement ; reste à l'écrire dans `docs/decisions.md`)
 - [x] Contenus admin : faire ou non : M4 (itération 3 si capacité, voir `docs/decisions.md`)
 
 ## Planning indicatif (21 h)
