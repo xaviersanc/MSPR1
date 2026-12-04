@@ -52,7 +52,7 @@ Comptes de démo : `alex.martin@demo.healthaicoach.fr` / `DemoPassword!` (USER),
 
 Si `/api/health` répond `503` : `"database":"down"` signale des variables absentes ou un schéma non appliqué, `"data":"empty"` un seed jamais lancé.
 
-Version de production : `npm run build && npm start`. Sur Vercel, `AUTH_SERVICE_URL` doit pointer vers l'URL de **production** (les previews sont protégées, voir [`deploiement.md`](deploiement.md) §5).
+Version de production : `npm run build && npm start`. Sur Vercel, `AUTH_SERVICE_URL` doit pointer vers l'URL de **production** (les previews sont protégées, voir [`deploiement.md`](deploiement.md) §6).
 
 ## Simuler l'indisponibilité du service (REC-04)
 

@@ -43,7 +43,7 @@ mobile/src/api/                Seul point d'appel du backend pour les écrans (r
 mobile/src/session, components Session (SessionProvider), mise en page, composants d'interface accessibles
 db/, scripts/                  Schéma SQL, données de démo, seed, interrupteur 503, recette du service d'auth
 mobile/                        Application React Native (Expo) de l'espace utilisateur F1 à F5 (M3), hors périmètre : le sujet précise qu'« aucune application mobile native n'est attendue »
-tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, cookie de session, identité admin, règles et routes admin)
+tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, cookie de session, identité admin, limitation de connexion, règles et routes admin)
 ```
 
 ## Composants métier principaux
@@ -56,6 +56,7 @@ tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, cookie 
 | Règles des défis | `lib/domain/challenge-rules.mjs` | Champs obligatoires, listes fermées (catégorie, unité, statut), dates, cible > 0 ; un défi CLOSED n'est plus modifiable |
 | Administration des défis (F6) | `lib/domain/admin-challenges.mjs`, `lib/admin/` | Lister, créer, modifier ; contrôle du rôle refait dans le service (défense en profondeur) ; réponses sans participant ni progression individuelle |
 | Accès aux données des écrans | `mobile/src/api/client.js` | Session par cookie httpOnly (`credentials: include`), appels aux routes F2 à F5 de M2 ; l'identité n'est jamais envoyée, le serveur la lit dans le cookie |
+| Limitation de connexion | `lib/rate-limit.js`, `app/api/session/route.js` | 429 après 10 échecs en 15 min par IP + email (en mémoire, par instance) |
 | Session côté écran | `mobile/src/session/SessionProvider.js` | Redemande l'identité au serveur à chaque page ; renvoie vers la connexion si la session est absente ou expirée |
 
 Les règles métier sont écrites **sans dépendance à Next.js ni à Supabase** : le stockage est injecté (`repository`). Les tests les vérifient avec un stockage en mémoire et un client d'authentification simulé.
@@ -96,7 +97,9 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 - **Espace admin (KAN-7), corrigé le 04/12 et vérifié dans un navigateur** : l'identité des pages `app/admin` (rendues côté serveur) vient du cookie de session `httpOnly`, lu avec `cookies()` (asynchrone en Next 15) dans `lib/admin/identity.js`, validé par `authClient.me` ; toute anomalie (jeton absent, expiré, falsifié, compte désactivé, service indisponible) donne `null` : l'espace reste fermé par défaut (PR #25). Les pages refusées répondent 401 ou 403 (PR #37, en relecture).
 - **Déconnexion et cookie** : `SameSite=Lax` protège les POST intersites ; un jeton volé reste valide jusqu'à son expiration (3600 s), faute de route de déconnexion côté service.
 - Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
-- Pas de limitation de débit sur `/login` (force brute) ni de purge des sessions expirées : à traiter en V2.
+- Limitation de débit de la connexion **en mémoire** (par instance serverless) : elle freine un essai répété mais n'est pas partagée entre instances ; une limite globale demande un stockage partagé (V2). Elle ne s'applique pas à `/api/v1/auth/login`, dont le contrat HAC-API-001 est inchangé. Les sessions expirées sont purgées à chaque connexion, sans tâche planifiée.
+- CORS pour l'application Expo : en production, seules les origines de `PULSE_APP_ORIGINS` sont autorisées (vide sur Vercel par défaut) ; `localhost:8081` n'est accepté qu'en développement.
+- `GET /api/health` lit `app_settings` et `users` (tables du service d'auth) pour vérifier que la base est joignable et alimentée : écart assumé, c'est un contrôle de déploiement, voir `docs/decisions.md` (ANO-03).
 - Pas de route de déconnexion dans HAC-API-001 : PULSE oublie le jeton, la session reste valide en base jusqu'à son expiration.
 - Le service d'auth est hébergé dans le même déploiement que PULSE (isolé dans `auth/`, appelé par HTTP) : il partage donc la même base et la même disponibilité.
 - Sur les déploiements *preview* Vercel, la protection d'accès de Vercel peut bloquer l'appel du service vers `AUTH_SERVICE_URL` (voir `docs/deploiement.md`).

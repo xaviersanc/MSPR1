@@ -43,7 +43,7 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [x] Contrainte « une seule participation ACTIVE par (user, défi) » en base (index unique partiel)
 - [x] RLS activé sur toutes les tables, accès uniquement via le serveur
 - [x] Script de seed `db/seed` depuis HAC-DATA-001 : décimales à virgule (`7,5`) et booléens `VRAI/FAUX` à convertir, statuts de défis **stockés** (ne pas les calculer depuis les dates), mots de passe **hachés** (bcrypt/argon2), jamais en clair
-- [ ] Donner à M2, M3 et M4 le schéma et les accès (clé `service_role` en privé, jamais dans Git)
+- [x] Donner à M2, M3 et M4 le schéma et les accès (clé `service_role` en privé, jamais dans Git)
 
 ### Authentification (HAC-API-001)
 - [x] `POST /api/v1/auth/login` : 200 (`userId, email, displayName, role, accountStatus, accessToken, tokenType:"Bearer", expiresIn:3600`), 400 (champ absent **ou chaîne vide**), 401 (sans révéler si l'email existe), 403 (compte DISABLED, **uniquement si email et mot de passe sont corrects**)

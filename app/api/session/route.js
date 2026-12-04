@@ -2,9 +2,14 @@ import { getAuthClient } from '@/auth/authClient';
 import { authErrors } from '@/auth/errors';
 import { withAuth } from '@/lib/guards';
 import { errorResponse, json } from '@/lib/http';
+import { createLoginLimiter, loginKey } from '@/lib/rate-limit';
 import { clearedSessionCookie, sessionCookie } from '@/lib/session-cookie';
 
 export const dynamic = 'force-dynamic';
+
+// Freine la force brute sur la connexion (429 après 10 échecs en 15 min, par IP + email).
+// Appliqué ici, côté PULSE : le contrat HAC-API-001 du service d'auth reste inchangé.
+const limiter = createLoginLimiter();
 
 // POST /api/session : connexion depuis l'interface PULSE (web et application Expo). Passe par
 // le client auth (HTTP vers AUTH_SERVICE_URL). Le jeton est posé dans un cookie httpOnly
@@ -16,7 +21,18 @@ export async function POST(request) {
     if (typeof body?.email !== 'string' || typeof body?.password !== 'string' || !body.email.trim() || !body.password) {
       throw authErrors.badRequest();
     }
-    const { accessToken, tokenType, expiresIn, ...identity } = await getAuthClient().login(body.email.trim(), body.password);
+    const key = loginKey(request, body.email);
+    limiter.check(key);
+    let session;
+    try {
+      session = await getAuthClient().login(body.email.trim(), body.password);
+    } catch (err) {
+      // Seuls les refus d'identifiants comptent : une panne du service n'est pas une tentative.
+      if (err?.status === 401 || err?.status === 403) limiter.fail(key);
+      throw err;
+    }
+    limiter.success(key);
+    const { accessToken, tokenType, expiresIn, ...identity } = session;
     const res = json(identity);
     res.headers.append('Set-Cookie', sessionCookie(accessToken, expiresIn));
     return res;
