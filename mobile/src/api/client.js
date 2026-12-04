@@ -8,7 +8,6 @@
 // - aucun message technique n'est affiché : chaque erreur porte un `code` que l'écran traduit.
 //
 // Module sans dépendance React Native : testable avec node:test (fetch injecté).
-import * as demoBackend from './demoBackend.js';
 import { ApiError } from './errors.js';
 import { ROUTES } from './routes.js';
 
@@ -28,7 +27,7 @@ export function parseIdentity(b) {
   return { userId: b.userId, displayName: b.displayName, role: b.role, accountStatus: b.accountStatus };
 }
 
-export function createApi({ baseUrl = '', fetchImpl = (...args) => fetch(...args), dataSource = 'demo', liveFeatures = [], timeoutMs = 10000 } = {}) {
+export function createApi({ baseUrl = '', fetchImpl = (...args) => fetch(...args), timeoutMs = 10000 } = {}) {
   const root = baseUrl.replace(/\/+$/, '');
 
   async function request(path, { method = 'GET', body } = {}) {
@@ -83,63 +82,28 @@ export function createApi({ baseUrl = '', fetchImpl = (...args) => fetch(...args
   };
 
   // ---------------------------------------------------------------- données métier (F2 à F5)
-  // Mode « demo » : chaque appel redemande l'identité au SERVEUR (c'est lui qui dit qui est
-  // connecté, et un 401 / 403 est détecté comme avec les vraies routes), puis le faux backend
-  // range les données sous cet identifiant.
-  const asCurrentUser = async (fn) => fn((await session.current()).userId);
-
-  const demo = {
-    preferences: {
-      get: () => asCurrentUser((uid) => demoBackend.getPreferences(uid)),
-      update: (changes) => asCurrentUser((uid) => demoBackend.updatePreferences(uid, changes)),
-    },
-    goals: {
-      list: () => asCurrentUser((uid) => demoBackend.listGoals(uid)),
-      create: (goal) => asCurrentUser((uid) => demoBackend.createGoal(uid, goal)),
-      update: (goalId, changes) => asCurrentUser((uid) => demoBackend.updateGoal(uid, goalId, changes)),
-      updateProgress: (goalId, currentValue) => asCurrentUser((uid) => demoBackend.updateGoalProgress(uid, goalId, currentValue)),
-      suspend: (goalId) => asCurrentUser((uid) => demoBackend.changeGoalStatus(uid, goalId, 'SUSPENDED')),
-      close: (goalId) => asCurrentUser((uid) => demoBackend.changeGoalStatus(uid, goalId, 'CLOSED')),
-    },
-    challenges: {
-      list: () => asCurrentUser((uid) => demoBackend.listChallenges(uid)),
-      join: (challengeId) => asCurrentUser((uid) => demoBackend.joinChallenge(uid, challengeId)),
-      leave: (challengeId) => asCurrentUser((uid) => demoBackend.leaveChallenge(uid, challengeId)),
-    },
-    progress: {
-      summary: () => asCurrentUser((uid) => demoBackend.progressSummary(uid)),
-    },
+  // Routes de M2 (contrat dans routes.js). Aucun identifiant d'utilisateur n'est envoyé : le
+  // serveur le tire du cookie de session.
+  const preferences = {
+    get: () => request(ROUTES.preferences),
+    update: (changes) => request(ROUTES.preferences, { method: 'PATCH', body: changes }),
+  };
+  const goals = {
+    list: () => request(ROUTES.goals),
+    create: (goal) => request(ROUTES.goals, { method: 'POST', body: goal }),
+    update: (goalId, changes) => request(ROUTES.goal(goalId), { method: 'PATCH', body: changes }),
+    updateProgress: (goalId, currentValue) => request(ROUTES.goalProgress(goalId), { method: 'PATCH', body: { currentValue } }),
+    suspend: (goalId) => request(ROUTES.goalStatus(goalId), { method: 'PATCH', body: { status: 'SUSPENDED' } }),
+    close: (goalId) => request(ROUTES.goalStatus(goalId), { method: 'PATCH', body: { status: 'CLOSED' } }),
+  };
+  const challenges = {
+    list: () => request(ROUTES.challenges),
+    join: (challengeId) => request(ROUTES.challengeJoin(challengeId), { method: 'POST' }),
+    leave: (challengeId) => request(ROUTES.challengeLeave(challengeId), { method: 'POST' }),
+  };
+  const progress = {
+    summary: () => request(ROUTES.progress),
   };
 
-  // Mode « api » : vraies routes serveur (contrat dans routes.js).
-  const http = {
-    preferences: {
-      get: () => request(ROUTES.preferences),
-      update: (changes) => request(ROUTES.preferences, { method: 'PATCH', body: changes }),
-    },
-    goals: {
-      list: () => request(ROUTES.goals),
-      create: (goal) => request(ROUTES.goals, { method: 'POST', body: goal }),
-      update: (goalId, changes) => request(ROUTES.goal(goalId), { method: 'PATCH', body: changes }),
-      updateProgress: (goalId, currentValue) => request(ROUTES.goalProgress(goalId), { method: 'PUT', body: { currentValue } }),
-      suspend: (goalId) => request(ROUTES.goalStatus(goalId), { method: 'PUT', body: { status: 'SUSPENDED' } }),
-      close: (goalId) => request(ROUTES.goalStatus(goalId), { method: 'PUT', body: { status: 'CLOSED' } }),
-    },
-    challenges: {
-      list: () => request(ROUTES.challenges),
-      join: (challengeId) => request(ROUTES.challengeParticipation(challengeId), { method: 'POST' }),
-      leave: (challengeId) => request(ROUTES.challengeParticipation(challengeId), { method: 'DELETE' }),
-    },
-    progress: {
-      summary: () => request(ROUTES.progress),
-    },
-  };
-
-  // Branchement route par route : `liveFeatures` liste les fonctions déjà servies par M2
-  // (ex. ['preferences']) ; elles passent par le serveur même si dataSource vaut « demo ».
-  const FEATURES = ['preferences', 'goals', 'challenges', 'progress'];
-  const isLive = (f) => dataSource === 'api' || liveFeatures.includes(f);
-  const features = Object.fromEntries(FEATURES.map((f) => [f, isLive(f) ? http[f] : demo[f]]));
-  const usingDemoData = !FEATURES.every(isLive);
-  return { session, usingDemoData, baseUrl: root, ...features };
+  return { session, preferences, goals, challenges, progress, baseUrl: root };
 }
