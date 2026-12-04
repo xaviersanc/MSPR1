@@ -210,13 +210,13 @@ Note: Xavier. Masquer un lien n'est qu'un confort : la preuve, c'est REC-12 en d
 | Bloc | Scénarios | Résultat |
 |---|---|---|
 | Connexion et erreurs | REC-01 à 05 | Conformes en API (48 vérifications) ; REC-04 à rejouer |
-| Parcours salarié | REC-06 à 10 | Bloqués : routes de M2, données simulées |
-| Administration et droits | REC-11 à 13 | REC-11 et 12 conformes (04/12) ; REC-13 à rejouer |
+| Parcours salarié | REC-06 à 10 | Préférences : route livrée, à rejouer ; REC-07 à 10 : données simulées |
+| Administration et droits | REC-11 à 13 | REC-11 et 12 conformes à l'écran (04/12) ; REC-13 à rejouer |
 | Complémentaires | REC-S1 à S12 | S1, S2, S9 conformes ; S11 local seulement |
 
-92 tests automatisés passent. Anomalies critiques : 2 corrigées, à rejouer dans un navigateur ; 1 écart accepté, non critique.
+Anomalies critiques : 2 corrigées et vérifiées dans un navigateur ; aucune ouverte. Tests automatisés : 106 passent sur la branche des correctifs.
 
-Note: Alexandre. Trois anomalies relevées en campagne 1 : l'espace admin fermé à l'écran (ANO-01, corrigée par le cookie de session), la synthèse sans métriques (ANO-02, types tronqués corrigés, test de non-régression) et l'écart de la route technique de santé (ANO-03, acceptée, non critique). Dire sans détour ce qui reste simulé (REC-06 à 10) et ce qui reste à rejouer. Détail : L6 §2 et §7.
+Note: Alexandre. Trois anomalies relevées en campagne 1 : l'espace admin fermé à l'écran (ANO-01, corrigée par le cookie de session, vérifiée à l'écran), la synthèse sans métriques (ANO-02, types tronqués corrigés, test de non-régression, vérifiée à l'écran) et l'écart de la route technique de santé (ANO-03, corrigée : elle ne lit plus les tables du simulateur). Dire sans détour ce qui reste simulé (REC-07 à 10) et ce qui reste à rejouer (REC-04, REC-13, REC-06). Détail : L6 §2 et §7.
 
 ---
 
@@ -229,7 +229,7 @@ Note: Alexandre. Trois anomalies relevées en campagne 1 : l'espace admin fermé
 - Pas encore de limitation des tentatives de connexion
 - Le service d'auth n'est pas un IAM complet : ni MFA, ni gestion des comptes
 
-Note: Emma. Dette constatée : F2 à F5 côté serveur non livrées au 04/12 (écrans sur données simulées) ; pages admin de refus en HTTP 200 (contenu non rendu, mais un vrai 401 ou 403 serait plus net) ; pas de route de déconnexion côté service. Retour d'expérience et avis : à écrire par l'équipe (L7).
+Note: Emma. Dette constatée : seule la route des préférences (F2) est livrée au 04/12, F3 à F5 manquent (écrans sur données simulées) ; pas de route de déconnexion côté service ; données de démo recopiées à la main du seed. Corrigées : pages admin refusées en 401 ou 403, santé de PULSE sans lecture des tables du simulateur. Retour d'expérience et avis : à écrire par l'équipe (L7).
 
 ---
 

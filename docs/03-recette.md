@@ -41,8 +41,8 @@ Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
 | REC-08 | Rejoindre un défi OPEN (chl-005) | M2 | Bloqué |  |  |
 | REC-09 | Refus sur défi CLOSED (chl-004) | M2 | Bloqué |  |  |
 | REC-10 | Synthèse de progression | M2 | Bloqué |  | ANO-02 |
-| REC-11 | Accès admin (Léa Bernard) | M4 | OK (API), OK (pages, passe HTTP locale) | 04/12 | ANO-01 |
-| REC-12 | USER refusé en admin (accès direct) | M1 | OK (API), OK (pages, passe HTTP locale) | 04/12 |  |
+| REC-11 | Accès admin (Léa Bernard) | M4 | OK (API), OK (écran, passe visuelle 04/12) | 04/12 | ANO-01 |
+| REC-12 | USER refusé en admin (accès direct) | M1 | OK (API), OK (écran, passe visuelle 04/12) | 04/12 |  |
 | REC-13 | Créer ou modifier un défi | M4 | Page de création accessible (04/12) ; création non exécutée (base commune) | 04/12 | ANO-01 |
 | REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | S1, S2, S9 OK ; S11 OK en local (Vercel à faire) ; autres à faire | 27/11 |  |
 
@@ -129,9 +129,9 @@ Campagne 1 (27/11, M4, en local) : 48 vérifications du contrat d'authentificati
 
 | ID | Scénario | Description | Critique ? | Statut | Correctif (PR / commit) |
 |---|---|---|---|---|---|
-| ANO-01 | REC-11, REC-13 | Espace admin inaccessible à l'écran, même pour Léa : « session expirée ». Les pages `app/admin`, rendues côté serveur, ne reçoivent pas le jeton (rangé en `sessionStorage`) ; `lib/admin/identity.js` renvoie `null`. L'API admin fonctionne. Jira KAN-7 | Oui (empêche REC-11 et 13 à l'écran) | Corrigée (04/12) | Cookie de session `httpOnly` (M3, b592045) puis identité des pages admin branchée dessus : PR #25, commit 1b30ee7. À rejouer dans un navigateur avant « Vérifiée » |
-| ANO-02 | REC-10 | Aucune métrique affichée dans la synthèse : `services/api/demoData.js` contient `WEEKLY_ACT` et `STREAK_DAY` au lieu de `WEEKLY_ACTIVE_DAYS` et `STREAK_DAYS` (attendus par l'écran et présents dans `db/seed-data.json`) | Oui (REC-10 attend met-001 et met-002) | Corrigée (04/12) | 8813ef7 (M3). Test de non-régression `tests/demo-data.test.js` : échoue sur l'ancien fichier, passe sur le nouveau. À rejouer à l'écran avant « Vérifiée » |
-| ANO-03 | Revue §6 | `app/api/health` lit les tables `users` et `app_settings` du simulateur (comptage seulement, aucune donnée renvoyée). Écart avec « PULSE ne lit jamais les tables du simulateur » | Non (route technique, aucune donnée exposée) | Écart accepté (04/12) | Justifié en §6 ; reste à confirmer avec M1 (déplacer le contrôle dans le service d'auth en V2) |
+| ANO-01 | REC-11, REC-13 | Espace admin inaccessible à l'écran, même pour Léa : « session expirée ». Les pages `app/admin`, rendues côté serveur, ne reçoivent pas le jeton (rangé en `sessionStorage`) ; `lib/admin/identity.js` renvoie `null`. L'API admin fonctionne. Jira KAN-7 | Oui (empêche REC-11 et 13 à l'écran) | **Vérifiée (04/12)** | Cookie de session `httpOnly` (M3, b592045) puis identité des pages admin branchée dessus : PR #25, commit 1b30ee7. Rejoué dans un navigateur le 04/12 : Léa voit l'espace admin, Alex « Accès réservé », sans session « Connexion nécessaire » |
+| ANO-02 | REC-10 | Aucune métrique affichée dans la synthèse : `services/api/demoData.js` contient `WEEKLY_ACT` et `STREAK_DAY` au lieu de `WEEKLY_ACTIVE_DAYS` et `STREAK_DAYS` (attendus par l'écran et présents dans `db/seed-data.json`) | Oui (REC-10 attend met-001 et met-002) | **Vérifiée (04/12)** | 8813ef7 (M3). Test de non-régression `tests/demo-data.test.js` (sur `mobile/src/api/demoData.js` depuis la PR #35). Rejoué à l'écran le 04/12 : la progression d'Alex affiche « Jours actifs : 5 jours » et « Série en cours : 4 jours » (met-001, met-002) |
+| ANO-03 | Revue §6 | `app/api/health` lit les tables `users` et `app_settings` du simulateur (comptage seulement, aucune donnée renvoyée). Écart avec « PULSE ne lit jamais les tables du simulateur » | Non (route technique, aucune donnée exposée) | Corrigée (04/12), PR #36 en relecture | `/api/health` contrôle la table `challenges` de PULSE et ne lit plus aucune table du simulateur ; test `tests/health.test.js`. À vérifier après fusion |
 
 Statuts : Ouverte → Corrigée → Vérifiée (scénario rejoué OK). Toute anomalie critique doit être **Vérifiée** avant la revue de version.
 
@@ -155,7 +155,7 @@ Certains critères ne se voient pas à l'écran ; ils sont vérifiés une fois, 
 
 - [x] Aucun secret dans le dépôt : `git grep -nE "service_role|eyJ|sk_|password\s*[:=]"` ne trouve que des exemples ou les mots de passe de démonstration (ACC-SEC-01).
 - [x] Un seul module appelle le service d'authentification, via `AUTH_SERVICE_URL` (ACC-AUTH-10, 11, ACC-QUAL-02).
-- [ ] **Écart ANO-03 accepté** (`app/api/health`). Le code de PULSE ne devrait jamais lire les tables du simulateur (`users`, `sessions`, `app_settings`) (ACC-AUTH-10, condition bloquante). La route technique `/api/health` lit `app_settings` (une ligne) et compte les lignes de `users`, sans renvoyer aucune donnée, pour signaler une base sans seed (503 `degraded`). Aucune page ni route métier ne lit ces tables. Accepté pour V1 car non critique ; V2 : déplacer ce contrôle dans le service d'auth.
+- [ ] **ANO-03 corrigée, PR #36 en relecture** (`app/api/health`), à cocher à la fusion. Avant correction : écart accepté. Le code de PULSE ne devrait jamais lire les tables du simulateur (`users`, `sessions`, `app_settings`) (ACC-AUTH-10, condition bloquante). La route technique `/api/health` lit `app_settings` (une ligne) et compte les lignes de `users`, sans renvoyer aucune donnée, pour signaler une base sans seed (503 `degraded`). Aucune page ni route métier ne lit ces tables. Accepté pour V1 car non critique ; V2 : déplacer ce contrôle dans le service d'auth.
 - [x] Code de PULSE et code du simulateur dans des dossiers distincts (ACC-QUAL-01).
 - [x] Chaque route admin appelle `requireRole('FUNCTIONAL_ADMIN')` côté serveur (ACC-SEC-04).
 
@@ -172,8 +172,10 @@ Certains critères ne se voient pas à l'écran ; ils sont vérifiés une fois, 
 | Thomas (`DISABLED`) | Connexion refusée (403), aucun cookie ; `/admin` : « Connexion nécessaire » |
 | Sans cookie | `/admin` : « Connexion nécessaire » ; `/api/admin/challenges` : 401 `AUTH_INVALID_TOKEN` |
 
-Les pages de refus répondent en HTTP 200 (le contenu admin n'est pas rendu) : à signaler à M1 et M3 si l'on veut un vrai 401 ou 403 de page. Autres vérifications du 04/12 : `scripts/recette-auth.mjs` 48/48, `npm test` 92/92, `next build` sans erreur. Non exécutés, comme en campagne 1 : REC-04, REC-13 en API (base commune), REC-S11 (journaux Vercel), REC-06 à 10 (routes de M2 absentes, données simulées).
+Les pages de refus répondaient en HTTP 200 (le contenu admin n'était pas rendu) : corrigé dans la PR #37 (en relecture), vérifié sur un build local : sans cookie ou cookie falsifié 401, USER 403, Léa 200. Autres vérifications du 04/12 : `scripts/recette-auth.mjs` 48/48, `npm test` 92/92, `next build` sans erreur. Non exécutés, comme en campagne 1 : REC-04, REC-13 en API (base commune), REC-S11 (journaux Vercel), REC-06 à 10 (routes de M2 absentes, données simulées).
 
-**Écarts acceptés pour V1** : ANO-03 (voir §6). **Limites connues** : voir L5 (note technique, « Limites connues ») et L7.
+**Écarts acceptés pour V1** : aucun au 04/12 (ANO-03 corrigée en PR #36, en relecture). **Limites connues** : voir L5 (note technique, « Limites connues ») et L7.
 
-**Bilan des anomalies au 04/12** : ANO-01 et ANO-02 corrigées, à rejouer dans un navigateur avant « Vérifiée » (condition de la revue de version) ; ANO-03 acceptée, non critique.
+**Passe visuelle (04/12, bloc web Wave, application locale `M4` 58ea109)** : Léa se connecte et voit « Administration PULSE » avec 6 défis ; le défi clôturé `chl-004` est en « Consulter » (« n'est plus modifiable ») ; le formulaire de création propose des listes fermées (catégorie, statut, unité). Le cookie `pulse_session` n'est pas lisible par le JavaScript de la page (`sessionStorage` : un drapeau, pas de jeton). Déconnectée, `/admin` affiche « Connexion nécessaire » ; Alex (USER) obtient « Accès réservé ». Constats mineurs traités : bandeau de confidentialité rouge (PR #38, en relecture) ; capture d'écran bloquée deux fois par le bloc masqué. Les REC-06 à 10 : route F2 des préférences livrée (PR #24), à rejouer sur la base, sans modifier les données partagées sans accord ; REC-07 à 10 : routes de M2 absentes.
+
+**Bilan des anomalies au 04/12** : ANO-01 et ANO-02 **vérifiées** ; ANO-03 corrigée (PR #36, en relecture) ; refus admin en HTTP 401 ou 403 (PR #37, en relecture). Aucune anomalie critique ouverte.

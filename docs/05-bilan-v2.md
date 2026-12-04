@@ -16,7 +16,7 @@ Constatée au 27/11 (campagne de recette 1, revue du code de `dev` ad0f44f) :
 | Écrans F2 à F5 branchés sur un backend simulé dans le navigateur (`services/api/demoBackend.js`) | Données non persistées, règles non contrôlées côté serveur | Brancher les routes de M2 ; seul `services/api/index.js` change | L5, Limites |
 | Deux mécanismes de session : jeton en `sessionStorage` pour l'espace utilisateur, pages admin rendues côté serveur sans accès au jeton | Espace admin inaccessible à l'écran (ANO-01) | Un seul mécanisme pour toute l'application (cookie `httpOnly` ou pages client) | L6 ANO-01 **Corrigée le 04/12** : cookie `httpOnly` pour toute l'application (PR #21, #25) |
 | Données de démo du navigateur recopiées à la main depuis `db/seed-data.json` | Écarts possibles avec la base : types de métriques tronqués (ANO-02) | Générer `demoData.js` depuis le seed, ou le supprimer une fois M2 branché | L6 ANO-02 |
-| `/api/health` lit des tables du simulateur | Couplage PULSE ↔ simulateur, contraire à ACC-AUTH-10 | Santé du simulateur exposée par le simulateur lui-même | L6 ANO-03 |
+| `/api/health` lisait des tables du simulateur | Couplage PULSE ↔ simulateur, contraire à ACC-AUTH-10 | **Corrigée le 04/12** (PR #36, en relecture) : le contrôle lit la table `challenges` de PULSE | L6 ANO-03 |
 | Interrupteur du 503 en base partagée | Tester REC-04 rend aussi la production indisponible | Base de recette séparée, ou interrupteur par environnement | L6 §2 |
 | Pas de limitation de débit sur `/login`, pas de purge des sessions expirées | Force brute possible, table `sessions` qui grossit | Limiteur par IP et par compte ; purge planifiée | L5, Limites |
 
@@ -24,9 +24,9 @@ Constatée au 04/12 (campagne de recette 2, `M4` 7e28a1e) :
 
 | Dette | Effet | Piste | Source |
 |---|---|---|---|
-| Les pages admin refusées répondent en HTTP 200 (« Accès réservé », « Connexion nécessaire ») | Le contenu admin n'est pas rendu, mais un client automatique ne voit pas de 401 ou 403 | Renvoyer le statut HTTP du refus depuis les pages | L6 §7 |
-| Les données de démo existent en deux copies recopiées du seed (`services/api/demoData.js`, `mobile/src/api/demoData.js`) | Dérive possible entre elles et avec la base ; un test garde seulement les types de métriques (ANO-02) | Une seule source générée depuis `db/seed-data.json`, ou suppression une fois les routes de M2 branchées | L6, `tests/demo-data.test.js` |
-| Routes de M2 (F2 à F5) non livrées au 04/12 | REC-06 à 10 bloqués, écrans sur données simulées | Livrer et recetter chaque route dès sa PR (PR #24 ouverte pour les préférences) | L6 §2 |
+| Les pages admin refusées répondaient en HTTP 200 (« Accès réservé », « Connexion nécessaire ») | Le contenu admin n'était pas rendu, mais un client automatique ne voyait pas de 401 ou 403 | **Corrigée le 04/12** (PR #37, en relecture) : 401 ou 403 selon le cas | L6 §7 |
+| Les données de démo sont recopiées à la main du seed dans `mobile/src/api/demoData.js` (la copie de `services/api` a disparu avec la PR #28) | Dérive possible avec la base ; un test garde seulement les types de métriques (ANO-02) | Une source générée depuis `db/seed-data.json`, ou suppression une fois les routes de M2 branchées | L6, `tests/demo-data.test.js` |
+| Routes de M2 : seule F2 (préférences) livrée au 04/12 (PR #24) ; F3 à F5 absentes | REC-07 à 10 bloqués, écrans correspondants sur données simulées | Livrer et recetter chaque route dès sa PR | L6 §2 |
 | Pas de route de déconnexion côté service, jeton vidé seulement côté navigateur | Un jeton volé reste valide jusqu'à son expiration (3600 s) | Route de révocation dans le service d'authentification | L5, HAC-API-001 |
 
 ## Limites de PULSE V1
@@ -51,9 +51,9 @@ Limites choisies et documentées dès le cadrage :
 
 | Écart | Statut | Suite |
 |---|---|---|
-| ANO-01 (espace admin fermé à l'écran, KAN-7) | Corrigée (PR #25), passe HTTP locale conforme | À rejouer dans un navigateur avant « Vérifiée » |
-| ANO-02 (métriques tronquées, REC-10) | Corrigée (8813ef7), test de non-régression | À rejouer à l'écran avant « Vérifiée » |
-| ANO-03 (`/api/health` lit les tables du simulateur) | Écart accepté, non critique | Déplacer le contrôle dans le service d'authentification en V2 |
+| ANO-01 (espace admin fermé à l'écran, KAN-7) | **Vérifiée le 04/12** (PR #25, rejouée dans un navigateur) | Aucune |
+| ANO-02 (métriques tronquées, REC-10) | **Vérifiée le 04/12** (8813ef7, test de non-régression, rejouée à l'écran) | Aucune |
+| ANO-03 (`/api/health` lisait les tables du simulateur) | Corrigée (PR #36, en relecture) | À vérifier après fusion |
 | REC-06 à 10 | Bloqués : routes de M2 non livrées | Rejouer dès la livraison, sinon assumer « simulé » |
 | REC-04 (503) et REC-13 en API | Non exécutés : base partagée | Base rejouée, créneau à convenir avec l'équipe |
 | REC-S11 (journaux Vercel) | Local conforme, Vercel à faire | Autorisation du déploiement à régler (vérification Vercel en échec) |
