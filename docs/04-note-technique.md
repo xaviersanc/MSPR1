@@ -99,7 +99,7 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 - Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
 - Limitation de débit de la connexion **en mémoire** (par instance serverless) : elle freine un essai répété mais n'est pas partagée entre instances ; une limite globale demande un stockage partagé (V2). Elle ne s'applique pas à `/api/v1/auth/login`, dont le contrat HAC-API-001 est inchangé. Les sessions expirées sont purgées à chaque connexion, sans tâche planifiée.
 - CORS pour l'application Expo : en production, seules les origines de `PULSE_APP_ORIGINS` sont autorisées (vide sur Vercel par défaut) ; `localhost:8081` n'est accepté qu'en développement.
-- `GET /api/health` lit `app_settings` et `users` (tables du service d'auth) pour vérifier que la base est joignable et alimentée : écart assumé, c'est un contrôle de déploiement, voir `docs/decisions.md` (ANO-03).
+- `GET /api/health` ne lit aucune table du simulateur d'authentification : il compte les lignes de `challenges` (table de PULSE, remplie par le seed) pour vérifier que la base est joignable (200 `seeded`) ou vide (503 `empty`, seed à lancer). Réponse minimale, sans détail technique (ANO-03, `lib/health.js`, voir `docs/decisions.md`).
 - Pas de route de déconnexion dans HAC-API-001 : PULSE oublie le jeton, la session reste valide en base jusqu'à son expiration.
 - Le service d'auth est hébergé dans le même déploiement que PULSE (isolé dans `auth/`, appelé par HTTP) : il partage donc la même base et la même disponibilité.
 - Sur les déploiements *preview* Vercel, la protection d'accès de Vercel peut bloquer l'appel du service vers `AUTH_SERVICE_URL` (voir `docs/deploiement.md`).
