@@ -99,7 +99,7 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 
 ## Limites connues
 
-- **Espace admin (KAN-7), corrigé le 04/12 et vérifié dans un navigateur** : l'identité des pages `app/admin` (rendues côté serveur) vient du cookie de session `httpOnly`, lu avec `cookies()` (asynchrone en Next 15) dans `lib/admin/identity.js`, validé par `authClient.me` ; toute anomalie (jeton absent, expiré, falsifié, compte désactivé, service indisponible) donne `null` : l'espace reste fermé par défaut (PR #25). Les pages refusées répondent 401 ou 403 (PR #37, en relecture).
+- **Espace admin (KAN-7), corrigé le 04/12 et vérifié dans un navigateur** : l'identité des pages `app/admin` (rendues côté serveur) vient du cookie de session `httpOnly`, lu avec `cookies()` (asynchrone en Next 15) dans `lib/admin/identity.js`, validé par `authClient.me` ; toute anomalie (jeton absent, expiré, falsifié, compte désactivé, service indisponible) donne `null` : l'espace reste fermé par défaut (PR #25). Les pages refusées répondent 401 ou 403 (PR #37, regroupée dans la PR #41).
 - **Déconnexion et cookie** : `SameSite=Lax` protège les POST intersites ; un jeton volé reste valide jusqu'à son expiration (3600 s), faute de route de déconnexion côté service.
 - Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
 - Limitation de débit de la connexion **en mémoire** (par instance serverless) : elle freine un essai répété mais n'est pas partagée entre instances ; une limite globale demande un stockage partagé (V2). Elle ne s'applique pas à `/api/v1/auth/login`, dont le contrat HAC-API-001 est inchangé. Les sessions expirées sont purgées à chaque connexion, sans tâche planifiée.

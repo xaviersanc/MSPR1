@@ -161,7 +161,7 @@ Note: Xavier. Le texte d'erreur du service n'est jamais relayé tel quel : PULSE
 - 6:40 | Service coupé : message 503
 :::
 
-Note: Kilian pilote, Emma commente F2 à F5, Alexandre commente l'admin. Préparation la veille : seed rejoué, 503 testé, onglet privé, zoom 125 %. Au 04/12, REC-06 à 10 tournent sur des données simulées tant que les routes de M2 ne sont pas livrées : le dire en une phrase. Plan B : démo en local (npm run dev) ou vidéo enregistrée. Déroulé complet : L8 §2.
+Note: Kilian pilote, Emma commente F2 à F5, Alexandre commente l'admin. Préparation la veille : seed rejoué, 503 testé, onglet privé, zoom 125 %. Au 04/12, F2 à F5 sont réelles (routes de M2) ; les écritures n'ont pas été rejouées sur la base commune : préparer une base rejouée, ou le dire en une phrase. Plan B : démo en local (npm run dev) ou vidéo enregistrée. Déroulé complet : L8 §2.
 
 ---
 
@@ -205,18 +205,18 @@ Note: Xavier. Masquer un lien n'est qu'un confort : la preuve, c'est REC-12 en d
 ---
 
 ^ 6 · Recette
-## Treize scénarios officiels, deux campagnes de recette
+## Treize scénarios officiels, trois campagnes de recette
 
 | Bloc | Scénarios | Résultat |
 |---|---|---|
 | Connexion et erreurs | REC-01 à 05 | Conformes en API (48 vérifications) ; REC-04 à rejouer |
-| Parcours salarié | REC-06 à 10 | Préférences : route livrée, à rejouer ; REC-07 à 10 : données simulées |
-| Administration et droits | REC-11 à 13 | REC-11 et 12 conformes à l'écran (04/12) ; REC-13 à rejouer |
+| Parcours salarié | REC-06 à 10 | API vérifiée sur base réelle, lectures et refus vérifiés à l'écran ; écritures à rejouer |
+| Administration et droits | REC-11 à 13 | REC-11 et 12 conformes à l'écran (04/12) ; REC-13 : création à rejouer |
 | Complémentaires | REC-S1 à S12 | S1, S2, S9 conformes ; S11 local seulement |
 
-Anomalies critiques : 2 corrigées et vérifiées dans un navigateur ; aucune ouverte. Tests automatisés : 106 passent sur la branche des correctifs.
+ANO-01 à 03 vérifiées ; aucune critique ouverte. 145 tests passent ; navigateur : 32 vérifications sur 32.
 
-Note: Alexandre. Trois anomalies relevées en campagne 1 : l'espace admin fermé à l'écran (ANO-01, corrigée par le cookie de session, vérifiée à l'écran), la synthèse sans métriques (ANO-02, types tronqués corrigés, test de non-régression, vérifiée à l'écran) et l'écart de la route technique de santé (ANO-03, corrigée : elle ne lit plus les tables du simulateur). Dire sans détour ce qui reste simulé (REC-07 à 10) et ce qui reste à rejouer (REC-04, REC-13, REC-06). Détail : L6 §2 et §7.
+Note: Alexandre. Trois anomalies relevées en campagne 1 : l'espace admin fermé à l'écran (ANO-01, corrigée par le cookie de session, vérifiée à l'écran), la synthèse sans métriques (ANO-02, types tronqués corrigés, test de non-régression, vérifiée à l'écran) et l'écart de la route technique de santé (ANO-03, corrigée : elle ne lit plus les tables du simulateur). Plus rien n'est simulé : dire sans détour ce qui reste à rejouer sur une base rejouée (écritures REC-06 à 08, REC-13, REC-04). Campagne 3 : e2e navigateur du 04/12 sur dev cf7930d. Détail : L6 §2 et §7.
 
 ---
 
@@ -226,10 +226,10 @@ Note: Alexandre. Trois anomalies relevées en campagne 1 : l'espace admin fermé
 - La session expire au bout d'une heure, sans renouvellement
 - Le statut d'un défi est saisi par l'admin, jamais déduit des dates
 - Un défi clôturé ne se rouvre pas ; pas de suppression de défi
-- Pas encore de limitation des tentatives de connexion
+- Limitation des tentatives de connexion en mémoire, par instance (429 après 10 échecs en 15 min)
 - Le service d'auth n'est pas un IAM complet : ni MFA, ni gestion des comptes
 
-Note: Emma. Dette constatée : seule la route des préférences (F2) est livrée au 04/12, F3 à F5 manquent (écrans sur données simulées) ; pas de route de déconnexion côté service ; données de démo recopiées à la main du seed. Corrigées : pages admin refusées en 401 ou 403, santé de PULSE sans lecture des tables du simulateur. Retour d'expérience et avis : à écrire par l'équipe (L7).
+Note: Emma. Dette constatée : pas de route de déconnexion côté service ; limite de débit propre à chaque instance ; base de recette partagée (REC-04 et écritures à rejouer sur une base rejouée). Corrigées au 04/12 : routes F2 à F5 livrées et branchées (données de démo supprimées), pages admin refusées en 401 ou 403, santé de PULSE sans lecture des tables du simulateur, limitation des tentatives de connexion. Retour d'expérience et avis : à écrire par l'équipe (L7).
 
 ---
 
