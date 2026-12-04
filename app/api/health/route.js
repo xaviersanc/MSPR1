@@ -1,20 +1,17 @@
 import { getDb } from '@/lib/supabase';
+import { checkHealth } from '@/lib/health.js';
 
 export const dynamic = 'force-dynamic';
 
-// GET /api/health : vérifie le déploiement, la connexion Supabase et la présence des données de démo.
-// Réponse volontairement minimale : aucun détail technique ni secret.
+// GET /api/health : vérifie le déploiement, la connexion Supabase et la présence des données
+// de démo, sans lire aucune table du simulateur d'authentification (ANO-03, voir lib/health.js).
 export async function GET() {
+  let db;
   try {
-    const db = getDb();
-    const settings = await db.from('app_settings').select('key').limit(1);
-    if (settings.error) throw settings.error;
-    // Base joignable mais seed jamais lancé : la connexion de démo serait impossible.
-    const { count, error } = await db.from('users').select('user_id', { count: 'exact', head: true });
-    if (error) throw error;
-    if (!count) return Response.json({ status: 'degraded', database: 'up', data: 'empty' }, { status: 503 });
-    return Response.json({ status: 'ok', database: 'up', data: 'seeded' });
+    db = getDb();
   } catch {
     return Response.json({ status: 'degraded', database: 'down' }, { status: 503 });
   }
+  const { status, body } = await checkHealth(db);
+  return Response.json(body, { status });
 }

@@ -93,7 +93,8 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 
 ## Limites connues
 
-- **Espace admin fermé dans l'interface (KAN-7)** : les pages `app/admin` sont rendues côté serveur et ne reçoivent pas le jeton, qui reste dans le `sessionStorage` du navigateur. `lib/admin/identity.js` renvoie donc `null` et l'espace répond « session expirée », même pour Léa : fermé par défaut, jamais ouvert par défaut. L'API admin, elle, fonctionne. Deux corrections possibles, à choisir avec M1 et M3 : cookie `httpOnly` posé à la connexion, ou pages admin rendues côté client qui appellent `/api/admin/*` avec le jeton.
+- **Espace admin (KAN-7), corrigé le 04/12 et vérifié dans un navigateur** : l'identité des pages `app/admin` (rendues côté serveur) vient du cookie de session `httpOnly`, lu avec `cookies()` (asynchrone en Next 15) dans `lib/admin/identity.js`, validé par `authClient.me` ; toute anomalie (jeton absent, expiré, falsifié, compte désactivé, service indisponible) donne `null` : l'espace reste fermé par défaut (PR #25). Les pages refusées répondent 401 ou 403 (PR #37, en relecture).
+- **Déconnexion et cookie** : `SameSite=Lax` protège les POST intersites ; un jeton volé reste valide jusqu'à son expiration (3600 s), faute de route de déconnexion côté service.
 - **F2 à F5 simulés dans le navigateur** : en attendant les routes de M2, `mobile/src/api/demoBackend.js` simule préférences, objectifs, défis et progression avec les mêmes formats (bandeau « données simulées » affiché). Les données ne sont pas persistées et les règles ne sont pas contrôlées côté serveur. Brancher les vraies routes ne change pas les écrans.
 - Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
 - Pas de limitation de débit sur `/login` (force brute) ni de purge des sessions expirées : à traiter en V2.

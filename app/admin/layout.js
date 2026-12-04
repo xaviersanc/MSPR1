@@ -1,6 +1,6 @@
+import { forbidden, unauthorized } from 'next/navigation';
 import { getCurrentIdentity } from '@/lib/admin/identity';
 import { checkAdmin } from '@/lib/domain/admin-challenges.mjs';
-import AdminRefusal from './AdminRefusal';
 import styles from './admin.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +11,13 @@ export const metadata = { title: 'Administration PULSE' };
 export default async function AdminLayout({ children }) {
   const identity = await getCurrentIdentity();
   const denied = checkAdmin(identity);
-  if (denied) return <AdminRefusal status={denied.status} />;
+  // Refus avec le vrai statut HTTP : 401 (pas de session valide) ou 403 (rôle insuffisant,
+  // compte désactivé). Les pages app/unauthorized.js et app/forbidden.js affichent le texte ;
+  // aucun contenu admin n'est rendu.
+  if (denied) {
+    if (denied.status === 401) unauthorized();
+    forbidden();
+  }
 
   return (
     <div className={styles.shell}>
