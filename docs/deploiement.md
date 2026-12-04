@@ -185,12 +185,11 @@ Commande : `npm run auth:503 -- on` (indisponible), `-- off` (normal), `-- statu
 
 ## 5. Base de recette (campagne 2)
 
-REC-04 coupe le service d'auth pour **tous** ceux qui utilisent la même base, production comprise. Deux options :
+REC-04 coupe le service d'auth pour **tous** ceux qui utilisent la même base, production comprise. Décision d'équipe : pas de second projet Supabase, la recette se joue sur la base commune.
 
-- **Recommandé : un second projet Supabase « recette »** (gratuit). Appliquer `db/schema.sql` puis `npm run db:seed` avec un `.env.local` qui pointe dessus, et lancer l'application en local (`npm run dev`) ou sur un déploiement *preview* dont les variables `SUPABASE_URL` et `SUPABASE_SECRET_KEY` visent ce projet. `npm run auth:503` n'agit alors que sur la recette.
-- **Même base que la production** : prévenir l'équipe, jouer REC-04 en dernier, puis exécuter `npm run auth:503 -- off` et vérifier avec `-- status`. Ne jamais laisser le 503 actif.
+- **Base commune** : prévenir l'équipe, jouer REC-04 en dernier, puis exécuter `npm run auth:503 -- off` et vérifier avec `-- status`. Ne jamais laisser le 503 actif.
 
-Avant la campagne : rejouer `db/reset.sql`, `db/schema.sql`, `npm run db:seed`, puis `db/verify.sql` (REC-07, 08, 13 modifient les données). Contrôle rapide : `GET /api/health` renvoie `seeded`.
+Avant la campagne (REC-06, 07, 08, 13 modifient les données) : `npm run db:reset-data -- --yes` supprime les lignes absentes du seed et toutes les sessions, rejoue le seed et remet l'interrupteur 503 sur « disponible », sans toucher au schéma. Comme la base est commune, prévenir l'équipe avant (les données ajoutées pendant les essais disparaissent) ; le script affiche l'hôte visé et exige `--yes`. Ensuite `db/verify.sql`. Pour repartir aussi du schéma : `db/reset.sql`, `db/schema.sql`, `npm run db:seed`. Contrôle rapide : `GET /api/health` renvoie `seeded`.
 
 ## 6. Points d'attention
 
