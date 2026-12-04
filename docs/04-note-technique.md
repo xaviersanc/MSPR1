@@ -24,7 +24,7 @@ Navigateur ──► écrans PULSE (app/(pulse), app/admin)
 
 ```
 app/api/v1/auth/{login,me}     Simulateur HAC-API-001 (routes HTTP minces)
-app/api/session                Connexion et identité côté PULSE (passe par le client auth)
+app/api/session                Connexion et identité côté PULSE (passe par le client auth) ; POST pose le cookie de session, DELETE l'efface
 app/api/admin/challenges       API d'administration des défis (F6), réservée à FUNCTIONAL_ADMIN
 app/api/admin/ping             Route modèle réservée à FUNCTIONAL_ADMIN (REC-12)
 app/api/health                 Santé du déploiement et de la base
@@ -42,7 +42,8 @@ lib/supabase.js                Client Supabase serveur (clé secrète, `server-o
 services/api/                  Seul point d'appel du backend pour les écrans ; demoBackend simule F2 à F5
 components/pulse/              Session (SessionProvider), mise en page, composants d'interface
 db/, scripts/                  Schéma SQL, données de démo, seed, interrupteur 503, recette du service d'auth
-tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, règles et routes admin)
+mobile/                        Application React Native (Expo) de l'espace utilisateur F1 à F5 (M3), hors périmètre : le sujet précise qu'« aucune application mobile native n'est attendue »
+tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, cookie de session, identité admin, règles et routes admin)
 ```
 
 ## Composants métier principaux
@@ -51,10 +52,10 @@ tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, règles
 |---|---|---|
 | Service d'authentification | `auth/service/` | `login` et `me` conformes à HAC-API-001 ; mots de passe bcrypt, jetons opaques, sessions en base |
 | Client d'authentification | `auth/authClient.js` | Appelle le service, **contrôle chaque réponse** avant usage, transforme toute réponse anormale en 503 |
-| Gardes d'accès | `lib/guards.js` | Lit le jeton `Bearer`, demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
+| Gardes d'accès | `lib/guards.js` | Lit le jeton dans l'en-tête `Bearer` (outils, recette) ou, à défaut, dans le cookie de session (navigateur, application mobile), demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
 | Règles des défis | `lib/domain/challenge-rules.mjs` | Champs obligatoires, listes fermées (catégorie, unité, statut), dates, cible > 0 ; un défi CLOSED n'est plus modifiable |
 | Administration des défis (F6) | `lib/domain/admin-challenges.mjs`, `lib/admin/` | Lister, créer, modifier ; contrôle du rôle refait dans le service (défense en profondeur) ; réponses sans participant ni progression individuelle |
-| Accès aux données des écrans | `services/api/index.js` | Session (jeton en `sessionStorage`), appels au backend ; F2 à F5 passent pour l'instant par `demoBackend` (voir Limites) |
+| Accès aux données des écrans | `services/api/index.js` | Session (cookie `httpOnly`, le jeton n'est plus lisible par le JavaScript), appels au backend ; F2 à F5 passent pour l'instant par `demoBackend` (voir Limites) |
 | Session côté écran | `components/pulse/SessionProvider.js` | Redemande l'identité au serveur à chaque page ; renvoie vers la connexion si la session est absente ou expirée |
 
 Les règles métier sont écrites **sans dépendance à Next.js ni à Supabase** : le stockage est injecté (`repository`). Les tests les vérifient avec un stockage en mémoire et un client d'authentification simulé.
@@ -79,7 +80,8 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 - Le client contrôle chaque réponse avant usage (forme, rôle, statut, `tokenType`, code d'erreur attendu pour le statut). Réponse invalide, inattendue, timeout (5 s) ou erreur réseau = **503 `AUTH_SERVICE_UNAVAILABLE`**, jamais un 500 ni un crash (HAC-TECH-001 §4.5). Le texte d'erreur du service n'est pas relayé.
 - **503 reproductible (REC-04)** : `npm run auth:503 -- on` (puis `off`) bascule `app_settings.auth_service_unavailable`, sans redéploiement. Équivalent SQL dans `docs/deploiement.md`.
 - 401 identique pour « email inconnu » et « mauvais mot de passe » (hachage factice comparé dans les deux cas) ; 403 seulement si email et mot de passe sont corrects.
-- Côté écran, le jeton n'est jamais lu : il est rangé tel quel dans `sessionStorage` et renvoyé en `Bearer`. L'identité affichée vient toujours de `GET /api/session`, jamais d'une donnée locale.
+- **Session par cookie `httpOnly`** (décision d'équipe après l'audit du 27/11) : `POST /api/session` appelle `login` et pose le cookie `pulse_session` (`HttpOnly`, `SameSite=Lax`, `Secure` en production) ; le jeton ne figure plus dans le corps de la réponse ni dans le navigateur. `DELETE /api/session` l'efface. Les gardes lisent l'en-tête `Bearer` s'il est présent (et le refusent s'il est mal formé, sans se rabattre sur le cookie), sinon le cookie. L'identité affichée vient toujours de `GET /api/session`, jamais d'une donnée locale.
+- **Pages admin** : rendues côté serveur, elles lisent le cookie avec `cookies()` (asynchrone en Next 15) dans `lib/admin/identity.js`, valident le jeton par `authClient.me` et refont le contrôle de rôle (`checkAdmin`). Toute anomalie (jeton absent, expiré, falsifié, compte désactivé, service indisponible) donne `null` : l'espace reste fermé par défaut.
 - `scripts/recette-auth.mjs` vérifie le contrat en boîte noire : il doit passer contre tout service conforme, y compris le vrai.
 
 ## Choix de sécurité et contrôles
@@ -92,7 +94,8 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 
 ## Limites connues
 
-- **Espace admin fermé dans l'interface (KAN-7)** : les pages `app/admin` sont rendues côté serveur et ne reçoivent pas le jeton, qui reste dans le `sessionStorage` du navigateur. `lib/admin/identity.js` renvoie donc `null` et l'espace répond « session expirée », même pour Léa : fermé par défaut, jamais ouvert par défaut. L'API admin, elle, fonctionne. Deux corrections possibles, à choisir avec M1 et M3 : cookie `httpOnly` posé à la connexion, ou pages admin rendues côté client qui appellent `/api/admin/*` avec le jeton.
+- **Espace admin (KAN-7), corrigé le 04/12** : l'identité des pages `app/admin` vient maintenant du cookie de session (PR #25, commit `1b30ee7`, 8 tests). Reste à rejouer dans un navigateur avant de déclarer l'anomalie vérifiée (L6, ANO-01). Les pages de refus (« Accès réservé », « Connexion nécessaire ») répondent en HTTP 200 : le contenu admin n'est pas rendu, mais un vrai 401 ou 403 de page serait plus net (V2).
+- **Déconnexion et cookie** : `SameSite=Lax` protège les POST intersites ; un jeton volé reste valide jusqu'à son expiration (3600 s), faute de route de déconnexion côté service.
 - **F2 à F5 simulés dans le navigateur** : en attendant les routes de M2, `services/api/demoBackend.js` simule préférences, objectifs, défis et progression avec les mêmes formats. Les données ne sont pas persistées et les règles ne sont pas contrôlées côté serveur. Brancher les vraies routes ne change pas les écrans.
 - Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
 - Pas de limitation de débit sur `/login` (force brute) ni de purge des sessions expirées : à traiter en V2.
