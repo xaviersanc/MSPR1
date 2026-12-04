@@ -12,7 +12,7 @@
 | 3 | Architecture et intégration auth | 3 min | M1 | Code PULSE / code du simulateur, client auth unique, `AUTH_SERVICE_URL`, contrôle des réponses, mécanisme du 503 | L5 |
 | 4 | Démonstration | 8 min | M3 (pilote), M2 et M4 commentent | Déroulé du §2 | L4 |
 | 5 | Sécurité et confidentialité | 2 min | M1 | Droits côté serveur, aucune fuite (réponses, écrans, journaux), séparation données individuelles / admin | L5, L6 §6 |
-| 6 | Recette | 1 min 30 | M4 | REC-01 à 13 et scénarios complémentaires : résultats des deux campagnes (27/11 et 04/12), anomalies critiques corrigées, écarts restants, ce qui reste simulé | L6 |
+| 6 | Recette | 1 min 30 | M4 | REC-01 à 13 et scénarios complémentaires : résultats des deux campagnes (27/11 et 04/12), anomalies critiques corrigées, écarts restants, ce qui reste à rejouer | L6 |
 | 7 | Bilan et recommandations V2 | 1 min 30 | M2 | Limites, dette technique, sujets V2 (architecture, persistance, API, frontend) | L7 |
 
 Chacun cite en une phrase sa propre contribution pendant sa partie. Diapositive de secours : l'URL de l'appli, les comptes de démo et la commande de lancement local.
