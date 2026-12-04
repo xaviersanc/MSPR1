@@ -12,6 +12,8 @@ setDemoStorage(AsyncStorage);
 export const api = createApi({
   baseUrl: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000',
   dataSource: process.env.EXPO_PUBLIC_DATA_SOURCE ?? 'demo',
+  // Fonctions déjà livrées par M2, branchées sur le serveur (ex. « preferences,goals »).
+  liveFeatures: (process.env.EXPO_PUBLIC_LIVE_FEATURES ?? '').split(',').map((s) => s.trim()).filter(Boolean),
 });
 
 export const { session, preferences, goals, challenges, progress, usingDemoData } = api;

@@ -12,7 +12,7 @@ const id = (value) => encodeURIComponent(value);
 export const ROUTES = {
   session: '/api/session', //                     POST (connexion) · GET (identité) · DELETE (déconnexion)
 
-  preferences: '/api/preferences', //             GET → préférences | PUT { themePrioritaire, frequenceRappel, momentPrefere, notifications, participationDefis }
+  preferences: '/api/preferences', //             GET → préférences | PATCH (partiel, route de M2) { themePrioritaire, frequenceRappel, momentPrefere, notifications, participationDefis }
 
   goals: '/api/goals', //                         GET → liste | POST { label, category, targetValue, unit } → 201
   goal: (goalId) => `/api/goals/${id(goalId)}`, // PATCH { label, category, targetValue, unit }

@@ -49,7 +49,7 @@ const UNAVAILABLE = 'Indisponible pour le moment';
 
 function Kpi({ tone, title, value, link, href }) {
   return (
-    <LinkCard tone={tone} onPress={() => router.navigate(href)} accessibilityLabel={`${title} : ${value}. ${link}`}>
+    <LinkCard tone={tone} onPress={() => router.navigate(href)}>
       <H3>{title}</H3>
       <P bold style={{ fontSize: 22, color: tones[tone].text }}>{value}</P>
       <P size="sm" bold style={{ color: tones[tone].text }}>{link}</P>
@@ -91,7 +91,7 @@ function Content({ data }) {
         <Card key="goals">
           <Row between>
             <H2>Mes objectifs en cours</H2>
-            <TextLink label="Tout voir" accessibilityLabel="Voir tous mes objectifs" onPress={() => router.navigate('/espace/objectifs')} />
+            <TextLink label="Tout voir" accessibilityLabel="Tout voir : mes objectifs" onPress={() => router.navigate('/espace/objectifs')} />
           </Row>
           {!goalsList && <P size="sm" muted>Vos objectifs ne peuvent pas être affichés pour le moment.</P>}
           {goalsList && activeGoals.length === 0 && (
