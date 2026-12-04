@@ -3,16 +3,14 @@
 //
 // - Connexion et session : vraies routes de M1 (`POST /api/session`, `GET /api/session`), qui
 //   passent elles-mêmes par le client du service d'authentification (HAC-API-001).
-// - Préférences, objectifs, défis, progression : les API de M2 ne sont pas encore livrées.
-//   En attendant, `demoBackend` les simule dans le navigateur avec les mêmes formats
-//   (`{ code, message }` en erreur, JSON camelCase). Quand M2 livre, on remplace l'appel au
-//   faux backend par un `request(...)` vers la vraie route : les écrans ne changent pas.
+// - Préférences, objectifs, défis, progression : vraies routes de M2 (`/api/preferences`,
+//   `/api/goals`, `/api/challenges`, `/api/progress`), mêmes formats que l'ancien faux backend
+//   (`{ code, message }` en erreur, JSON camelCase) : les écrans n'ont pas changé.
 //
 // Sécurité :
 // - le jeton est dans un cookie httpOnly : ce code ne le lit ni ne le stocke jamais ;
 // - l'identité vient toujours du serveur (GET /api/session), jamais d'une donnée locale ;
 // - aucun message technique n'est affiché : chaque erreur porte un `code` que l'écran traduit.
-import * as demoBackend from './demoBackend';
 import { ApiError } from './errors';
 
 export { ApiError };
@@ -91,13 +89,6 @@ export const session = {
 };
 
 // ------------------------------------------------------------------ données métier
-// Chaque fonction redemande l'identité au serveur : c'est le serveur (ici M1) qui dit qui
-// est connecté. Le faux backend range ensuite les données sous cet identifiant.
-async function asCurrentUser(fn) {
-  const identity = await session.current();
-  return fn(identity.userId);
-}
-
 // Préférences (F2) : vraie route de M2. L'identité vient du cookie de session côté serveur,
 // aucun identifiant n'est envoyé.
 export const preferences = {
@@ -105,25 +96,30 @@ export const preferences = {
   update: (changes) => request('/api/preferences', { method: 'PATCH', body: changes }),
 };
 
+// Objectifs, défis et progression (F3 à F5) : vraies routes de M2. L'identité vient du cookie
+// de session côté serveur ; seul l'identifiant de l'objectif ou du défi est envoyé.
+const goalPath = (goalId) => `/api/goals/${encodeURIComponent(goalId)}`;
+const challengePath = (challengeId) => `/api/challenges/${encodeURIComponent(challengeId)}`;
+
 export const goals = {
-  list: () => asCurrentUser((uid) => demoBackend.listGoals(uid)),
-  create: (goal) => asCurrentUser((uid) => demoBackend.createGoal(uid, goal)),
-  update: (goalId, changes) => asCurrentUser((uid) => demoBackend.updateGoal(uid, goalId, changes)),
-  updateProgress: (goalId, currentValue) => asCurrentUser((uid) => demoBackend.updateGoalProgress(uid, goalId, currentValue)),
-  suspend: (goalId) => asCurrentUser((uid) => demoBackend.changeGoalStatus(uid, goalId, 'SUSPENDED')),
-  close: (goalId) => asCurrentUser((uid) => demoBackend.changeGoalStatus(uid, goalId, 'CLOSED')),
+  list: () => request('/api/goals'),
+  create: (goal) => request('/api/goals', { method: 'POST', body: goal }),
+  update: (goalId, changes) => request(goalPath(goalId), { method: 'PATCH', body: changes }),
+  updateProgress: (goalId, currentValue) => request(`${goalPath(goalId)}/progress`, { method: 'PATCH', body: { currentValue } }),
+  suspend: (goalId) => request(`${goalPath(goalId)}/status`, { method: 'PATCH', body: { status: 'SUSPENDED' } }),
+  close: (goalId) => request(`${goalPath(goalId)}/status`, { method: 'PATCH', body: { status: 'CLOSED' } }),
 };
 
 export const challenges = {
   // Liste des défis, chacun avec la participation la plus récente de la personne connectée.
-  list: () => asCurrentUser((uid) => demoBackend.listChallenges(uid)),
-  join: (challengeId) => asCurrentUser((uid) => demoBackend.joinChallenge(uid, challengeId)),
-  leave: (challengeId) => asCurrentUser((uid) => demoBackend.leaveChallenge(uid, challengeId)),
+  list: () => request('/api/challenges'),
+  join: (challengeId) => request(`${challengePath(challengeId)}/join`, { method: 'POST' }),
+  leave: (challengeId) => request(`${challengePath(challengeId)}/leave`, { method: 'POST' }),
 };
 
 export const progress = {
-  summary: () => asCurrentUser((uid) => demoBackend.progressSummary(uid)),
+  summary: () => request('/api/progress'),
 };
 
-// Indique à l'interface que les données métier sont simulées (bandeau d'information).
-export const USING_DEMO_DATA = true;
+// Toutes les données métier viennent désormais du serveur (plus de bandeau « données simulées »).
+export const USING_DEMO_DATA = false;
