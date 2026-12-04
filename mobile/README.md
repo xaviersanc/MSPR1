@@ -34,8 +34,6 @@ npm start                       # QR code à scanner avec Expo Go (Android / iOS
 | Variable | Rôle | Valeur locale |
 | --- | --- | --- |
 | `EXPO_PUBLIC_API_URL` | URL du serveur PULSE (Next.js) | `http://localhost:3000` ; téléphone : `http://<IP du PC>:3000` ; émulateur Android : `http://10.0.2.2:3000` |
-| `EXPO_PUBLIC_DATA_SOURCE` | `demo` (données simulées sur l'appareil) ou `api` (vraies routes F2 à F5) | `demo` tant que les routes de M2 ne sont pas livrées |
-| `EXPO_PUBLIC_LIVE_FEATURES` | Fonctions déjà livrées par M2, branchées sur le serveur même en mode `demo` (`preferences,goals,challenges,progress`) | `preferences` par défaut (route F2 de M2 fusionnée) |
 
 Les variables `EXPO_PUBLIC_*` sont incluses dans l'app : **jamais de secret**.
 
@@ -77,19 +75,16 @@ src/
 │  └─ espace/            Onglets de l'espace USER : accueil, objectifs, défis, progression, préférences
 ├─ api/
 │  ├─ client.js          SEUL point d'appel réseau (fetch, codes d'erreur, cookie)
-│  ├─ routes.js          Contrat des routes (session M1 + proposition F2 à F5 pour M2)
-│  ├─ demoBackend.js     Faux backend temporaire (mêmes règles et codes que le serveur attendu)
-│  └─ demoData.js        Données de démo d'Alex (HAC-DATA-001)
+│  ├─ errors.js          Erreur typée (statut HTTP + code, jamais le message du serveur)
+│  └─ routes.js          Routes utilisées : session (M1), F2 à F5 (M2, PR #24 et #40)
 ├─ components/           Composants visuels accessibles (boutons, champs, alertes, badges…)
 ├─ lib/                  Libellés français, formats, validation, tableau de bord
 ├─ session/              Contexte de session, chargement des données, règles de fin de session
 └─ theme.js              Charte graphique (reprise de la maquette validée)
 ```
 
-## Brancher les routes de M2
+## Données
 
-1. Valider avec M2 le contrat de `src/api/routes.js` (noms, JSON, codes d'erreur).
-2. Route par route : ajouter la fonction livrée à `EXPO_PUBLIC_LIVE_FEATURES` (ex. `preferences`),
-   en local et dans les variables Vercel ; quand tout est livré, `EXPO_PUBLIC_DATA_SOURCE=api`.
-3. Une fois validé, supprimer `src/api/demoBackend.js`, `src/api/demoData.js` et le mode `demo`
-   de `client.js` (et le bandeau « Version de développement »).
+Toutes les données viennent du serveur (routes de M2 sur Supabase) : préférences (F2), objectifs (F3),
+défis (F4) et progression (F5). L'app ne garde aucune donnée métier en local. Le faux backend
+temporaire (`demoBackend`) a été supprimé le 04/12 une fois les routes de M2 livrées (#40).

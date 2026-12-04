@@ -111,7 +111,7 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [x] Tous les appels au backend passent par un seul module (`mobile/src/api`, ex-`services/api`)
 - [x] Ton sobre et rassurant, sans formulation culpabilisante ni médicale
 - [x] Accessibilité : contrastes, labels, navigation clavier ; test sur mobile (375 px) : voir `docs/accessibilite.md`
-- [ ] Brancher F3, F4, F5 sur les routes de M2 au fil des livraisons, puis retirer `demoBackend`
+- [x] Brancher F3, F4, F5 sur les routes de M2 (#40), puis retirer `demoBackend` *(fait le 04/12 : faux backend, données de démo et bandeau supprimés)*
 
 ---
 

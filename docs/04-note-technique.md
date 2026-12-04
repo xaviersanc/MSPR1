@@ -39,7 +39,7 @@ lib/admin/                     Branchement du domaine admin : routes, dépôt Su
 lib/http.js, lib/errors.js     Format d'erreur {code, message}, 500 générique sans détail
 lib/logger.js                  Journal à liste blanche (jamais de mot de passe ni de jeton)
 lib/supabase.js                Client Supabase serveur (clé secrète, `server-only`)
-mobile/src/api/                Seul point d'appel du backend pour les écrans ; demoBackend simule les fonctions F2 à F5 pas encore livrées
+mobile/src/api/                Seul point d'appel du backend pour les écrans (routes F2 à F5 de M2)
 mobile/src/session, components Session (SessionProvider), mise en page, composants d'interface accessibles
 db/, scripts/                  Schéma SQL, données de démo, seed, interrupteur 503, recette du service d'auth
 mobile/                        Application React Native (Expo) de l'espace utilisateur F1 à F5 (M3), hors périmètre : le sujet précise qu'« aucune application mobile native n'est attendue »
@@ -55,7 +55,7 @@ tests/, lib/**/*.test.mjs      Tests node:test (service, client, gardes, cookie 
 | Gardes d'accès | `lib/guards.js` | Lit le jeton dans l'en-tête `Bearer` (outils, recette) ou, à défaut, dans le cookie de session (navigateur, application mobile), demande l'identité au service (`me`), vérifie le rôle avant tout accès aux données |
 | Règles des défis | `lib/domain/challenge-rules.mjs` | Champs obligatoires, listes fermées (catégorie, unité, statut), dates, cible > 0 ; un défi CLOSED n'est plus modifiable |
 | Administration des défis (F6) | `lib/domain/admin-challenges.mjs`, `lib/admin/` | Lister, créer, modifier ; contrôle du rôle refait dans le service (défense en profondeur) ; réponses sans participant ni progression individuelle |
-| Accès aux données des écrans | `mobile/src/api/client.js` | Session par cookie httpOnly (`credentials: include`), appels au backend ; branchement route par route (`EXPO_PUBLIC_LIVE_FEATURES`), les fonctions F2 à F5 pas encore livrées passent par `demoBackend` (voir Limites) |
+| Accès aux données des écrans | `mobile/src/api/client.js` | Session par cookie httpOnly (`credentials: include`), appels aux routes F2 à F5 de M2 ; l'identité n'est jamais envoyée, le serveur la lit dans le cookie |
 | Session côté écran | `mobile/src/session/SessionProvider.js` | Redemande l'identité au serveur à chaque page ; renvoie vers la connexion si la session est absente ou expirée |
 
 Les règles métier sont écrites **sans dépendance à Next.js ni à Supabase** : le stockage est injecté (`repository`). Les tests les vérifient avec un stockage en mémoire et un client d'authentification simulé.
@@ -95,7 +95,6 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 
 - **Espace admin (KAN-7), corrigé le 04/12 et vérifié dans un navigateur** : l'identité des pages `app/admin` (rendues côté serveur) vient du cookie de session `httpOnly`, lu avec `cookies()` (asynchrone en Next 15) dans `lib/admin/identity.js`, validé par `authClient.me` ; toute anomalie (jeton absent, expiré, falsifié, compte désactivé, service indisponible) donne `null` : l'espace reste fermé par défaut (PR #25). Les pages refusées répondent 401 ou 403 (PR #37, en relecture).
 - **Déconnexion et cookie** : `SameSite=Lax` protège les POST intersites ; un jeton volé reste valide jusqu'à son expiration (3600 s), faute de route de déconnexion côté service.
-- **F2 à F5 simulés dans le navigateur** : en attendant les routes de M2, `mobile/src/api/demoBackend.js` simule préférences, objectifs, défis et progression avec les mêmes formats (bandeau « données simulées » affiché). Les données ne sont pas persistées et les règles ne sont pas contrôlées côté serveur. Brancher les vraies routes ne change pas les écrans.
 - Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
 - Pas de limitation de débit sur `/login` (force brute) ni de purge des sessions expirées : à traiter en V2.
 - Pas de route de déconnexion dans HAC-API-001 : PULSE oublie le jeton, la session reste valide en base jusqu'à son expiration.
