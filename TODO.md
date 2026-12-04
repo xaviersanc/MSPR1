@@ -34,9 +34,9 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [x] Créer le projet Next.js à la racine, mettre à jour `package.json` racine
 - [x] Supprimer le squelette obsolète `simulator/` et `pulse/` (plus référencé par le `package.json` racine)
 - [x] Créer le projet Supabase, relever URL et clé secrète
-- [ ] Créer le projet Vercel relié au dépôt GitHub, déploiement automatique de `main` + previews de PR
-- [ ] Variables d'environnement (Vercel + `.env.local`) et mise à jour de `.env.example` : `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `AUTH_SERVICE_URL`
-- [ ] Brancher `develop`, protéger `main` (PR obligatoire)
+- [x] Créer le projet Vercel relié au dépôt GitHub, déploiement automatique de `main` + previews de PR
+- [x] Variables d'environnement (Vercel + `.env.local`) et mise à jour de `.env.example` : `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `AUTH_SERVICE_URL`
+- [x] Brancher `develop`, protéger `main` (PR obligatoire)
 
 ### Base de données
 - [x] Script SQL versionné `db/schema.sql` : users, sessions, preferences, goals, challenges, participations, metrics, contents, app_settings

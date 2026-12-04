@@ -16,6 +16,7 @@
     "auth:503": "node --env-file=.env.local scripts/toggle-503.mjs"
   },
   "dependencies": {
+    "@supabase/server": "^1.9.2",
     "@supabase/supabase-js": "^2.45.0",
     "bcryptjs": "^2.4.3",
     "next": "^15.0.0",
