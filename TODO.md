@@ -114,9 +114,9 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 ## M4 – Admin, recette et documents (Alexandre)
 
 ### F6 – Administration (US-ADM-01 à 03)
-- [ ] Routes admin défis, réservées à `FUNCTIONAL_ADMIN` (contrôle serveur via `requireRole` de M1). *Fait : `/api/admin/challenges` (liste, création, détail, modification), rôle contrôlé côté serveur dans `lib/domain/admin-challenges.mjs`. Reste : brancher l'identité de M1 dans `lib/admin/identity.js` (renvoie `null` pour l'instant : admin fermé, 401).*
+- [x] Routes admin défis, réservées à `FUNCTIONAL_ADMIN` (contrôle serveur via `requireRole` de M1). *Fait : `/api/admin/challenges` (liste, création, détail, modification), rôle contrôlé côté serveur dans `lib/domain/admin-challenges.mjs`. Identité des pages branchée sur le cookie de session (`lib/admin/identity.js`, KAN-7) ; fermé par défaut, 8 tests.*
 - [x] Lister, créer, modifier un défi : titre, catégorie, description, période, cible, unité, statut cohérent obligatoires (`lib/domain`, tests `node:test`, un défi CLOSED n'est plus modifiable ; à valider sur Supabase réel avec REC-13)
-- [ ] Écrans admin (Léa Bernard : adm-10001) et refus propre pour un USER. *Fait : écrans `app/admin` (liste, création, détail). Reste : refus USER à vérifier une fois l'auth branchée.*
+- [ ] Écrans admin (Léa Bernard : adm-10001) et refus propre pour un USER. *Fait : écrans `app/admin` (liste, création, détail). Auth branchée (cookie) ; reste la passe navigateur : refus USER et écrans de Léa (recette 2).*
 - [ ] *(SHOULD, itération 3 si capacité)* Contenus ARTICLE/FICHE/CONSEIL, statuts DRAFT/PUBLISHED, un DRAFT n'est pas publié
 - [x] Pas d'accès admin générique aux données personnelles (l'admin ne lit que la table des défis)
 - [ ] Livrer REC-11 et 13 (dès que l'auth de M1 est dans `dev`)
