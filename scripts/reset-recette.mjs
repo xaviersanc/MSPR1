@@ -1,7 +1,7 @@
 // Remet les DONNÉES de la base dans l'état du seed (HAC-DATA-001), sans toucher au schéma.
 // Usage : npm run db:reset-data -- --yes
-// À lancer juste avant la campagne de recette (REC-06, 07, 08, 13 écrivent en base) et seulement
-// sur la base de RECETTE. Destructif : supprime les lignes absentes du seed (créées pendant les
+// À lancer juste avant la campagne de recette (REC-06, 07, 08, 13 écrivent en base) en
+// prévenant l'équipe (la base de recette est la base commune). Destructif : supprime les lignes absentes du seed (créées pendant les
 // essais), toutes les sessions, puis rejoue le seed (restaure les lignes modifiées) et remet
 // l'interrupteur 503 sur « disponible ». Le schéma (db/schema.sql) n'est pas modifié.
 import { readFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ if (!url || !key) {
 }
 const host = new URL(url).host;
 if (!process.argv.includes('--yes')) {
-  console.error(`Base visée : ${host}\nCommande destructive. Relancer avec --yes si c'est bien la base de RECETTE :\n  npm run db:reset-data -- --yes`);
+  console.error(`Base visée : ${host}\nCommande destructive. Relancer avec --yes après avoir prévenu l'équipe :\n  npm run db:reset-data -- --yes`);
   process.exit(1);
 }
 
