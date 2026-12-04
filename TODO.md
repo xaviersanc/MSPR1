@@ -97,17 +97,18 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 
 *Peut démarrer dès l'init de M1 (layout, thème, composants). Ouvrir à la main `07_HAC-UX-001` (PDF image) pour les maquettes.*
 
-- [ ] Layout responsive, navigation, composants communs (boutons, formulaires, messages)
-- [ ] Écran de connexion : messages **distincts** pour 401 (identifiants), 403 (compte désactivé), 503 (service indisponible)
-- [ ] Contexte utilisateur et rôle, déconnexion, session expirée
-- [ ] Écran préférences (F2) avec validation et confirmation visible
-- [ ] Écrans objectifs (F3) : liste, création, modification, suspension, clôture, progression
-- [ ] Écrans défis (F4) : liste, détail, rejoindre, quitter, messages de refus clairs (doublon, CLOSED, UPCOMING)
-- [ ] Écran progression (F5) avec états vides utiles
-- [ ] Garde de routes par rôle (en complément du contrôle serveur, pas à sa place)
-- [ ] Tous les appels au backend passent par un seul module `services/api`
-- [ ] Ton sobre et rassurant, sans formulation culpabilisante ni médicale
-- [ ] Accessibilité : contrastes, labels, navigation clavier ; test sur mobile
+- [x] Layout responsive, navigation, composants communs (boutons, formulaires, messages)
+- [x] Écran de connexion : messages **distincts** pour 401 (identifiants), 403 (compte désactivé), 503 (service indisponible)
+- [x] Contexte utilisateur et rôle, déconnexion, session expirée (cookie httpOnly, « compte désactivé » distinct)
+- [x] Écran préférences (F2) avec validation et confirmation visible *(branché sur la route de M2 dès sa fusion)*
+- [x] Écrans objectifs (F3) : liste, création, modification, suspension, clôture, progression
+- [x] Écrans défis (F4) : liste, détail, rejoindre, quitter, messages de refus clairs (doublon, CLOSED, UPCOMING)
+- [x] Écran progression (F5) avec états vides utiles
+- [x] Garde de routes par rôle (en complément du contrôle serveur, pas à sa place)
+- [x] Tous les appels au backend passent par un seul module (`mobile/src/api`, ex-`services/api`)
+- [x] Ton sobre et rassurant, sans formulation culpabilisante ni médicale
+- [x] Accessibilité : contrastes, labels, navigation clavier ; test sur mobile (375 px) : voir `docs/accessibilite.md`
+- [ ] Brancher F3, F4, F5 sur les routes de M2 au fil des livraisons, puis retirer `demoBackend`
 
 ---
 
