@@ -1,6 +1,6 @@
 # Accessibilité de l'espace utilisateur (M3)
 
-Mesure du 4 décembre 2026, sur l'espace utilisateur servi par Next (`npm run build` puis `npm start`), vraie base Supabase, compte d'Alex (`usr-10027`). F2 à F5 tournent encore sur les données simulées : l'affichage est le même qu'avec les routes de M2.
+Mesure du 4 décembre 2026, sur l'espace utilisateur servi par Next (`npm run build` puis `npm start`), vraie base Supabase, compte d'Alex (`usr-10027`). La mesure date d'avant le branchement des routes de M2 (PR #40, #42) : F2 à F5 tournaient alors sur des données simulées, avec le même affichage. À rejouer sur la version finale avant la soutenance.
 
 ## Méthode
 

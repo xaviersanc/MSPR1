@@ -94,12 +94,12 @@ Les tests utilisent le module `node:test` de Node.js, sans dépendance suppléme
 
 ## Limites connues
 
-- **Espace admin (KAN-7), corrigé le 04/12 et vérifié dans un navigateur** : l'identité des pages `app/admin` (rendues côté serveur) vient du cookie de session `httpOnly`, lu avec `cookies()` (asynchrone en Next 15) dans `lib/admin/identity.js`, validé par `authClient.me` ; toute anomalie (jeton absent, expiré, falsifié, compte désactivé, service indisponible) donne `null` : l'espace reste fermé par défaut (PR #25). Les pages refusées répondent 401 ou 403 (PR #37, en relecture).
+- **Espace admin (KAN-7), corrigé le 04/12 et vérifié dans un navigateur** : l'identité des pages `app/admin` (rendues côté serveur) vient du cookie de session `httpOnly`, lu avec `cookies()` (asynchrone en Next 15) dans `lib/admin/identity.js`, validé par `authClient.me` ; toute anomalie (jeton absent, expiré, falsifié, compte désactivé, service indisponible) donne `null` : l'espace reste fermé par défaut (PR #25). Les pages refusées répondent 401 ou 403 (PR #37, regroupée dans la PR #41).
 - **Déconnexion et cookie** : `SameSite=Lax` protège les POST intersites ; un jeton volé reste valide jusqu'à son expiration (3600 s), faute de route de déconnexion côté service.
 - Contenus admin (ARTICLE, FICHE, CONSEIL, en SHOULD) non réalisés : l'onglet est affiché mais désactivé.
 - Limitation de débit de la connexion **en mémoire** (par instance serverless) : elle freine un essai répété mais n'est pas partagée entre instances ; une limite globale demande un stockage partagé (V2). Elle ne s'applique pas à `/api/v1/auth/login`, dont le contrat HAC-API-001 est inchangé. Les sessions expirées sont purgées à chaque connexion, sans tâche planifiée.
 - CORS pour l'application Expo : en production, seules les origines de `PULSE_APP_ORIGINS` sont autorisées (vide sur Vercel par défaut) ; `localhost:8081` n'est accepté qu'en développement.
-- `GET /api/health` lit `app_settings` et `users` (tables du service d'auth) pour vérifier que la base est joignable et alimentée : écart assumé, c'est un contrôle de déploiement, voir `docs/decisions.md` (ANO-03).
+- `GET /api/health` contrôle la table `challenges` de PULSE (`lib/health.js`) et ne lit plus aucune table du simulateur (ANO-03, corrigé le 04/12, `tests/health.test.js`) ; la décision d'origine, remplacée, reste tracée dans `docs/decisions.md`.
 - Pas de route de déconnexion dans HAC-API-001 : PULSE oublie le jeton, la session reste valide en base jusqu'à son expiration.
 - Le service d'auth est hébergé dans le même déploiement que PULSE (isolé dans `auth/`, appelé par HTTP) : il partage donc la même base et la même disponibilité.
 - Sur les déploiements *preview* Vercel, la protection d'accès de Vercel peut bloquer l'appel du service vers `AUTH_SERVICE_URL` (voir `docs/deploiement.md`).
