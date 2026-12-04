@@ -68,8 +68,8 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 *Démarre après le socle de M1 (schéma + auth). En attendant : préparer les règles de gestion et les cas de test.*
 
 ### F2 – Préférences (US-PREF-01, 02)
-- [ ] Lire et modifier ses préférences. Thème : ACTIVITE, SOMMEIL, HYDRATATION, STRESS, NUTRITION. Fréquence : QUOTIDIEN, HEBDOMADAIRE, AUCUN. Moment : MATIN, MIDI, SOIR. Notifications et participation aux défis : booléens
-- [ ] Toute autre valeur est refusée (400)
+- [x] Lire et modifier ses préférences. Thème : ACTIVITE, SOMMEIL, HYDRATATION, STRESS, NUTRITION. Fréquence : QUOTIDIEN, HEBDOMADAIRE, AUCUN. Moment : MATIN, MIDI, SOIR. Notifications et participation aux défis : booléens. *Fait : `GET/PATCH /api/preferences` (`lib/domain/preferences.mjs`, tests `node:test`). Reste : vérifier REC-06 sur Supabase réel.*
+- [x] Toute autre valeur est refusée (400)
 
 ### F3 – Objectifs (US-GOAL-01 à 04)
 - [ ] Création : libellé, catégorie, **cible > 0**, unité obligatoires, état ACTIVE

@@ -98,9 +98,11 @@ async function asCurrentUser(fn) {
   return fn(identity.userId);
 }
 
+// Préférences (F2) : vraie route de M2. L'identité vient du cookie de session côté serveur,
+// aucun identifiant n'est envoyé.
 export const preferences = {
-  get: () => asCurrentUser((uid) => demoBackend.getPreferences(uid)),
-  update: (changes) => asCurrentUser((uid) => demoBackend.updatePreferences(uid, changes)),
+  get: () => request('/api/preferences'),
+  update: (changes) => request('/api/preferences', { method: 'PATCH', body: changes }),
 };
 
 export const goals = {
