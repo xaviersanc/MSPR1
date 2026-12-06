@@ -1,9 +1,12 @@
 // Espace personnel (KAN-63, KAN-65, KAN-70) : réservé aux sessions valides de rôle USER.
-// Onglets en bas (téléphone comme grand écran), en-tête avec le nom et la déconnexion.
-import { Redirect, Tabs } from 'expo-router';
+// Téléphone et tablette : onglets en bas, en-tête avec le nom et la déconnexion.
+// Ordinateur (>= 1024 px) : navigation latérale repliable (components/Sidebar.js), sans en-tête.
+import { Redirect, Slot, Tabs } from 'expo-router';
 import { Image, Pressable, Text, View } from 'react-native';
 import { Icon } from '../../components/Icon';
 import { HexAvatar } from '../../components/Motifs';
+import { Sidebar } from '../../components/Sidebar';
+import { useLayout } from '../../components/ui';
 import { ErrorScreen } from '../../components/ErrorScreen';
 import { homeFor } from '../../session/routing';
 import { SessionGate } from '../../session/SessionGate';
@@ -55,11 +58,21 @@ function Brand() {
 }
 
 export default function EspaceLayout() {
-  const { status, identity, reason } = useSession();
+  const { status, identity, reason, logout } = useSession();
+  const { isDesktop } = useLayout();
   if (status === 'signedOut') return <Redirect href={reason ? `/connexion?raison=${reason}` : '/connexion'} />;
   if (status !== 'signedIn') return <SessionGate />;
   // L'espace personnel est celui du salarié ; l'admin est orienté vers son propre espace.
   if (identity.role !== 'USER') return <Redirect href={homeFor(identity)} />;
+
+  if (isDesktop) {
+    return (
+      <View style={{ flex: 1, flexDirection: 'row', backgroundColor: colors.page }}>
+        <Sidebar tabs={TABS} identity={identity} onLogout={logout} />
+        <View style={{ flex: 1 }}><Slot /></View>
+      </View>
+    );
+  }
 
   return (
     <Tabs screenOptions={{

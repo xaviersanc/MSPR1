@@ -19,6 +19,8 @@ const SHAPES = {
   drop: [['p', 'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z']],
   minus: [['c', 12, 12, 9], ['p', 'M8 12h8']],
   logout: [['p', 'M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10']],
+  chevronLeft: [['p', 'M15 6l-6 6 6 6']],
+  chevronRight: [['p', 'M9 6l6 6-6 6']],
 };
 
 export function Icon({ name, size = 20, color = 'currentColor' }) {
