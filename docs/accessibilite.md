@@ -35,7 +35,7 @@ Total : **0 violation sur 14 états d'écran** (7 écrans × 2 largeurs).
 
 | Problème relevé par axe | Correction |
 |---|---|
-| Pastille d'initiales (en-tête) : blanc sur `#1FA79E`, contraste 2,96:1 | Fond `#177C75` (`tealStrong`) : contraste supérieur à 4,5:1 |
+| Pastille d'initiales (en-tête) : blanc sur `#1FA79E`, contraste 2,96:1 | Refonte graphique du 06/12 : avatar hexagonal encre `#1E1B16` avec initiales papier `#F6F1E7` (15,3:1) ; couleurs de texte vérifiées par `mobile/src/__tests__/contraste.test.js` (4,5:1 mini, 3:1 pour les traits de champ et le focus) |
 | Interrupteurs des préférences : `aria-checked` posé sur un élément sans rôle | Attribut retiré : l'interrupteur porte déjà son état (`role="switch"`) |
 | Onglets, cartes de l'accueil, liste des défis, lien « Tout voir » : nom lu par le lecteur d'écran différent du texte visible (WCAG 2.5.3) | Le nom accessible reprend le texte affiché |
 

@@ -66,8 +66,8 @@ export default function Preferences() {
         <>
           <Alert message={message} />
           <Grid columns={2}>
-            <Card key="profil" tone="blue">
-              <H2 style={{ color: colors.blueStrong }}>Mon profil</H2>
+            <Card key="profil">
+              <H2>Mon profil</H2>
               <P bold style={{ fontSize: 20 }}>{identity.displayName}</P>
               <DefinitionList items={[
                 ['Thème prioritaire', LABELS.category[data.themePrioritaire]],

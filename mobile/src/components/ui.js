@@ -10,8 +10,9 @@ import {
   TextInput, View, useWindowDimensions,
 } from 'react-native';
 import { BADGE, LABELS, percent } from '../lib/labels';
-import { BREAKPOINTS, CONTAINER, TAP, colors, font, radius, shadow, space, tones } from '../theme';
+import { BREAKPOINTS, CONTAINER, TAP, colors, font, fonts, hardShadow, space, tones } from '../theme';
 import { Icon } from './Icon';
+import { Hex, Ticks } from './Motifs';
 
 // ------------------------------------------------------------------ mise en page
 export function useLayout() {
@@ -57,7 +58,13 @@ export function Row({ children, between = false, style, wrap = true }) {
 
 // ------------------------------------------------------------------ texte
 export function H1({ children, style }) {
-  return <Text accessibilityRole="header" aria-level={1} style={[styles.h1, style]}>{children}</Text>;
+  const { isTablet } = useLayout();
+  return <Text accessibilityRole="header" aria-level={1} style={[styles.h1, isTablet && styles.h1Wide, style]}>{children}</Text>;
+}
+
+// Petit intertitre en capitales espacées, au-dessus d'un titre.
+export function Kicker({ children, style }) {
+  return <Text style={[styles.kicker, style]}>{children}</Text>;
 }
 export function H2({ children, style }) {
   return <Text accessibilityRole="header" aria-level={2} style={[styles.h2, style]}>{children}</Text>;
@@ -73,46 +80,67 @@ export function P({ children, muted = false, size = 'md', bold = false, style })
   );
 }
 
-export function PageHead({ title, subtitle, action }) {
+export function PageHead({ title, subtitle, action, kicker }) {
   return (
     <View style={styles.pageHead}>
       <View style={{ flexShrink: 1, gap: space[1] }}>
+        {kicker ? <Kicker>{kicker}</Kicker> : null}
         <H1>{title}</H1>
-        {subtitle ? <P muted>{subtitle}</P> : null}
+        {subtitle ? <P muted style={styles.lede}>{subtitle}</P> : null}
       </View>
       {action}
     </View>
   );
 }
 
-// ------------------------------------------------------------------ cartes
-export function Card({ tone, children, style, selected = false }) {
+// ------------------------------------------------------------------ fiches
+// Une fiche est un panneau à angles droits, cerné d'un filet. `tone` ajoute un filet de couleur en tête ;
+// `selected` (ou `raised`) la fait ressortir par une ombre décalée sans flou, jamais par un flou ni un arrondi.
+export function Card({ tone, children, style, selected = false, raised = false }) {
   const t = tone ? tones[tone] : null;
   return (
-    <View style={[styles.card, t && { borderLeftWidth: 4, borderLeftColor: t.decor },
-      selected && { borderColor: colors.teal, borderWidth: 2 }, style]}>
+    <View style={[styles.card, t && { borderTopWidth: 3, borderTopColor: t.decor },
+      (selected || raised) && styles.cardRaised, style]}>
       {children}
     </View>
   );
 }
 
-// Carte entièrement cliquable (lien vers un autre écran).
-// Nom accessible = texte visible de la carte (WCAG 2.5.3) ; les icônes sont masquées.
+// Fiche entièrement cliquable (lien vers un autre écran).
+// Nom accessible = texte visible de la fiche (WCAG 2.5.3) ; les icônes sont masquées.
 export function LinkCard({ tone, onPress, children }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="link"
-      style={({ pressed, hovered }) => [{ borderRadius: radius.md }, (pressed || hovered) && { opacity: 0.85 }]}>
-      <Card tone={tone}>{children}</Card>
+      style={({ pressed, hovered, focused }) => [(hovered || focused) && !pressed && { transform: [{ translateX: -1 }, { translateY: -1 }] },
+        focused && styles.focusRing]}>
+      {({ hovered, pressed }) => <Card tone={tone} raised={hovered && !pressed}>{children}</Card>}
+    </Pressable>
+  );
+}
+
+// Ligne de registre : intitulé, grand chiffre en serif, lien d'action. Remplace les quatre cartes colorées du tableau de bord.
+export function LedgerRow({ label, value, unit, link, onPress, small = false }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="link"
+      style={({ hovered, focused }) => [styles.ledgerRow, (hovered || focused) && { backgroundColor: colors.subtle }, focused && styles.focusRing]}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={styles.ledgerLabel}>{label}</Text>
+        <Text style={[styles.ledgerValue, small && { fontSize: font.lg }]}>
+          {value}{unit ? <Text style={styles.ledgerUnit}>{`  ${unit}`}</Text> : null}
+        </Text>
+      </View>
+      <Text style={styles.ledgerLink}>{link}</Text>
     </Pressable>
   );
 }
 
 // ------------------------------------------------------------------ boutons et liens
+// Boutons à angles droits, contour net, ombre décalée : le bouton « se pose » au survol et « s'enfonce » au clic.
 const BUTTON = {
-  primary: { bg: colors.tealStrong, fg: colors.onDark, border: colors.tealStrong },
-  secondary: { bg: colors.tealBg, fg: colors.tealStrong, border: colors.teal },
-  ghost: { bg: colors.surface, fg: colors.navy, border: colors.borderInput },
-  danger: { bg: colors.redStrong, fg: colors.onDark, border: colors.redStrong },
+  primary: { bg: colors.tealStrong, fg: colors.onDark, border: colors.navy, shadow: colors.navy },
+  secondary: { bg: colors.surface, fg: colors.tealStrong, border: colors.tealStrong, shadow: colors.tealStrong },
+  ghost: { bg: colors.surface, fg: colors.navy, border: colors.navy, shadow: colors.navy },
+  danger: { bg: colors.surface, fg: colors.redStrong, border: colors.redStrong, shadow: colors.redStrong },
 };
 
 export function Button({ label, onPress, variant = 'primary', size = 'md', disabled = false, busy = false, block = false,
@@ -123,12 +151,15 @@ export function Button({ label, onPress, variant = 'primary', size = 'md', disab
     <Pressable onPress={onPress} disabled={inactive} accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label} accessibilityHint={accessibilityHint}
       aria-disabled={inactive} aria-busy={busy}
-      style={({ pressed, hovered }) => [
+      style={({ pressed, hovered, focused }) => [
         styles.btn,
         size === 'sm' && styles.btnSm,
         block && { alignSelf: 'stretch' },
         { backgroundColor: v.bg, borderColor: v.border },
-        (pressed || hovered) && !inactive && { opacity: 0.88 },
+        !inactive && !pressed && hardShadow(hovered ? 4 : 3, v.shadow),
+        hovered && !inactive && !pressed && { transform: [{ translateX: -1 }, { translateY: -1 }] },
+        pressed && !inactive && { transform: [{ translateX: 2 }, { translateY: 2 }] },
+        focused && styles.focusRing,
         inactive && { opacity: 0.6 },
       ]}>
       {busy ? <ActivityIndicator size="small" color={v.fg} /> : icon ? <Icon name={icon} size={18} color={v.fg} /> : null}
@@ -184,9 +215,10 @@ export function Alert({ message, children }) {
 export function StatusBadge({ kind, status, label }) {
   const text = label ?? { goal: LABELS.goalStatus, challenge: LABELS.challengeStatus, participation: LABELS.participationStatus }[kind]?.[status] ?? status;
   const tone = tones[BADGE[kind]?.[status] ?? 'grey'];
+  // Un hexagone (le logo) et un mot : l'état est lu au texte, la couleur ne fait que l'appuyer.
   return (
-    <View style={[styles.badge, { backgroundColor: tone.bg }]}>
-      <View style={[styles.dot, { backgroundColor: tone.text }]} />
+    <View style={styles.badge}>
+      <Hex size={10} color={tone.text} />
       <Text style={[styles.badgeText, { color: tone.text }]}>{text}</Text>
     </View>
   );
@@ -198,7 +230,7 @@ export function ProgressBar({ current, target, tone = 'teal', label }) {
   return (
     <View accessible accessibilityRole="progressbar" accessibilityLabel={`${label} : ${pct} %`}
       aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} style={styles.progress}>
-      <View style={[styles.progressFill, { width: `${pct}%`, backgroundColor: tones[tone]?.decor ?? colors.teal }]} />
+      <Ticks pct={pct} color={tones[tone]?.text ?? colors.tealStrong} />
     </View>
   );
 }
@@ -238,11 +270,10 @@ export function LoadingCard({ label = 'Chargement…' }) {
 export function PrivacyNote() {
   return (
     <View style={styles.privacy} accessible accessibilityLabel="Confidentialité : votre employeur n’accède pas à vos données individuelles.">
-      <Icon name="shieldCheck" size={22} color={colors.tealStrong} />
-      <View style={{ flex: 1 }}>
-        <Text style={[styles.p, { fontWeight: '700' }]}>Confidentialité</Text>
-        <Text style={[styles.p, { fontSize: font.sm }]}>Votre employeur n’accède pas à vos données individuelles.</Text>
-      </View>
+      <View style={{ marginTop: 5 }}><Hex size={13} color={colors.tealStrong} ring /></View>
+      <Text style={[styles.p, { fontSize: font.sm, flex: 1 }]}>
+        <Text style={{ fontWeight: '700' }}>Confidentialité. </Text>Votre employeur n’accède pas à vos données individuelles.
+      </Text>
     </View>
   );
 }
@@ -286,7 +317,7 @@ export function Input({ label, required = false, error, style, ...props }) {
   const a11y = `${label}${required ? ', obligatoire' : ''}${error ? `. Erreur : ${error}` : ''}`;
   return (
     <TextInput accessibilityLabel={a11y} aria-invalid={Boolean(error)} placeholderTextColor={colors.grey}
-      style={[styles.input, error && { borderColor: colors.redStrong, borderWidth: 2 }, style]} {...props} />
+      style={[styles.input, error && { borderBottomColor: colors.redStrong, backgroundColor: colors.redBg }, style]} {...props} />
   );
 }
 
@@ -315,7 +346,7 @@ export function SwitchRow({ label, value, onChange }) {
   return (
     <View style={styles.switchRow}>
       <Text style={styles.p} aria-hidden onPress={() => onChange(!value)}>{label}</Text>
-      <Switch value={value} onValueChange={onChange} trackColor={{ true: colors.teal, false: colors.grey }}
+      <Switch value={value} onValueChange={onChange} trackColor={{ true: colors.tealStrong, false: colors.grey }}
         thumbColor={colors.surface} accessibilityLabel={label} />
     </View>
   );
@@ -336,51 +367,62 @@ export function Confirm({ title, text, confirmLabel, onConfirm, onCancel, busy, 
 }
 
 // ------------------------------------------------------------------ styles
+// Charte « éditorial chaleureux » : angles droits, filets, ombres décalées, titres en serif.
+const rule = { borderBottomWidth: 1, borderBottomColor: colors.border };
 export const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.page },
   screenContent: { paddingBottom: space[10] },
-  container: { width: '100%', maxWidth: CONTAINER, alignSelf: 'center', padding: space[4], gap: space[4] },
-  pageHead: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: space[3], marginTop: space[2] },
+  container: { width: '100%', maxWidth: CONTAINER, alignSelf: 'center', padding: space[4], gap: space[5] },
+  pageHead: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: space[3], marginTop: space[3], paddingBottom: space[3], borderBottomWidth: 2, borderBottomColor: colors.navy },
 
-  h1: { fontSize: font.xl, fontWeight: '700', color: colors.text, lineHeight: 30 },
-  h2: { fontSize: font.lg, fontWeight: '700', color: colors.text, lineHeight: 26 },
-  h3: { fontSize: font.md, fontWeight: '700', color: colors.text, lineHeight: 22 },
+  kicker: { fontSize: font.xs, fontWeight: '700', letterSpacing: 1.6, textTransform: 'uppercase', color: colors.tealStrong },
+  h1: { fontFamily: fonts.serif, fontSize: 32, fontWeight: '600', color: colors.text, lineHeight: 36, letterSpacing: -0.3 },
+  h1Wide: { fontSize: 44, lineHeight: 48 },
+  h2: { fontFamily: fonts.serif, fontSize: 22, fontWeight: '600', color: colors.text, lineHeight: 28 },
+  h3: { fontFamily: fonts.serif, fontSize: 18, fontWeight: '600', color: colors.text, lineHeight: 24 },
   p: { fontSize: font.md, color: colors.text, lineHeight: 22 },
+  lede: { fontFamily: fonts.serif, fontSize: 19, lineHeight: 27 },
   link: { color: colors.tealStrong, fontWeight: '700', textDecorationLine: 'underline', fontSize: font.sm, minHeight: 24 },
 
-  card: { backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, padding: space[4], gap: space[3], ...shadow },
+  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, padding: space[4], gap: space[3] },
+  cardRaised: { borderColor: colors.navy, borderWidth: 2, ...hardShadow(4) },
+  focusRing: { outlineStyle: 'solid', outlineWidth: 3, outlineColor: colors.focus, outlineOffset: 3 },
 
-  btn: { minHeight: TAP, paddingHorizontal: space[5], borderRadius: radius.sm, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[2] },
+  ledgerRow: { flexDirection: 'row', alignItems: 'center', gap: space[3], paddingVertical: space[3], paddingHorizontal: space[1], minHeight: TAP, ...rule },
+  ledgerLabel: { fontSize: font.xs, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase', color: colors.text },
+  ledgerValue: { fontFamily: fonts.serif, fontSize: 32, fontWeight: '600', color: colors.text, lineHeight: 38 },
+  ledgerUnit: { fontFamily: undefined, fontSize: font.sm, fontWeight: '500', color: colors.muted },
+  ledgerLink: { color: colors.tealStrong, fontWeight: '700', textDecorationLine: 'underline', fontSize: font.sm },
+
+  btn: { minHeight: TAP, paddingHorizontal: space[5], borderWidth: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[2] },
   btnSm: { paddingHorizontal: space[3] },
   btnText: { fontSize: font.md, fontWeight: '700' },
 
-  alert: { flexDirection: 'row', gap: space[3], padding: space[4], borderRadius: radius.md, borderLeftWidth: 4 },
-  alertTitle: { fontSize: font.md, fontWeight: '700' },
+  alert: { flexDirection: 'row', gap: space[3], padding: space[4], borderLeftWidth: 5 },
+  alertTitle: { fontFamily: fonts.serif, fontSize: font.md + 1, fontWeight: '700' },
 
-  badge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, alignSelf: 'flex-start' },
-  dot: { width: 7, height: 7, borderRadius: 4 },
-  badgeText: { fontSize: font.xs, fontWeight: '700' },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' },
+  badgeText: { fontSize: font.xs, fontWeight: '700', letterSpacing: 1.1, textTransform: 'uppercase' },
 
-  progress: { height: 10, borderRadius: radius.pill, backgroundColor: colors.greyBg, overflow: 'hidden' },
-  progressFill: { height: '100%', borderRadius: radius.pill },
+  progress: { height: 12, justifyContent: 'center' },
 
   empty: { alignItems: 'center', paddingVertical: space[8], gap: space[3] },
   emptyInline: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
 
-  privacy: { flexDirection: 'row', gap: space[3], padding: space[4], borderRadius: radius.md, backgroundColor: colors.tealBg, alignItems: 'center' },
+  privacy: { flexDirection: 'row', gap: space[2], paddingTop: space[3], borderTopWidth: 1, borderTopColor: colors.border, alignItems: 'flex-start' },
 
   field: { gap: space[1], marginTop: space[3] },
-  label: { fontSize: font.sm, fontWeight: '700', color: colors.text },
-  input: { minHeight: TAP, borderWidth: 1, borderColor: colors.borderInput, borderRadius: radius.sm, paddingHorizontal: space[3], fontSize: font.md, color: colors.text, backgroundColor: colors.surface },
+  label: { fontSize: font.xs, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase', color: colors.text },
+  input: { minHeight: TAP, borderWidth: 0, borderBottomWidth: 2, borderBottomColor: colors.borderInput, paddingHorizontal: space[3], fontSize: font.md, color: colors.text, backgroundColor: colors.surface },
   fieldError: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   fieldErrorText: { color: colors.redStrong, fontSize: font.sm, fontWeight: '600', flexShrink: 1 },
 
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
-  choice: { minHeight: TAP, paddingHorizontal: space[3], borderRadius: radius.sm, borderWidth: 1, borderColor: colors.borderInput, justifyContent: 'center', backgroundColor: colors.surface },
-  choiceOn: { backgroundColor: colors.tealStrong, borderColor: colors.tealStrong },
+  choice: { minHeight: TAP, paddingHorizontal: space[3], borderWidth: 2, borderColor: colors.navy, justifyContent: 'center', backgroundColor: colors.surface },
+  choiceOn: { backgroundColor: colors.tealStrong },
   choiceText: { fontSize: font.sm, fontWeight: '600', color: colors.text },
 
-  switchRow: { minHeight: TAP + 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: colors.border },
+  switchRow: { minHeight: TAP + 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...rule },
 
-  confirm: { gap: space[2], padding: space[4], borderRadius: radius.md, backgroundColor: colors.subtle, borderWidth: 1, borderColor: colors.border },
+  confirm: { gap: space[2], padding: space[4], backgroundColor: colors.subtle, borderWidth: 2, borderColor: colors.navy },
 });

@@ -36,7 +36,7 @@ python -m http.server 8080   # puis http://localhost:8080
 
 ## Choix à valider en équipe
 
-- **Contrastes** : les textes et boutons utilisent des teintes foncées (`*-strong`). En effet, le blanc sur le teal #1FA79E des écrans de référence ne fait que 2,97:1, ce qui est sous le seuil WCAG AA. Le teal d'origine reste utilisé pour le décor.
+- **Contrastes** : les textes et boutons utilisent des teintes foncées (`*-strong`). En effet, le blanc sur le vert-teal du logo (#00A890 aujourd’hui, #1FA79E sur les écrans de référence) ne fait que 2,7 à 2,97:1, ce qui est sous le seuil WCAG AA. Le teal d'origine reste utilisé pour le décor.
 - **Statuts** : les libellés sont affichés en français (Ouvert, À venir, Terminé…). Les codes `OPEN`/`UPCOMING`/… restent ceux de l'API.
 - **Navigation mobile** : barre d'onglets en bas d'écran. Sur tablette et ordinateur, navigation dans la barre du haut.
 - **Typographie** : pile de polices système, aucune police externe.

@@ -1,13 +1,14 @@
 // Espace personnel (KAN-63, KAN-65, KAN-70) : réservé aux sessions valides de rôle USER.
 // Onglets en bas (téléphone comme grand écran), en-tête avec le nom et la déconnexion.
 import { Redirect, Tabs } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { Icon } from '../../components/Icon';
+import { HexAvatar } from '../../components/Motifs';
 import { ErrorScreen } from '../../components/ErrorScreen';
 import { homeFor } from '../../session/routing';
 import { SessionGate } from '../../session/SessionGate';
 import { useSession } from '../../session/SessionProvider';
-import { TAP, colors, font } from '../../theme';
+import { TAP, colors, font, fonts } from '../../theme';
 
 export function ErrorBoundary({ retry }) {
   return <ErrorScreen retry={retry} />;
@@ -27,14 +28,13 @@ function HeaderUser() {
   const { identity, logout } = useSession();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginRight: 12 }}>
-      <View aria-hidden
-        style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: colors.tealStrong, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: colors.onDark, fontWeight: '700', fontSize: font.sm }}>{initials(identity.displayName)}</Text>
-      </View>
+      <HexAvatar size={34}>
+        <Text style={{ color: colors.page, fontWeight: '700', fontSize: font.xs }}>{initials(identity.displayName)}</Text>
+      </HexAvatar>
       <Pressable onPress={logout} accessibilityRole="button" accessibilityLabel={`Déconnexion de ${identity.displayName}`}
         style={{ minHeight: TAP, minWidth: TAP, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 6 }}>
-        <Icon name="logout" size={18} color={colors.onDark} />
-        <Text style={{ color: colors.onDark, fontSize: font.sm, fontWeight: '600' }}>Déconnexion</Text>
+        <Icon name="logout" size={18} color={colors.text} />
+        <Text style={{ color: colors.text, fontSize: font.sm, fontWeight: '600' }}>Déconnexion</Text>
       </Pressable>
     </View>
   );
@@ -42,9 +42,14 @@ function HeaderUser() {
 
 function Brand() {
   return (
-    <View accessible accessibilityRole="header" accessibilityLabel="PULSE, HealthAI Coach">
-      <Text style={{ color: colors.onDark, fontWeight: '800', fontSize: font.lg }}>PULSE</Text>
-      <Text style={{ color: '#B8D5D2', fontSize: font.xs }}>HealthAI Coach</Text>
+    <View accessible accessibilityRole="header" accessibilityLabel="PULSE, HealthAI Coach"
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <Image source={require('../../../assets/logo-emblem.png')} accessibilityElementsHidden aria-hidden
+        style={{ width: 34, height: 33 }} resizeMode="contain" />
+      <View>
+        <Text style={{ color: colors.text, fontFamily: fonts.serif, fontWeight: '600', fontSize: font.lg, letterSpacing: 3 }}>PULSE</Text>
+        <Text style={{ color: colors.muted, fontSize: 10, letterSpacing: 1.4, textTransform: 'uppercase' }}>HealthAI Coach</Text>
+      </View>
     </View>
   );
 }
@@ -58,14 +63,17 @@ export default function EspaceLayout() {
 
   return (
     <Tabs screenOptions={{
-      headerStyle: { backgroundColor: colors.navy },
-      headerTintColor: colors.onDark,
+      headerStyle: { backgroundColor: colors.page, borderBottomWidth: 2, borderBottomColor: colors.navy, height: 64 },
+      headerShadowVisible: false,
+      headerTintColor: colors.text,
       headerTitle: () => <Brand />,
       headerRight: () => <HeaderUser />,
-      tabBarActiveTintColor: colors.tealStrong,
+      tabBarActiveTintColor: colors.text,
       tabBarInactiveTintColor: colors.muted,
-      tabBarLabelStyle: { fontSize: font.xs, fontWeight: '600' },
-      tabBarStyle: { minHeight: 56 },
+      tabBarLabelStyle: { fontSize: font.xs, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' },
+      tabBarStyle: { minHeight: 58, backgroundColor: colors.page, borderTopWidth: 2, borderTopColor: colors.navy },
+      tabBarItemStyle: { borderTopWidth: 4, borderTopColor: 'transparent', marginTop: -2 },
+      tabBarActiveBackgroundColor: colors.subtle,
       sceneStyle: { backgroundColor: colors.page },
     }}>
       {TABS.map((t) => (

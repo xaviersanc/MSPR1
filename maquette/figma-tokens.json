@@ -3,107 +3,107 @@
     "color": {
       "brand-teal": {
         "$type": "color",
-        "$value": "#1FA79E"
+        "$value": "#00A890"
       },
       "brand-teal-strong": {
         "$type": "color",
-        "$value": "#177C75"
+        "$value": "#0B6E5F"
       },
       "brand-teal-hover": {
         "$type": "color",
-        "$value": "#12625D"
+        "$value": "#085349"
       },
       "brand-navy": {
         "$type": "color",
-        "$value": "#0E2B3C"
+        "$value": "#1E1B16"
       },
       "brand-navy-2": {
         "$type": "color",
-        "$value": "#163447"
+        "$value": "#3A352C"
       },
       "blue": {
         "$type": "color",
-        "$value": "#1687D2"
+        "$value": "#0A3A8C"
       },
       "blue-strong": {
         "$type": "color",
-        "$value": "#1372B2"
+        "$value": "#0A3A8C"
       },
       "blue-bg": {
         "$type": "color",
-        "$value": "#EEF5FB"
+        "$value": "#E6EBF5"
       },
       "green": {
         "$type": "color",
-        "$value": "#278B70"
+        "$value": "#2F7D5B"
       },
       "green-strong": {
         "$type": "color",
-        "$value": "#237B63"
+        "$value": "#1E6A49"
       },
       "green-bg": {
         "$type": "color",
-        "$value": "#EAF7F0"
+        "$value": "#DDEFE5"
       },
       "orange": {
         "$type": "color",
-        "$value": "#BE842A"
+        "$value": "#B7791F"
       },
       "orange-strong": {
         "$type": "color",
-        "$value": "#946721"
+        "$value": "#855614"
       },
       "orange-bg": {
         "$type": "color",
-        "$value": "#FFF6E5"
+        "$value": "#F3E6C9"
       },
       "red": {
         "$type": "color",
-        "$value": "#C75A5A"
+        "$value": "#C0553A"
       },
       "red-strong": {
         "$type": "color",
-        "$value": "#BD4040"
+        "$value": "#A33C22"
       },
       "red-bg": {
         "$type": "color",
-        "$value": "#FBEEEE"
+        "$value": "#F4E3DC"
       },
       "grey": {
         "$type": "color",
-        "$value": "#8A99A6"
+        "$value": "#8C8473"
       },
       "grey-strong": {
         "$type": "color",
-        "$value": "#5B6B78"
+        "$value": "#5A5348"
       },
       "grey-bg": {
         "$type": "color",
-        "$value": "#EEF2F5"
+        "$value": "#EBE3D2"
       },
       "teal-bg": {
         "$type": "color",
-        "$value": "#EEF8F7"
+        "$value": "#DDEFE9"
       },
       "bg-page": {
         "$type": "color",
-        "$value": "#F8FBFC"
+        "$value": "#F6F1E7"
       },
       "bg-surface": {
         "$type": "color",
-        "$value": "#FFFFFF"
+        "$value": "#FBF8F1"
       },
       "bg-subtle": {
         "$type": "color",
-        "$value": "#F3F7F9"
+        "$value": "#EBE3D2"
       },
       "text": {
         "$type": "color",
-        "$value": "#0E2B3C"
+        "$value": "#1E1B16"
       },
       "text-muted": {
         "$type": "color",
-        "$value": "#5B6B78"
+        "$value": "#5A5348"
       },
       "text-on-dark": {
         "$type": "color",
@@ -111,15 +111,15 @@
       },
       "border": {
         "$type": "color",
-        "$value": "#E3EAEE"
+        "$value": "#CFC5B0"
       },
       "border-input": {
         "$type": "color",
-        "$value": "#7D8E9B"
+        "$value": "#1E1B16"
       },
       "focus": {
         "$type": "color",
-        "$value": "#1372B2"
+        "$value": "#0A3A8C"
       }
     },
     "font": {
@@ -151,15 +151,15 @@
         },
         "lg": {
           "$type": "dimension",
-          "$value": "20px"
+          "$value": "22px"
         },
         "xl": {
           "$type": "dimension",
-          "$value": "24px"
+          "$value": "32px"
         },
         "2xl": {
           "$type": "dimension",
-          "$value": "32px"
+          "$value": "44px"
         }
       },
       "weight": {
@@ -175,6 +175,17 @@
           "$type": "fontWeight",
           "$value": 700
         }
+      },
+      "familySerif": {
+        "$type": "fontFamily",
+        "$value": [
+          "Iowan Old Style",
+          "Palatino Linotype",
+          "Palatino",
+          "Book Antiqua",
+          "Georgia",
+          "serif"
+        ]
       }
     },
     "space": {
@@ -218,19 +229,19 @@
     "radius": {
       "sm": {
         "$type": "dimension",
-        "$value": "8px"
+        "$value": "0px"
       },
       "md": {
         "$type": "dimension",
-        "$value": "12px"
+        "$value": "0px"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "16px"
+        "$value": "0px"
       },
       "pill": {
         "$type": "dimension",
-        "$value": "999px"
+        "$value": "0px"
       }
     },
     "breakpoint": {

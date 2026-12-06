@@ -22,7 +22,14 @@ export default async function AdminLayout({ children }) {
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
-        <h1>Administration PULSE</h1>
+        <div className={styles.brand}>
+          {/* emblème du logo, décoratif : le nom de l'espace est dans le titre */}
+          <img src="/logo-emblem.png" alt="" width={37} height={36} />
+          <div>
+            <h1>Administration PULSE</h1>
+            <small>HealthAI Coach</small>
+          </div>
+        </div>
         <span className={styles.who}>{identity.displayName} • {identity.role}</span>
       </header>
       <main className={styles.main}>

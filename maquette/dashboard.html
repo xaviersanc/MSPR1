@@ -26,31 +26,8 @@
     <div><h1>Bonjour Alex</h1><p>Voici un aperçu de votre espace personnel.</p></div>
   </div>
 
-  <div class="grid grid-4">
-    <a class="card card--blue" href="objectifs.html">
-      <h3>Objectifs</h3>
-      <p class="kpi kpi--blue">2 actifs</p>
-      <span class="card-link" style="color:var(--blue-strong)">Voir mes objectifs →</span>
-    </a>
-    <a class="card card--teal" href="defis.html">
-      <h3>Défis</h3>
-      <p class="kpi kpi--teal">1 participation</p>
-      <span class="card-link">Découvrir les défis →</span>
-    </a>
-    <a class="card card--green" href="progression.html">
-      <h3>Progression</h3>
-      <p class="kpi kpi--green">4 jours de suivi</p>
-      <span class="card-link" style="color:var(--green-strong)">Voir ma progression →</span>
-    </a>
-    <a class="card card--navy" href="preferences.html">
-      <h3>Préférences</h3>
-      <p class="kpi kpi--navy" style="font-size:1.125rem">Activité · rappels le matin</p>
-      <span class="card-link" style="color:var(--blue-strong)">Modifier mes préférences →</span>
-    </a>
-  </div>
-
-  <div class="split" style="margin-top:24px">
-    <section class="card stack" aria-labelledby="t-goals">
+  <div class="split">
+    <section class="stack" aria-labelledby="t-goals">
       <div class="row between"><h2 id="t-goals">Mes objectifs en cours</h2><a class="small" href="objectifs.html">Tout voir</a></div>
       <div class="stack-sm">
         <div class="progress-meta"><strong>Atteindre 8 000 pas par jour</strong><span>6 250 / 8 000</span></div>
@@ -58,19 +35,25 @@
       </div>
       <div class="stack-sm">
         <div class="progress-meta"><strong>Dormir au moins 7 h 30 par nuit</strong><span>7,1 / 7,5 h</span></div>
-        <div class="progress progress--teal" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Dormir au moins 7 h 30 par nuit"><span style="width:95%"></span></div>
+        <div class="progress" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Dormir au moins 7 h 30 par nuit"><span style="width:95%"></span></div>
       </div>
     </section>
-    <section class="card stack" aria-labelledby="t-chal">
-      <div class="row between"><h2 id="t-chal">Mon défi en cours</h2><span class="badge badge--open">Ouvert</span></div>
-      <div>
-        <p style="font-weight:700">10 000 pas ensemble</p>
-        <p class="cat">Activité · 1 → 28 févr. 2026</p>
-      </div>
-      <p class="kpi kpi--teal" style="font-size:1.25rem">7 800 pas</p>
-      <p class="xs muted">Votre progression personnelle. Aucun classement entre salariés.</p>
-    </section>
+    <!-- Registre : remplace les quatre cartes colorées de même poids -->
+    <nav class="ledger" aria-label="Résumé de votre espace">
+      <a class="ledger__row" href="objectifs.html"><span><span class="ledger__label">Objectifs</span><span class="ledger__value">2 <small>actifs</small></span></span><span class="ledger__link">Voir →</span></a>
+      <a class="ledger__row" href="defis.html"><span><span class="ledger__label">Défis</span><span class="ledger__value">1 <small>participation</small></span></span><span class="ledger__link">Découvrir →</span></a>
+      <a class="ledger__row" href="progression.html"><span><span class="ledger__label">Suivi</span><span class="ledger__value">4 <small>jours</small></span></span><span class="ledger__link">Ma progression →</span></a>
+      <a class="ledger__row" href="preferences.html"><span><span class="ledger__label">Préférences</span><span class="ledger__value" style="font-size:1.25rem">Activité <small>rappels le matin</small></span></span><span class="ledger__link">Modifier →</span></a>
+    </nav>
   </div>
+
+  <section class="card card--raised stack" style="margin-top:32px;max-width:520px" aria-labelledby="t-chal">
+    <span class="badge badge--open">Ouvert</span>
+    <h2 id="t-chal">10 000 pas ensemble</h2>
+    <p class="cat">Activité · 1 → 28 févr. 2026</p>
+    <p class="kpi">7 800 <small class="muted" style="font-family:var(--font);font-size:.875rem">pas aujourd’hui</small></p>
+    <p class="xs muted">Votre progression personnelle. Aucun classement entre salariés.</p>
+  </section>
 </main>
 
 <p class="privacy-foot">
