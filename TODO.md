@@ -123,13 +123,13 @@ Un vrai site, pas une maquette : **Vercel** (hébergement) + **Supabase** (base 
 - [x] Écrans admin (Léa Bernard : adm-10001) et refus propre pour un USER. *Fait : écrans `app/admin` (liste, création, détail), auth branchée (cookie) ; vérifié dans un navigateur le 04/12 : Léa 200, USER 403, sans session 401 (e2e sur `dev` cf7930d).*
 - [ ] *(SHOULD, itération 3 si capacité)* Contenus ARTICLE/FICHE/CONSEIL, statuts DRAFT/PUBLISHED, un DRAFT n'est pas publié
 - [x] Pas d'accès admin générique aux données personnelles (l'admin ne lit que la table des défis)
-- [ ] Livrer REC-11 et 13 (l'auth de M1 est dans `dev`). *REC-11 conforme en passe locale le 04/12 ; REC-13 : page de création accessible, création non exécutée (base commune), à rejouer sur une base rejouée.*
+- [x] Livrer REC-11 et 13 (l'auth de M1 est dans `dev`). *REC-11 conforme en passe locale le 04/12 ; REC-13 conforme en API et à l'écran le 07/12 sur une base rejouée (campagne 4).*
 
 ### Documents et pilotage
 - [x] **L1** `docs/01-prise-en-charge.md` : hypothèses et risques (signaler au Produit RG-CHAL-09 / ACC-CHAL-09 inexistants)
 - [x] **L2** `docs/02-pilotage.md` : itérations réelles, arbitrages. *Fait : backlog opérationnel, charge, définition de terminé ; colonne « Réalisé » remplie au 04/12 à partir de l'historique git et des PR (PR #29).*
 - [x] **L5** `docs/04-note-technique.md` : à jour au 04/12 (session par cookie, pages admin, limites ; PR #27). À relire après les routes de M2.
-- [ ] **L6** `docs/03-recette.md` : exécuter REC-01 à 13, consigner résultats et anomalies. *Fait : plan, campagnes 1 (27/11), 2 et 3 (04/12, e2e navigateur 32/32 sur `dev` cf7930d), ANO-01 à 03 vérifiées, REC-06 à 10 à jour. Reste : écritures (REC-06 à 08, 13, S3, S5, S8), REC-04 par l'interrupteur et REC-S11 sur une base rejouée.*
+- [ ] **L6** `docs/03-recette.md` : exécuter REC-01 à 13, consigner résultats et anomalies. *Fait : plan, campagnes 1 (27/11), 2 et 3 (04/12, e2e navigateur 32/32 sur `dev` cf7930d), ANO-01 à 03 vérifiées, REC-06 à 10 à jour. Campagne 4 (07/12, base rejouée) : écritures REC-06 à 08, 13, S3, S5, S8 et REC-04 par l'interrupteur conformes, S11 conforme en local. Reste : S11 sur Vercel, S10, S12.*
 - [ ] **L7** `docs/05-bilan-v2.md`. *Pré-rempli avec les limites assumées dès le cadrage ; retour d'expérience et dette à l'itération 4.*
 - [ ] **L8** `docs/06-revue-de-version.md` : plan de l'oral, démo minutée, questions du jury (fait) ; diapositives à produire
 - [ ] Tenir ce TODO à jour, animer le point d'équipe de début d'itération
