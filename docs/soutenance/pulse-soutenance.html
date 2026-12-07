@@ -477,7 +477,7 @@
 <h2>Un parcours salarié, un parcours admin, deux erreurs</h2>
 <ol class="timeline"><li><span class="dot"></span><span class="when">0:00</span><span class="what">Mauvais mot de passe : 401 sans indice</span></li><li><span class="dot"></span><span class="when">0:40</span><span class="what">Alex se connecte : tableau de bord</span></li><li><span class="dot"></span><span class="when">1:10</span><span class="what">Préférences, puis objectif créé et suspendu</span></li><li><span class="dot"></span><span class="when">3:10</span><span class="what">Défi rejoint ; défi clôturé refusé</span></li><li><span class="dot"></span><span class="when">4:10</span><span class="what">Progression personnelle</span></li><li><span class="dot"></span><span class="when">4:50</span><span class="what">Alex tente l'URL admin : refus serveur</span></li><li><span class="dot"></span><span class="when">5:20</span><span class="what">Léa crée et modifie un défi</span></li><li><span class="dot"></span><span class="when">6:40</span><span class="what">Service coupé : message 503</span></li></ol>
 <p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 9</p>
-<aside>Kilian pilote, Emma commente F2 à F5, Alexandre commente l'admin. Préparation la veille : seed rejoué, 503 testé, onglet privé, zoom 125 %. Au 04/12, F2 à F5 sont réelles (routes de M2) ; les écritures n'ont pas été rejouées sur la base commune : préparer une base rejouée, ou le dire en une phrase. Plan B : démo en local (npm run dev) ou vidéo enregistrée. Déroulé complet : L8 §2.</aside>
+<aside>Kilian pilote, Emma commente F2 à F5, Alexandre commente l'admin. Préparation la veille : seed rejoué, 503 testé, onglet privé, zoom 125 %. Au 04/12, F2 à F5 sont réelles (routes de M2) ; écritures et 503 rejoués sur une base rejouée le 07/12 (campagne 4, conformes) ; rejouer le seed la veille. Plan B : démo en local (npm run dev) ou vidéo enregistrée. Déroulé complet : L8 §2.</aside>
 </section>
 
 <section class="slide">
@@ -510,13 +510,13 @@
 
 <section class="slide">
 <p class="eyebrow">6 · Recette</p>
-<h2>Treize scénarios officiels, trois campagnes de recette</h2>
+<h2>Treize scénarios officiels, quatre campagnes de recette</h2>
 <table>
 <tr><th>Bloc</th><th>Scénarios</th><th>Résultat</th></tr>
-<tr><td>Connexion et erreurs</td><td>REC-01 à 05</td><td>Conformes en API (48 vérifications) ; REC-04 à rejouer</td></tr>
-<tr><td>Parcours salarié</td><td>REC-06 à 10</td><td>API vérifiée sur base réelle, lectures et refus vérifiés à l'écran ; écritures à rejouer</td></tr>
-<tr><td>Administration et droits</td><td>REC-11 à 13</td><td>REC-11 et 12 conformes à l'écran (04/12) ; REC-13 : création à rejouer</td></tr>
-<tr><td>Complémentaires</td><td>REC-S1 à S12</td><td>S1, S2, S9 conformes ; S11 local seulement</td></tr>
+<tr><td>Connexion et erreurs</td><td>REC-01 à 05</td><td>Conformes en API (48 vérifications) ; REC-04 conforme (07/12)</td></tr>
+<tr><td>Parcours salarié</td><td>REC-06 à 10</td><td>Conformes en API (42 vérifications) et à l'écran, écritures comprises (07/12)</td></tr>
+<tr><td>Administration et droits</td><td>REC-11 à 13</td><td>REC-11 et 12 conformes à l'écran (04/12) ; REC-13 conforme en API et à l'écran (07/12)</td></tr>
+<tr><td>Complémentaires</td><td>REC-S1 à S12</td><td>S1 à S5, S7 à S9 conformes ; S11 local seulement</td></tr>
 </table>
 <p class="lead">ANO-01 à 03 vérifiées ; aucune critique ouverte. 145 tests passent ; navigateur : 32 vérifications sur 32.</p>
 <p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 13</p>
@@ -528,7 +528,7 @@
 <h2>Des limites choisies dès le cadrage, pas subies</h2>
 <ul><li>La session expire au bout d'une heure, sans renouvellement</li><li>Le statut d'un défi est saisi par l'admin, jamais déduit des dates</li><li>Un défi clôturé ne se rouvre pas ; pas de suppression de défi</li><li>Limitation des tentatives de connexion en mémoire, par instance (429 après 10 échecs en 15 min)</li><li>Le service d'auth n'est pas un IAM complet : ni MFA, ni gestion des comptes</li></ul>
 <p class="footer">PULSE V1 « Coach &amp; Challenges » · Revue de version · MSPR TPRE501 · 14</p>
-<aside>Emma. Dette constatée : pas de route de déconnexion côté service ; limite de débit propre à chaque instance ; base de recette partagée (REC-04 et écritures à rejouer sur une base rejouée). Corrigées au 04/12 : routes F2 à F5 livrées et branchées (données de démo supprimées), pages admin refusées en 401 ou 403, santé de PULSE sans lecture des tables du simulateur, limitation des tentatives de connexion. Retour d'expérience et avis : à écrire par l'équipe (L7).</aside>
+<aside>Emma. Dette constatée : pas de route de déconnexion côté service ; limite de débit propre à chaque instance ; base de recette partagée (REC-04 coupe aussi la production ; rejoué le 07/12 en 2 s). Corrigées au 04/12 : routes F2 à F5 livrées et branchées (données de démo supprimées), pages admin refusées en 401 ou 403, santé de PULSE sans lecture des tables du simulateur, limitation des tentatives de connexion. Retour d'expérience et avis : à écrire par l'équipe (L7).</aside>
 </section>
 
 <section class="slide">
