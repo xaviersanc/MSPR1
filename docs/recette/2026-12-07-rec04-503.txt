@@ -1,0 +1,11 @@
+Recette HAC-API-001 contre http://localhost:3000/api/v1/auth (mode indisponible)
+
+OK  REC-04  login pendant l'indisponibilité : HTTP 503 AUTH_SERVICE_UNAVAILABLE
+OK  REC-04  login pendant l'indisponibilité : corps { code, message } sans trace technique
+OK  REC-04  /me pendant l'indisponibilité : HTTP 503 AUTH_SERVICE_UNAVAILABLE
+OK  REC-04  /me pendant l'indisponibilité : corps { code, message } sans trace technique
+
+Tout est conforme.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76
+{"code":"AUTH_SERVICE_UNAVAILABLE","message":"Le service d'authentification est momentanément indisponible."} HTTP 503
+apres off HTTP 200

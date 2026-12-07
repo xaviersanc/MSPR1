@@ -161,7 +161,7 @@ Note: Xavier. Le texte d'erreur du service n'est jamais relayé tel quel : PULSE
 - 6:40 | Service coupé : message 503
 :::
 
-Note: Kilian pilote, Emma commente F2 à F5, Alexandre commente l'admin. Préparation la veille : seed rejoué, 503 testé, onglet privé, zoom 125 %. Au 04/12, F2 à F5 sont réelles (routes de M2) ; les écritures n'ont pas été rejouées sur la base commune : préparer une base rejouée, ou le dire en une phrase. Plan B : démo en local (npm run dev) ou vidéo enregistrée. Déroulé complet : L8 §2.
+Note: Kilian pilote, Emma commente F2 à F5, Alexandre commente l'admin. Préparation la veille : seed rejoué, 503 testé, onglet privé, zoom 125 %. Au 04/12, F2 à F5 sont réelles (routes de M2) ; écritures et 503 rejoués sur une base rejouée le 07/12 (campagne 4, conformes) ; rejouer le seed la veille. Plan B : démo en local (npm run dev) ou vidéo enregistrée. Déroulé complet : L8 §2.
 
 ---
 
@@ -205,14 +205,14 @@ Note: Xavier. Masquer un lien n'est qu'un confort : la preuve, c'est REC-12 en d
 ---
 
 ^ 6 · Recette
-## Treize scénarios officiels, trois campagnes de recette
+## Treize scénarios officiels, quatre campagnes de recette
 
 | Bloc | Scénarios | Résultat |
 |---|---|---|
-| Connexion et erreurs | REC-01 à 05 | Conformes en API (48 vérifications) ; REC-04 à rejouer |
-| Parcours salarié | REC-06 à 10 | API vérifiée sur base réelle, lectures et refus vérifiés à l'écran ; écritures à rejouer |
-| Administration et droits | REC-11 à 13 | REC-11 et 12 conformes à l'écran (04/12) ; REC-13 : création à rejouer |
-| Complémentaires | REC-S1 à S12 | S1, S2, S9 conformes ; S11 local seulement |
+| Connexion et erreurs | REC-01 à 05 | Conformes en API (48 vérifications) ; REC-04 conforme (07/12) |
+| Parcours salarié | REC-06 à 10 | Conformes en API (42 vérifications) et à l'écran, écritures comprises (07/12) |
+| Administration et droits | REC-11 à 13 | REC-11 et 12 conformes à l'écran (04/12) ; REC-13 conforme en API et à l'écran (07/12) |
+| Complémentaires | REC-S1 à S12 | S1 à S5, S7 à S9 conformes ; S11 local seulement |
 
 ANO-01 à 03 vérifiées ; aucune critique ouverte. 145 tests passent ; navigateur : 32 vérifications sur 32.
 
@@ -229,7 +229,7 @@ Note: Alexandre. Trois anomalies relevées en campagne 1 : l'espace admin fermé
 - Limitation des tentatives de connexion en mémoire, par instance (429 après 10 échecs en 15 min)
 - Le service d'auth n'est pas un IAM complet : ni MFA, ni gestion des comptes
 
-Note: Emma. Dette constatée : pas de route de déconnexion côté service ; limite de débit propre à chaque instance ; base de recette partagée (REC-04 et écritures à rejouer sur une base rejouée). Corrigées au 04/12 : routes F2 à F5 livrées et branchées (données de démo supprimées), pages admin refusées en 401 ou 403, santé de PULSE sans lecture des tables du simulateur, limitation des tentatives de connexion. Retour d'expérience et avis : à écrire par l'équipe (L7).
+Note: Emma. Dette constatée : pas de route de déconnexion côté service ; limite de débit propre à chaque instance ; base de recette partagée (REC-04 coupe aussi la production ; rejoué le 07/12 en 2 s). Corrigées au 04/12 : routes F2 à F5 livrées et branchées (données de démo supprimées), pages admin refusées en 401 ou 403, santé de PULSE sans lecture des tables du simulateur, limitation des tentatives de connexion. Retour d'expérience et avis : à écrire par l'équipe (L7).
 
 ---
 

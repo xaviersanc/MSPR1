@@ -25,7 +25,7 @@
   - [ ] Juste avant la campagne, après avoir prévenu l'équipe : `npm run db:reset-data -- --yes` puis `verify.sql`
   - [x] Écart du 04/12 expliqué (requête en lecture seule) : 2 comptes de test hors seed, `usr-test-admin` et `usr-test-user`, créés le 04/12 à 08:52. `npm run db:reset-data -- --yes` les supprime (branche `feat/recette-reset-data`)
   - [x] Commande `npm run db:reset-data -- --yes` : remet les données à l'état du seed sans toucher au schéma, à lancer sur la base de recette seulement
-  - [ ] Jouer REC-04 (503) avec M4, puis `npm run auth:503 -- off` et `-- status`
+  - [x] Jouer REC-04 (503) avec M4, puis `npm run auth:503 -- off` et `-- status` *(joué par M4 le 07/12, campagne 4 : 4/4, 503 actif 2 s, puis `off`)*
 
 ## P2 : important pour la note
 

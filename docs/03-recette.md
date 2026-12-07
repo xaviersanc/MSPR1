@@ -34,19 +34,21 @@ Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
 | REC-01 | Connexion Alex Martin (USER) | M1 | OK (API) | 27/11 |  |
 | REC-02 | Mauvais identifiants (401, sans fuite d'existence) | M1 | OK (API) | 27/11 |  |
 | REC-03 | Compte DISABLED Thomas Roy (403) | M1 | OK (API) | 27/11 |  |
-| REC-04 | Service indisponible (503) | M1 | Non exécuté |  |  |
+| REC-04 | Service indisponible (503) | M1 | OK (API, interrupteur en base, 503 actif 2 s, connexion rétablie sans redéploiement) | 07/12 |  |
 | REC-05 | Vérification de session `/me` | M1 | OK (API) | 27/11 |  |
-| REC-06 | Modifier les préférences (pref-001) | M2 | OK (API, base réelle), lecture OK (écran) ; enregistrement à l'écran à rejouer (base rejouée) | 04/12 |  |
-| REC-07 | Créer un objectif puis changer son état ou sa progression | M2 | OK (API, base réelle) ; à l'écran : isolation (404) et validations (400) OK, cycle créer, suspendre, clôturer à rejouer (base rejouée) | 04/12 |  |
-| REC-08 | Rejoindre un défi OPEN (chl-005) | M2 | OK (API, base réelle) ; à l'écran : refus UPCOMING et CLOSED (409) OK, rejoindre et quitter à rejouer (base rejouée) | 04/12 |  |
+| REC-06 | Modifier les préférences (pref-001) | M2 | OK (API, base rejouée), OK (écran : Soir enregistré et conservé après rechargement) | 07/12 |  |
+| REC-07 | Créer un objectif puis changer son état ou sa progression | M2 | OK (API, base rejouée), OK (écran : création, progression 10/30, suspension, conservées après rechargement) | 07/12 |  |
+| REC-08 | Rejoindre un défi OPEN (chl-005) | M2 | OK (API, base rejouée), OK (écran : chl-005 rejoint, requête rejouée 409, une seule participation ACTIVE) | 07/12 |  |
 | REC-09 | Refus sur défi CLOSED (chl-004) | M2 | OK (API et e2e navigateur : 409) | 04/12 |  |
 | REC-10 | Synthèse de progression | M2 | OK (écran, e2e navigateur : états vides explicites, aucun classement) | 04/12 | ANO-02 |
 | REC-11 | Accès admin (Léa Bernard) | M4 | OK (API), OK (écran, passe visuelle 04/12) | 04/12 | ANO-01 |
 | REC-12 | USER refusé en admin (accès direct) | M1 | OK (API), OK (écran, passe visuelle 04/12) | 04/12 |  |
-| REC-13 | Créer ou modifier un défi | M4 | Page de création accessible (04/12) ; création non exécutée (base commune) | 04/12 | ANO-01 |
-| REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | S1, S2, S9 OK ; S11 OK en local (Vercel à faire) ; autres à faire | 27/11 |  |
+| REC-13 | Créer ou modifier un défi | M4 | OK (API et écran, base rejouée : chl-006 modifié, « Marche du midi » créé, vu en OPEN et rejoint par Alex) | 07/12 | ANO-01 |
+| REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | S1 à S5, S7 à S9 OK ; S11 OK en local, Vercel à faire ; S6 vu en campagne 3 (404) ; S10, S12 à faire | 07/12 |  |
 
-Campagne 1 (27/11, M4, en local) : 48 vérifications du contrat d'authentification et 14 vérifications de l'API admin, toutes conformes ; 62 tests unitaires verts. Les passes dans l'interface sont décrites plus bas (campagne 2, passe visuelle du 04/12) et en campagne 3 (§7, e2e navigateur sur `dev` cf7930d). Scénarios encore en attente :
+**Campagne 4 (07/12, M4, en local, `dev` 90135c9, base commune remise à l'état du seed avant et après)** : contrat d'auth 48/48, REC-04 4/4, API métier 42/42 (données d'Alex remises en état), REC-13 en API 8/8, passe à l'écran REC-06, 07, 08, 13, S3, S5, S8 conforme, S11 en local conforme, `npm test` 145/145. Preuves : `docs/recette/2026-12-07-*.txt`. Restent : S11 sur Vercel, S10, S12.
+
+Campagne 1 (27/11, M4, en local) : 48 vérifications du contrat d'authentification et 14 vérifications de l'API admin, toutes conformes ; 62 tests unitaires verts. Les passes dans l'interface sont décrites plus bas (campagne 2, passe visuelle du 04/12) et en campagne 3 (§7, e2e navigateur sur `dev` cf7930d). Scénarios encore en attente avant la campagne 4 (levés le 07/12, sauf S11 sur Vercel) :
 
 - **REC-04** et **REC-13 (API)** : non exécutés volontairement. L'interrupteur du 503 est en base, donc il rendrait aussi la production indisponible ; REC-13 crée un défi dans la base commune. À faire sur une base rejouée, au moment convenu avec l'équipe.
 - **REC-06 à 10, écritures à l'écran** : les routes de M2 sont livrées et branchées (PR #24, #40, #42, faux backend supprimé) ; reste à rejouer l'enregistrement d'une préférence, la création et le changement d'état d'un objectif, rejoindre et quitter un défi, sur une base rejouée (S3, S5, S8 aussi).
@@ -162,6 +164,18 @@ Certains critères ne se voient pas à l'écran ; ils sont vérifiés une fois, 
 ## 7. Écarts restants et limites
 
 <!-- À compléter en fin de campagne : écarts acceptés (non critiques), limites connues de V1, renvoi vers L7. -->
+
+**Campagne 4 (07/12, M4, en local, `dev` 90135c9)** : base commune remise à l'état du seed (`npm run db:reset-data -- --yes`) avant la campagne, entre l'API et l'écran, et à la fin (`/api/health` : `seeded`). Application lancée avec `npm run dev`, écrans pilotés dans un navigateur à 1280 px.
+
+| Passe | Résultat | Preuve |
+|---|---|---|
+| Contrat HAC-API-001 (REC-01 à 03, 05, S1, rôle de Léa) | 48/48 | `2026-12-07-auth.txt` |
+| REC-04 par l'interrupteur (`npm run auth:503 -- on`, puis `off`) | 4/4 ; 503 `AUTH_SERVICE_UNAVAILABLE` sur `/login` et `/me`, corps sans trace technique ; actif 2 s (14:07:51 → 14:07:53), connexion à nouveau 200 sans redéploiement | `2026-12-07-rec04-503.txt` |
+| API métier (REC-06 à 10, S3 à S5, S7, S8) | 42/42, données d'Alex remises comme au départ | `2026-12-07-metier.txt` |
+| REC-13 en API (Léa modifie chl-006, crée « Marche du midi », Alex le voit en OPEN et le rejoint ; S9 : chl-004 409) | 8/8 | `2026-12-07-rec13.txt` |
+| Écran : REC-06, 07, 08, 13, S3, S5, S8 ; S11 en local | conforme | `2026-12-07-ecran.txt` |
+
+Le script de REC-04 se termine par une assertion de Node sous Windows (`UV_HANDLE_CLOSING`, code 127) **après** son verdict : défaut de l'environnement, sans effet sur les vérifications. Aucune anomalie nouvelle. Restent : S11 sur Vercel (après déploiement), S10 (jeton expiré, M3), S12 (contenus, SHOULD).
 
 **Campagne 2 (04/12, M4, en local)** : application lancée avec `next start` sur le commit `7e28a1e` (branche `M4`), service d'auth et base partagés par `.env.local`. Passe HTTP sur les pages rendues côté serveur (pas encore de passe visuelle dans un navigateur) :
 

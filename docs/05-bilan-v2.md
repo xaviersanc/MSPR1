@@ -47,15 +47,15 @@ Limites choisies et documentées dès le cadrage :
 
 ## Écarts de recette restants
 
-État au 04/12 (L6 §2 et §7) :
+État au 07/12 (L6 §2 et §7, campagne 4) :
 
 | Écart | Statut | Suite |
 |---|---|---|
 | ANO-01 (espace admin fermé à l'écran, KAN-7) | **Vérifiée le 04/12** (PR #25, rejouée dans un navigateur) | Aucune |
 | ANO-02 (métriques tronquées, REC-10) | **Vérifiée le 04/12** (8813ef7, test de non-régression, rejouée à l'écran) | Aucune |
 | ANO-03 (`/api/health` lisait les tables du simulateur) | **Vérifiée le 04/12** (`dev` cf7930d, e2e et `tests/health.test.js`) | Aucune |
-| REC-06 à 10 | API vérifiée sur base réelle ; lectures, refus et états vides vérifiés à l'écran (e2e 04/12) ; écritures non rejouées | Les rejouer sur une base rejouée (L6 §2) |
-| REC-04 (503) et REC-13 en API | Non exécutés : base partagée | Base rejouée, créneau à convenir avec l'équipe |
+| REC-06 à 10 | **Conformes le 07/12** : API (42/42) et écritures à l'écran sur une base rejouée (campagne 4) | Aucune |
+| REC-04 (503) et REC-13 | **Conformes le 07/12** : REC-04 4/4 (503 actif 2 s sur la base commune), REC-13 en API (8/8) et à l'écran | Base de recette séparée en V2 (voir la ligne sur l'interrupteur) |
 | REC-S11 (journaux Vercel) | Local conforme, Vercel à faire | Autorisation du déploiement à régler (vérification Vercel en échec) |
 
 ## Recommandations V2 (architecture, persistance, données, services, frontend)
