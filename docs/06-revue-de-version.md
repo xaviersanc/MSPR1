@@ -12,7 +12,7 @@
 | 3 | Architecture et intégration auth | 3 min | M1 | Code PULSE / code du simulateur, client auth unique, `AUTH_SERVICE_URL`, contrôle des réponses, mécanisme du 503 | L5 |
 | 4 | Démonstration | 8 min | M3 (pilote), M2 et M4 commentent | Déroulé du §2 | L4 |
 | 5 | Sécurité et confidentialité | 2 min | M1 | Droits côté serveur, aucune fuite (réponses, écrans, journaux), séparation données individuelles / admin | L5, L6 §6 |
-| 6 | Recette | 1 min 30 | M4 | REC-01 à 13 et scénarios complémentaires : résultats des deux campagnes (27/11 et 04/12), anomalies critiques corrigées, écarts restants, ce qui reste à rejouer | L6 |
+| 6 | Recette | 1 min 30 | M4 | REC-01 à 13 et scénarios complémentaires : résultats des campagnes (27/11, 04/12 et 07/12), anomalies critiques corrigées, écarts restants, ce qui reste à rejouer | L6 |
 | 7 | Bilan et recommandations V2 | 1 min 30 | M2 | Limites, dette technique, sujets V2 (architecture, persistance, API, frontend) | L7 |
 
 Chacun cite en une phrase sa propre contribution pendant sa partie. Diapositive de secours : l'URL de l'appli, les comptes de démo et la commande de lancement local.
@@ -21,7 +21,7 @@ Chacun cite en une phrase sa propre contribution pendant sa partie. Diapositive 
 
 Préparation la veille : base rejouée (seed), REC-01 à 13 passés, mécanisme du 503 testé, onglet privé, zoom navigateur à 125 %.
 
-**État au 04/12 (à relire avant la répétition)** : F2 à F5 passent par les routes serveur de M2 (PR #24 et #40), branchées sur les écrans (PR #42) : toutes les données affichées viennent de Supabase, il n'y a plus de données simulées dans le navigateur. Les écritures (REC-06 à 08 et 13) ne sont pas encore rejouées à l'écran : les jouer sur la base rejouée de la veille, avant la répétition. La connexion garde le cookie de session `httpOnly` : ne jamais montrer le jeton dans les outils du navigateur comme s'il était lisible, c'est justement la protection.
+**État au 04/12 (à relire avant la répétition)** : F2 à F5 passent par les routes serveur de M2 (PR #24 et #40), branchées sur les écrans (PR #42) : toutes les données affichées viennent de Supabase, il n'y a plus de données simulées dans le navigateur. Les écritures (REC-06 à 08 et 13) et REC-04 ont été rejouées sur une base rejouée le 07/12 (campagne 4, conformes) ; la veille, rejouer le seed (`npm run db:reset-data -- --yes`) avant la répétition. La connexion garde le cookie de session `httpOnly` : ne jamais montrer le jeton dans les outils du navigateur comme s'il était lisible, c'est justement la protection.
 
 | Temps | Compte | Action | Ce qu'on montre | REC |
 |---|---|---|---|---|
