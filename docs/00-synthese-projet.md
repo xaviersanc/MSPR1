@@ -139,3 +139,4 @@ REC-01 connexion Alex → REC-02 mauvais identifiants → REC-03 compte DISABLED
 - **Priorités MoSCoW** : MUST = F1 à F6 (admin = défis). SHOULD = contenus admin, états vides et confirmations soignés, confort responsive. COULD = bonus sans risque pour les MUST. Une expérimentation en plus n'est permise qu'**après** démonstration de F1 à F6.
 - **Qui fait foi en cas de doute** (HAC-TECH-001 §9, une source par sujet) : cahier des charges (= « HAC-PULSE-V1-001 Ordre de mission » cité dans les annexes) pour ce qu'il faut réaliser · HAC-API-001 pour le contrat d'auth · HAC-DATA-001 pour les données · HAC-ACC-001 pour ce qu'il faut valider · HAC-TECH-001 pour les contraintes · HAC-PROD-001, BACKLOG et UX pour le cadrage, les stories et les écrans.
 - **Ambiguïté relevée** : le backlog cite RG-CHAL-09 et ACC-CHAL-09, qui n'existent dans aucun document (à signaler au Produit, voir `docs/01-prise-en-charge.md`).
+- 
