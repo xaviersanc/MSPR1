@@ -20,6 +20,9 @@ export function createSupabaseRepo(db) {
       return check(await db.from('users').select(USER_COLUMNS).eq('user_id', id).maybeSingle());
     },
     async createSession({ userId, tokenHash, expiresAt }) {
+      // Purge opportuniste des sessions expirées (inutilisables), sans tâche planifiée.
+      // Un échec de purge ne bloque jamais la connexion.
+      await db.from('sessions').delete().lt('expires_at', new Date().toISOString()).then(() => {}, () => {});
       check(await db.from('sessions').insert({ user_id: userId, token_hash: tokenHash, expires_at: expiresAt }));
     },
     async findSession(tokenHash) {

@@ -1,0 +1,31 @@
+Campagne 4 — passe à l'écran (07/12, M4)
+Application locale (npm run dev), dev 90135c9, navigateur : bloc web Wave piloté (TOOLS/browser.mjs), 1280 px.
+Base commune remise à l'état du seed juste avant (npm run db:reset-data -- --yes), puis de nouveau à la fin.
+Textes relevés à l'écran (innerText) ; captures non prises : la capture du bloc web échoue (délai dépassé), comme le 04/12.
+
+REC-06  OK  Préférences d'Alex : valeurs initiales Activité, Quotidien, Matin, notifications et participation aux défis activées (pref-001).
+            Moment « Soir » choisi, « Enregistrer les modifications » → « Préférences enregistrées ».
+            Après rechargement : radios cochées Activité, Quotidien, Soir ; résumé « Quotidien · soir ».
+REC-07  OK  « Marcher 30 minutes » (Activité, cible 30, min/jour) → « est ajouté à vos objectifs actifs ».
+            Ordre de la liste : Atteindre 8000 pas > Dormir au moins 7 h 30 > Faire 10 minutes de respiration (clôturé) > Marcher 30 minutes.
+            Progression mise à 10 → « 10 / 30 min/jour ». Suspendre → « Suspendu », « Objectif suspendu : il reste consultable et peut être clôturé. »
+            Après rechargement : toujours « Suspendu », 10 / 30.
+REC-S8  OK  Création avec cible 0 puis -5 → « Indiquez une valeur supérieure à 0. » ; cible vide → « Indiquez une valeur cible. » ; aucun objectif créé.
+            Progression -3 sur goal-001 → « Indiquez une valeur positive ou nulle. », valeur inchangée (6 250).
+            goal-009 (clôturé) : aucune action proposée, « Objectif clôturé : il reste consultable mais n'est plus modifiable. »
+REC-08  OK  Liste : 6 défis avec titre, statut, catégorie, période (cible affichée dans la fiche du défi).
+            chl-005 « 5 fruits et légumes » : « Rejoindre le défi » → « Défi rejoint », « MA PROGRESSION 0 portions/jour », bouton devenu « Quitter le défi ».
+            Requête rejouée (POST /api/challenges/chl-005/join) → 409 ALREADY_JOINED ; en base, une seule participation Alex/chl-005 (ACTIVE).
+REC-S3  OK  chl-001 : Alex déjà inscrit (part-001), seule l'action « Quitter le défi » est proposée ; pas de doublon (409 côté API, cf. 2026-12-07-metier.txt).
+REC-S5  OK  chl-002 (part-006 LEFT) : « Rejoindre à nouveau » → « Défi rejoint » ; « Quitter le défi » → confirmation « Quitter » → « Vous avez quitté le défi ».
+            En base : part-006 LEFT conservée + nouvelle ligne LEFT (choix « nouvelle ligne » de decisions.md, 27/11).
+REC-13  OK  Léa : /admin « Administration PULSE », « Léa Bernard • FUNCTIONAL_ADMIN », 6 défis.
+            (a) chl-006 : description modifiée → « Le défi a été modifié. » ; relue après rechargement.
+            (b) « Marche du midi » (ACTIVITE, 2026-12-01 → 2026-12-07, cible 20, min/jour, OPEN) → « Le défi a été créé. » ;
+                après rechargement : « Marche du midi  ACTIVITE  OPEN  01/12 → 07/12  Modifier ».
+            Alex : « Marche du midi, Ouvert, Activité · 1 déc. → 7 décembre 2026 » ; « Rejoindre le défi » → « Défi rejoint ».
+REC-S11 OK (local)  Journal du serveur local (337 lignes, campagne complète) : 0 occurrence de mot de passe, « Bearer », jeton,
+            clé sb_secret, cookie pulse_session ni donnée de bien-être ; seules requêtes à paramètres : /admin?message=modifie|cree.
+            Journaux Vercel non relus (pas de déploiement de dev à ce jour).
+
+Remarque : à la connexion, Léa arrive sur /administration (espace utilisateur) qui renvoie vers l'administration web /admin.

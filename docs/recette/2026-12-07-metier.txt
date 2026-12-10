@@ -1,0 +1,44 @@
+OK  REC-06   préférences initiales de pref-001
+OK  REC-06   moment préféré passé à SOIR
+OK  REC-06   SOIR conservé après relecture
+OK  REC-S7   valeur hors liste refusée (400)
+OK  REC-07   objectif créé (201, ACTIVE, 0/30)
+OK  REC-07   liste : goal-001, goal-002, goal-009 puis le nouveau
+OK  REC-07   progression 10/30
+OK  REC-07   modification d'un objectif ACTIVE
+OK  REC-07   suspension → SUSPENDED
+OK  REC-07   objectif suspendu toujours consultable
+OK  RG-GOAL  SUSPENDED non modifiable (409)
+OK  RG-GOAL  SUSPENDED → CLOSED
+OK  RG-GOAL  CLOSED : plus de changement d'état (409)
+OK  REC-S8   cible 0 refusée (400)
+OK  REC-S8   cible -5 refusée (400)
+OK  REC-S8   cible "" refusée (400)
+OK  REC-S8   progression négative refusée (400)
+OK  REC-S8   goal-009 (CLOSED) non modifiable (409)
+OK  ACC-GOAL objectif de Samira (goal-003) : 404
+OK  REC-S8   rien d'enregistré par les refus
+OK  REC-08   6 défis listés
+OK  RG-PROG  aucun autre participant dans la liste
+OK  REC-08   chl-005 : une seule inscription sur 5 envois simultanés
+OK  REC-08   les refus disent ALREADY_JOINED
+OK  REC-08   une seule participation ACTIVE en base
+OK  REC-08   nouvel essai : ALREADY_JOINED, pas de doublon
+OK  REC-09   chl-004 (CLOSED) : inscription refusée
+OK  REC-09   chl-004 consultable, part-007 toujours COMPLETED
+OK  REC-S3   chl-001 : déjà inscrit (ALREADY_JOINED)
+OK  REC-S4   chl-003 (UPCOMING) : inscription refusée
+OK  REC-S5   chl-002 après LEFT : nouvelle participation ACTIVE
+OK  REC-S5   part-006 (LEFT) conservée
+OK  REC-S5   quitter → LEFT
+OK  REC-S5   quitter une seconde fois : NOT_PARTICIPATING
+OK  REC-10   synthèse lue (200)
+OK  REC-10   métriques met-001 (5 j) et met-002 (4 j)
+OK  REC-10   état vide pour WELLBEING_CHECKINS et HYDRATION_DAYS
+OK  REC-10   objectifs goal-001 (6250/8000), goal-002, goal-009 (CLOSED)
+OK  REC-10   participations chl-001 (7800), chl-002 (LEFT), chl-004 (COMPLETED)
+OK  RG-PROG  aucun autre salarié, aucun classement
+OK  ACC-SEC  sans jeton : 401
+OK  ÉTAT     données d'Alex remises comme au départ
+
+Toutes les vérifications sont conformes.

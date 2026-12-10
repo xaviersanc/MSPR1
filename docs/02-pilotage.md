@@ -44,11 +44,11 @@ Charge MUST estimée : ≈ 42 h de stories + ≈ 36 h de transverse (6 + 4 + 10 
 
 | Itération | Contenu | Sortie attendue | Réalisé (à remplir) |
 |---|---|---|---|
-| **0 – Cadrage** (≈ 2 h) | Lecture des docs, L1, stack, dépôt, ce backlog | Dépôt prêt, L1 et L2 validés | L1, L2, L6 (cahier) rédigés le 2026-11-25 ; stack décidée (M1) |
-| **1 – Socle** (≈ 5 h) | Init, Supabase, Vercel, simulateur et client auth (M1) ; layout (M3) ; règles métier en modules purs (M2, M4) | REC-01 à 05 passent en local | |
-| **2 – Parcours** (≈ 7 h) | F2 à F5 back et front (M2, M3) ; F6 admin (M4) | REC-06 à 13 passent | |
-| **3 – Qualité** (≈ 4 h) | Revue croisée, campagne de recette complète, corrections, L5 et L6 ; SHOULD si capacité | Zéro anomalie critique | |
-| **4 – Soutenance** (≈ 3 h) | L7, support L8, répétition de la démo (connexion + 401 ou 503) | Démo fluide, chacun sait tout expliquer | |
+| **0 – Cadrage** (≈ 2 h) | Lecture des docs, L1, stack, dépôt, ce backlog | Dépôt prêt, L1 et L2 validés | 23 au 25/11 : dépôt initialisé (23/11), répartition des tâches (25/11), L1, L2, L6 (cahier) rédigés le 25/11 (PR #3) ; stack décidée (M1) |
+| **1 – Socle** (≈ 5 h) | Init, Supabase, Vercel, simulateur et client auth (M1) ; layout (M3) ; règles métier en modules purs (M2, M4) | REC-01 à 05 passent en local | 25 au 27/11 : socle M1 (PR #2), base Supabase alimentée (PR #5, #8, #9). REC-01 à 05 conformes en API le 27/11 (48 vérifications du contrat HAC-API-001) |
+| **2 – Parcours** (≈ 7 h) | F2 à F5 back et front (M2, M3) ; F6 admin (M4) | REC-06 à 13 passent | **Partiel au 04/12.** F6 : routes admin protégées (PR #6), unités des défis en liste fermée (PR #12, #16), pages admin ouvertes par l'identité du cookie (PR #25) ; REC-11 et 12 conformes en passe locale. F1 à F5 côté écran : M3 (PR #14, puis application React Native PR #21, 03/12). **F2 à F5 côté serveur : livrées** (préférences PR #24, puis objectifs, défis et progression PR #40, branchées dans les écrans par la PR #42, 04/12) ; REC-06 à 10 vérifiés en API et en lecture à l'écran ; **07/12 (campagne 4, base rejouée)** : écritures REC-06 à 08 et REC-13 conformes en API et à l'écran, REC-04 conforme |
+| **3 – Qualité** (≈ 4 h) | Revue croisée, campagne de recette complète, corrections, L5 et L6 ; SHOULD si capacité | Zéro anomalie critique | Campagne 1 le 27/11 (API, 62 tests unitaires) et audit du dépôt ; campagne 2 le 04/12 (passe HTTP locale, 92 tests) : ANO-01 et ANO-02 **vérifiées** dans un navigateur le 04/12 ; ANO-03 corrigée (PR #36, regroupée dans la PR #41) ; refus admin en 401 ou 403 (PR #37, regroupée dans la PR #41). Revue de la #34 par Xavier le 04/12. Note technique L5 mise à jour le 04/12 (PR #27) |
+| **4 – Soutenance** (≈ 3 h) | L7, support L8, répétition de la démo (connexion + 401 ou 503) | Démo fluide, chacun sait tout expliquer | Support de soutenance L8 en 18 diapositives produit le 27/11 (PR #10, #11) ; à actualiser (mobile, cookie, recette 2) puis répétition : **à faire** |
 
 Chaque itération commence par un point d'équipe de 15 min (M4 l'anime) : ce qui est fini, ce qui bloque, estimations revues, `TODO.md` mis à jour. Chaque séance commence par un tour de 5 min.
 
@@ -72,4 +72,4 @@ Détail dans `CONTRIBUTING.md` ; l'essentiel :
 
 - **Tableau de suivi** : `TODO.md` (tâches par membre, cases cochées dans la PR qui livre) et la liste des PR GitHub (revues, discussions).
 - **Recette et anomalies** : `docs/03-recette.md` (L6).
-- **Journal des arbitrages** : `docs/decisions.md`, une ligne par décision (date, décision, raison, auteur). Arbitrages ouverts au 2026-11-25 : mécanisme du 503 (M1), simulateur local et lancement par le jury (M1, risques R1 et R2 de L1), ré-inscription après LEFT et réactivation d'un objectif SUSPENDED (M2), contenus admin (M4).
+- **Journal des arbitrages** : `docs/decisions.md`, une ligne par décision (date, décision, raison, auteur). Arbitrages ouverts au 2026-11-25 (voir l'état réel dans `docs/decisions.md`) : mécanisme du 503 (M1), simulateur local et lancement par le jury (M1, risques R1 et R2 de L1), ré-inscription après LEFT et réactivation d'un objectif SUSPENDED (M2), contenus admin (M4).

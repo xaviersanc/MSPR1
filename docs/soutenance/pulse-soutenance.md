@@ -161,7 +161,7 @@ Note: Xavier. Le texte d'erreur du service n'est jamais relayé tel quel : PULSE
 - 6:40 | Service coupé : message 503
 :::
 
-Note: Kilian pilote, Emma commente F2 à F5, Alexandre commente l'admin. Préparation la veille : seed rejoué, 503 testé, onglet privé, zoom 125 %. Plan B : démo en local (npm run dev) ou vidéo enregistrée. Déroulé complet : L8 §2.
+Note: Kilian pilote, Emma commente F2 à F5, Alexandre commente l'admin. Préparation la veille : seed rejoué, 503 testé, onglet privé, zoom 125 %. Au 04/12, F2 à F5 sont réelles (routes de M2) ; écritures et 503 rejoués sur une base rejouée le 07/12 (campagne 4, conformes) ; rejouer le seed la veille. Plan B : démo en local (npm run dev) ou vidéo enregistrée. Déroulé complet : L8 §2.
 
 ---
 
@@ -205,18 +205,18 @@ Note: Xavier. Masquer un lien n'est qu'un confort : la preuve, c'est REC-12 en d
 ---
 
 ^ 6 · Recette
-## Treize scénarios officiels, rejoués avant chaque démo
+## Treize scénarios officiels, quatre campagnes de recette
 
 | Bloc | Scénarios | Résultat |
 |---|---|---|
-| Connexion et erreurs | REC-01 à 05 | [à compléter] |
-| Parcours salarié | REC-06 à 10 | [à compléter] |
-| Administration et droits | REC-11 à 13 | [à compléter] |
-| Scénarios complémentaires | REC-S1 à S12 | [à compléter] |
+| Connexion et erreurs | REC-01 à 05 | Conformes en API (48 vérifications) ; REC-04 conforme (07/12) |
+| Parcours salarié | REC-06 à 10 | Conformes en API (42 vérifications) et à l'écran, écritures comprises (07/12) |
+| Administration et droits | REC-11 à 13 | REC-11 et 12 conformes à l'écran (04/12) ; REC-13 conforme en API et à l'écran (07/12) |
+| Complémentaires | REC-S1 à S12 | S1 à S5, S7 à S9 conformes ; S11 local seulement |
 
-Tests automatisés (`npm test`) : [à compléter] passent.
+ANO-01 à 03 vérifiées ; aucune critique ouverte. 145 tests passent ; navigateur : 32 vérifications sur 32.
 
-Note: Alexandre. Donner le nombre d'anomalies trouvées, corrigées, et les écarts restants (L6 §7). Au 27/11 : 60 tests automatisés passent.
+Note: Alexandre. Trois anomalies relevées en campagne 1 : l'espace admin fermé à l'écran (ANO-01, corrigée par le cookie de session, vérifiée à l'écran), la synthèse sans métriques (ANO-02, types tronqués corrigés, test de non-régression, vérifiée à l'écran) et l'écart de la route technique de santé (ANO-03, corrigée : elle ne lit plus les tables du simulateur). Plus rien n'est simulé : dire sans détour ce qui reste à rejouer sur une base rejouée (écritures REC-06 à 08, REC-13, REC-04). Campagne 3 : e2e navigateur du 04/12 sur dev cf7930d. Détail : L6 §2 et §7.
 
 ---
 
@@ -226,10 +226,10 @@ Note: Alexandre. Donner le nombre d'anomalies trouvées, corrigées, et les éca
 - La session expire au bout d'une heure, sans renouvellement
 - Le statut d'un défi est saisi par l'admin, jamais déduit des dates
 - Un défi clôturé ne se rouvre pas ; pas de suppression de défi
-- Pas encore de limitation des tentatives de connexion
+- Limitation des tentatives de connexion en mémoire, par instance (429 après 10 échecs en 15 min)
 - Le service d'auth n'est pas un IAM complet : ni MFA, ni gestion des comptes
 
-Note: Emma. Ajouter la dette constatée et les écarts de recette restants [à compléter, L7].
+Note: Emma. Dette constatée : pas de route de déconnexion côté service ; limite de débit propre à chaque instance ; base de recette partagée (REC-04 coupe aussi la production ; rejoué le 07/12 en 2 s). Corrigées au 04/12 : routes F2 à F5 livrées et branchées (données de démo supprimées), pages admin refusées en 401 ou 403, santé de PULSE sans lecture des tables du simulateur, limitation des tentatives de connexion. Retour d'expérience et avis : à écrire par l'équipe (L7).
 
 ---
 
@@ -281,7 +281,7 @@ Note: Chacun dit en une phrase ce qu'il a écrit lui-même et comment il a utili
 
 Démo en ligne : [à compléter : URL de l'application]
 
-Note: Enchaîner sur l'entretien de 30 minutes. Questions préparées : L8 §3.
+Note: Enchaîner sur l'entretien de 30 minutes. Questions préparées : L8 §3, dont « pourquoi un cookie httpOnly », « pourquoi du mobile » (le sujet n'attend aucune application mobile native : prolongement de M3, pas un livrable) et « qu'est-ce qui est encore simulé ».
 
 ---
 

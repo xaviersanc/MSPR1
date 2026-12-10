@@ -1,0 +1,52 @@
+Recette HAC-API-001 contre http://localhost:3000/api/v1/auth
+
+OK  REC-01  login Alex : HTTP 200
+OK  REC-01  réponse en application/json
+OK  REC-01  propriétés exactes du contrat
+OK  REC-01  identité d'Alex (usr-10027, USER, ACTIVE)
+OK  REC-01  tokenType Bearer, expiresIn 3600, accessToken non vide
+OK  REC-01  aucun mot de passe dans la réponse
+OK  DATA    alex.martin@demo.healthaicoach.fr : 200, USER, usr-10027
+OK  DATA    samira.benali@demo.healthaicoach.fr : 200, USER, usr-10028
+OK  DATA    chloe.nguyen@demo.healthaicoach.fr : 200, USER, usr-10030
+OK  DATA    mehdi.laurent@demo.healthaicoach.fr : 200, USER, usr-10031
+OK  DATA    lea.bernard@demo.healthaicoach.fr : 200, FUNCTIONAL_ADMIN, adm-10001
+OK  REC-02  adresse connue, mauvais mot de passe : HTTP 401 AUTH_INVALID_CREDENTIALS
+OK  REC-02  adresse connue, mauvais mot de passe : corps { code, message } sans trace technique
+OK  REC-02  adresse inconnue : HTTP 401 AUTH_INVALID_CREDENTIALS
+OK  REC-02  adresse inconnue : corps { code, message } sans trace technique
+OK  REC-02  réponses identiques : l'existence du compte ne se déduit pas
+OK  REC-03  Thomas, identifiants corrects : HTTP 403 AUTH_ACCOUNT_DISABLED
+OK  REC-03  Thomas, identifiants corrects : corps { code, message } sans trace technique
+OK  REC-03  Thomas, mauvais mot de passe → 401, pas 403 : HTTP 401 AUTH_INVALID_CREDENTIALS
+OK  REC-03  Thomas, mauvais mot de passe → 401, pas 403 : corps { code, message } sans trace technique
+OK  REC-S1  email absent : HTTP 400 AUTH_BAD_REQUEST
+OK  REC-S1  email absent : corps { code, message } sans trace technique
+OK  REC-S1  password absent : HTTP 400 AUTH_BAD_REQUEST
+OK  REC-S1  password absent : corps { code, message } sans trace technique
+OK  REC-S1  email vide : HTTP 400 AUTH_BAD_REQUEST
+OK  REC-S1  email vide : corps { code, message } sans trace technique
+OK  REC-S1  password vide : HTTP 400 AUTH_BAD_REQUEST
+OK  REC-S1  password vide : corps { code, message } sans trace technique
+OK  REC-S1  email null : HTTP 400 AUTH_BAD_REQUEST
+OK  REC-S1  email null : corps { code, message } sans trace technique
+OK  REC-S1  corps vide : HTTP 400 AUTH_BAD_REQUEST
+OK  REC-S1  corps vide : corps { code, message } sans trace technique
+OK  REC-S1  corps non JSON : HTTP 400 AUTH_BAD_REQUEST
+OK  REC-S1  corps non JSON : corps { code, message } sans trace technique
+OK  REC-S1  propriété supplémentaire ignorée : 200
+OK  REC-05  /me avec le jeton : HTTP 200
+OK  REC-05  /me : propriétés exactes, sans jeton
+OK  REC-05  /me : même identité que /login
+OK  REC-05  /me : aucun mot de passe ni jeton
+OK  REC-05  /me sans en-tête : HTTP 401 AUTH_INVALID_TOKEN
+OK  REC-05  /me sans en-tête : corps { code, message } sans trace technique
+OK  REC-05  /me jeton inventé : HTTP 401 AUTH_INVALID_TOKEN
+OK  REC-05  /me jeton inventé : corps { code, message } sans trace technique
+OK  REC-05  /me schéma autre que Bearer : HTTP 401 AUTH_INVALID_TOKEN
+OK  REC-05  /me schéma autre que Bearer : corps { code, message } sans trace technique
+OK  REC-05  /me Bearer vide : HTTP 401 AUTH_INVALID_TOKEN
+OK  REC-05  /me Bearer vide : corps { code, message } sans trace technique
+OK  REC-11  Léa : /me renvoie FUNCTIONAL_ADMIN
+
+Tout est conforme.

@@ -167,6 +167,8 @@ Points de lecture :
    | `SUPABASE_SECRET_KEY` | clé secrète `sb_secret_...` |
    | `AUTH_SERVICE_URL` | URL publique du déploiement (ex. `https://pulse-xxx.vercel.app`) |
 
+   La commande de build (`npm run build`) construit d'abord l'espace utilisateur React Native (`mobile/`, export web dans `public/`, voir `scripts/build-front.mjs`), puis Next. Les variables `EXPO_PUBLIC_*` finissent dans le navigateur : jamais de secret.
+
 3. *Deploy*. `main` déploie en production, chaque PR obtient une URL de preview.
 4. Une fois l'URL connue, mettre à jour `AUTH_SERVICE_URL` puis *Redeploy*.
 
@@ -181,7 +183,15 @@ Commande : `npm run auth:503 -- on` (indisponible), `-- off` (normal), `-- statu
 `update app_settings set value = 'true', updated_at = now() where key = 'auth_service_unavailable';`
 
 
-## 5. Points d'attention
+## 5. Base de recette (campagne 2)
+
+REC-04 coupe le service d'auth pour **tous** ceux qui utilisent la même base, production comprise. Décision d'équipe : pas de second projet Supabase, la recette se joue sur la base commune.
+
+- **Base commune** : prévenir l'équipe, jouer REC-04 en dernier, puis exécuter `npm run auth:503 -- off` et vérifier avec `-- status`. Ne jamais laisser le 503 actif.
+
+Avant la campagne (REC-06, 07, 08, 13 modifient les données) : `npm run db:reset-data -- --yes` supprime les lignes absentes du seed et toutes les sessions, rejoue le seed et remet l'interrupteur 503 sur « disponible », sans toucher au schéma. Comme la base est commune, prévenir l'équipe avant (les données ajoutées pendant les essais disparaissent) ; le script affiche l'hôte visé et exige `--yes`. Ensuite `db/verify.sql`. Pour repartir aussi du schéma : `db/reset.sql`, `db/schema.sql`, `npm run db:seed`. Contrôle rapide : `GET /api/health` renvoie `seeded`.
+
+## 6. Points d'attention
 
 - **`AUTH_SERVICE_URL` et previews** : PULSE appelle le service d'auth par HTTP sur cette URL. Mettre l'URL de production stable. Les URL *preview* sont protégées par défaut (Vercel Authentication) : un appel serveur vers une preview recevrait une page de connexion Vercel, donc un 503. Sur une preview, pointer `AUTH_SERVICE_URL` vers la production, ou désactiver la protection pour les previews.
 

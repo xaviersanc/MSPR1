@@ -17,8 +17,8 @@ export default function Administration() {
   return (
     <Screen>
       <View style={{ marginTop: 24, gap: 16 }}>
-        <H1>Bonjour {identity.displayName.split(' ')[0]}</H1>
-        <Card tone="blue">
+        <H1>Bonjour {identity.displayName.split(' ')[0]}.</H1>
+        <Card raised>
           <Alert message={{ tone: 'info', title: 'Espace d’administration', text: 'L’administration des défis se fait depuis l’interface web de PULSE.' }} />
           <P muted size="sm">L’administration fonctionnelle ne donne aucun accès aux objectifs, préférences ou progressions individuelles.</P>
           <Row>

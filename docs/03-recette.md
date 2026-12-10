@@ -34,23 +34,25 @@ Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
 | REC-01 | Connexion Alex Martin (USER) | M1 | OK (API) | 27/11 |  |
 | REC-02 | Mauvais identifiants (401, sans fuite d'existence) | M1 | OK (API) | 27/11 |  |
 | REC-03 | Compte DISABLED Thomas Roy (403) | M1 | OK (API) | 27/11 |  |
-| REC-04 | Service indisponible (503) | M1 | Non exécuté |  |  |
+| REC-04 | Service indisponible (503) | M1 | OK (API, interrupteur en base, 503 actif 2 s, connexion rétablie sans redéploiement) | 07/12 |  |
 | REC-05 | Vérification de session `/me` | M1 | OK (API) | 27/11 |  |
-| REC-06 | Modifier les préférences (pref-001) | M2 | Bloqué |  |  |
-| REC-07 | Créer un objectif puis changer son état ou sa progression | M2 | Bloqué |  |  |
-| REC-08 | Rejoindre un défi OPEN (chl-005) | M2 | Bloqué |  |  |
-| REC-09 | Refus sur défi CLOSED (chl-004) | M2 | Bloqué |  |  |
-| REC-10 | Synthèse de progression | M2 | Bloqué |  | ANO-02 |
-| REC-11 | Accès admin (Léa Bernard) | M4 | OK (API), KO (écran) | 27/11 | ANO-01 |
-| REC-12 | USER refusé en admin (accès direct) | M1 | OK (API) ; écran à revérifier après ANO-01 | 27/11 |  |
-| REC-13 | Créer ou modifier un défi | M4 | Bloqué (écran), non exécuté (API) | 27/11 | ANO-01 |
-| REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | S1, S2, S9 OK ; S11 OK en local (Vercel à faire) ; autres à faire | 27/11 |  |
+| REC-06 | Modifier les préférences (pref-001) | M2 | OK (API, base rejouée), OK (écran : Soir enregistré et conservé après rechargement) | 07/12 |  |
+| REC-07 | Créer un objectif puis changer son état ou sa progression | M2 | OK (API, base rejouée), OK (écran : création, progression 10/30, suspension, conservées après rechargement) | 07/12 |  |
+| REC-08 | Rejoindre un défi OPEN (chl-005) | M2 | OK (API, base rejouée), OK (écran : chl-005 rejoint, requête rejouée 409, une seule participation ACTIVE) | 07/12 |  |
+| REC-09 | Refus sur défi CLOSED (chl-004) | M2 | OK (API et e2e navigateur : 409) | 04/12 |  |
+| REC-10 | Synthèse de progression | M2 | OK (écran, e2e navigateur : états vides explicites, aucun classement) | 04/12 | ANO-02 |
+| REC-11 | Accès admin (Léa Bernard) | M4 | OK (API), OK (écran, passe visuelle 04/12) | 04/12 | ANO-01 |
+| REC-12 | USER refusé en admin (accès direct) | M1 | OK (API), OK (écran, passe visuelle 04/12) | 04/12 |  |
+| REC-13 | Créer ou modifier un défi | M4 | OK (API et écran, base rejouée : chl-006 modifié, « Marche du midi » créé, vu en OPEN et rejoint par Alex) | 07/12 | ANO-01 |
+| REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | S1 à S5, S7 à S9 OK ; S11 OK en local, Vercel à faire ; S6 vu en campagne 3 (404) ; S10, S12 à faire | 07/12 |  |
 
-Campagne 1 (27/11, M4, en local) : 48 vérifications du contrat d'authentification et 14 vérifications de l'API admin, toutes conformes ; 62 tests unitaires verts. **Pas encore de passe dans l'interface.** Scénarios en attente :
+**Campagne 4 (07/12, M4, en local, `dev` 90135c9, base commune remise à l'état du seed avant et après)** : contrat d'auth 48/48, REC-04 4/4, API métier 42/42 (données d'Alex remises en état), REC-13 en API 8/8, passe à l'écran REC-06, 07, 08, 13, S3, S5, S8 conforme, S11 en local conforme, `npm test` 145/145. Preuves : `docs/recette/2026-12-07-*.txt`. Restent : S11 sur Vercel, S10, S12.
+
+Campagne 1 (27/11, M4, en local) : 48 vérifications du contrat d'authentification et 14 vérifications de l'API admin, toutes conformes ; 62 tests unitaires verts. Les passes dans l'interface sont décrites plus bas (campagne 2, passe visuelle du 04/12) et en campagne 3 (§7, e2e navigateur sur `dev` cf7930d). Scénarios encore en attente avant la campagne 4 (levés le 07/12, sauf S11 sur Vercel) :
 
 - **REC-04** et **REC-13 (API)** : non exécutés volontairement. L'interrupteur du 503 est en base, donc il rendrait aussi la production indisponible ; REC-13 crée un défi dans la base commune. À faire sur une base rejouée, au moment convenu avec l'équipe.
-- **REC-06 à 10** : bloqués tant que les routes de M2 ne sont pas livrées (les écrans F2 à F5 utilisent un backend simulé dans le navigateur, voir L5).
-- **REC-11 et 13 à l'écran** : bloqués par ANO-01.
+- **REC-06 à 10, écritures à l'écran** : les routes de M2 sont livrées et branchées (PR #24, #40, #42, faux backend supprimé) ; reste à rejouer l'enregistrement d'une préférence, la création et le changement d'état d'un objectif, rejoindre et quitter un défi, sur une base rejouée (S3, S5, S8 aussi).
+- **REC-11 et 12 à l'écran** : vérifiés le 04/12 (ANO-01 levée). **REC-13 à l'écran** : page de création accessible, création à rejouer sur une base rejouée.
 
 ## 3. Scénarios
 
@@ -129,9 +131,9 @@ Campagne 1 (27/11, M4, en local) : 48 vérifications du contrat d'authentificati
 
 | ID | Scénario | Description | Critique ? | Statut | Correctif (PR / commit) |
 |---|---|---|---|---|---|
-| ANO-01 | REC-11, REC-13 | Espace admin inaccessible à l'écran, même pour Léa : « session expirée ». Les pages `app/admin`, rendues côté serveur, ne reçoivent pas le jeton (rangé en `sessionStorage`) ; `lib/admin/identity.js` renvoie `null`. L'API admin fonctionne. Jira KAN-7 | Oui (empêche REC-11 et 13 à l'écran) | Ouverte | Choix du mécanisme de session à faire avec M1 et M3 (voir L5, Limites) |
-| ANO-02 | REC-10 | Aucune métrique affichée dans la synthèse : `services/api/demoData.js` contient `WEEKLY_ACT` et `STREAK_DAY` au lieu de `WEEKLY_ACTIVE_DAYS` et `STREAK_DAYS` (attendus par l'écran et présents dans `db/seed-data.json`) | Oui (REC-10 attend met-001 et met-002) | Ouverte | |
-| ANO-03 | Revue §6 | `app/api/health` lit les tables `users` et `app_settings` du simulateur (comptage seulement, aucune donnée renvoyée). Écart avec « PULSE ne lit jamais les tables du simulateur » | Non (route technique, aucune donnée exposée) | Ouverte | À arbitrer avec M1 : déplacer le contrôle dans le service d'auth, ou consigner l'écart |
+| ANO-01 | REC-11, REC-13 | Espace admin inaccessible à l'écran, même pour Léa : « session expirée ». Les pages `app/admin`, rendues côté serveur, ne reçoivent pas le jeton (rangé en `sessionStorage`) ; `lib/admin/identity.js` renvoie `null`. L'API admin fonctionne. Jira KAN-7 | Oui (empêche REC-11 et 13 à l'écran) | **Vérifiée (04/12)** | Cookie de session `httpOnly` (M3, b592045) puis identité des pages admin branchée dessus : PR #25, commit 1b30ee7. Rejoué dans un navigateur le 04/12 : Léa voit l'espace admin, Alex « Accès réservé », sans session « Connexion nécessaire » |
+| ANO-02 | REC-10 | Aucune métrique affichée dans la synthèse : `services/api/demoData.js` contient `WEEKLY_ACT` et `STREAK_DAY` au lieu de `WEEKLY_ACTIVE_DAYS` et `STREAK_DAYS` (attendus par l'écran et présents dans `db/seed-data.json`) | Oui (REC-10 attend met-001 et met-002) | **Vérifiée (04/12)** | 8813ef7 (M3). Test de non-régression `tests/demo-data.test.js` (sur `mobile/src/api/demoData.js` depuis la PR #35). Rejoué à l'écran le 04/12 : la progression d'Alex affiche « Jours actifs : 5 jours » et « Série en cours : 4 jours » (met-001, met-002) |
+| ANO-03 | Revue §6 | `app/api/health` lit les tables `users` et `app_settings` du simulateur (comptage seulement, aucune donnée renvoyée). Écart avec « PULSE ne lit jamais les tables du simulateur » | Non (route technique, aucune donnée exposée) | **Vérifiée** (04/12, `dev` cf7930d) | `/api/health` contrôle la table `challenges` de PULSE et ne lit plus aucune table du simulateur ; test `tests/health.test.js`. Vérifiée en campagne 3 : e2e navigateur et `tests/health.test.js` |
 
 Statuts : Ouverte → Corrigée → Vérifiée (scénario rejoué OK). Toute anomalie critique doit être **Vérifiée** avant la revue de version.
 
@@ -155,7 +157,7 @@ Certains critères ne se voient pas à l'écran ; ils sont vérifiés une fois, 
 
 - [x] Aucun secret dans le dépôt : `git grep -nE "service_role|eyJ|sk_|password\s*[:=]"` ne trouve que des exemples ou les mots de passe de démonstration (ACC-SEC-01).
 - [x] Un seul module appelle le service d'authentification, via `AUTH_SERVICE_URL` (ACC-AUTH-10, 11, ACC-QUAL-02).
-- [ ] **Écart ANO-03** (`app/api/health`). Le code de PULSE ne lit jamais les tables du simulateur (`users`, `sessions`, `app_settings`) (ACC-AUTH-10, condition bloquante).
+- [x] **ANO-03 corrigée et vérifiée (campagne 3)** (`app/api/health`, commit 8732467). Avant correction : écart accepté. Le code de PULSE ne devrait jamais lire les tables du simulateur (`users`, `sessions`, `app_settings`) (ACC-AUTH-10, condition bloquante). La route technique `/api/health` lit `app_settings` (une ligne) et compte les lignes de `users`, sans renvoyer aucune donnée, pour signaler une base sans seed (503 `degraded`). Aucune page ni route métier ne lit ces tables. Accepté pour V1 car non critique ; V2 : déplacer ce contrôle dans le service d'auth.
 - [x] Code de PULSE et code du simulateur dans des dossiers distincts (ACC-QUAL-01).
 - [x] Chaque route admin appelle `requireRole('FUNCTIONAL_ADMIN')` côté serveur (ACC-SEC-04).
 
@@ -163,4 +165,33 @@ Certains critères ne se voient pas à l'écran ; ils sont vérifiés une fois, 
 
 <!-- À compléter en fin de campagne : écarts acceptés (non critiques), limites connues de V1, renvoi vers L7. -->
 
-Au 27/11 (campagne 1) : deux anomalies critiques ouvertes (ANO-01, ANO-02), à corriger et à **vérifier** avant la revue de version. Limites connues de V1 : voir L5 (note technique, « Limites connues ») et L7.
+**Campagne 4 (07/12, M4, en local, `dev` 90135c9)** : base commune remise à l'état du seed (`npm run db:reset-data -- --yes`) avant la campagne, entre l'API et l'écran, et à la fin (`/api/health` : `seeded`). Application lancée avec `npm run dev`, écrans pilotés dans un navigateur à 1280 px.
+
+| Passe | Résultat | Preuve |
+|---|---|---|
+| Contrat HAC-API-001 (REC-01 à 03, 05, S1, rôle de Léa) | 48/48 | `2026-12-07-auth.txt` |
+| REC-04 par l'interrupteur (`npm run auth:503 -- on`, puis `off`) | 4/4 ; 503 `AUTH_SERVICE_UNAVAILABLE` sur `/login` et `/me`, corps sans trace technique ; actif 2 s (14:07:51 → 14:07:53), connexion à nouveau 200 sans redéploiement | `2026-12-07-rec04-503.txt` |
+| API métier (REC-06 à 10, S3 à S5, S7, S8) | 42/42, données d'Alex remises comme au départ | `2026-12-07-metier.txt` |
+| REC-13 en API (Léa modifie chl-006, crée « Marche du midi », Alex le voit en OPEN et le rejoint ; S9 : chl-004 409) | 8/8 | `2026-12-07-rec13.txt` |
+| Écran : REC-06, 07, 08, 13, S3, S5, S8 ; S11 en local | conforme | `2026-12-07-ecran.txt` |
+
+Le script de REC-04 se termine par une assertion de Node sous Windows (`UV_HANDLE_CLOSING`, code 127) **après** son verdict : défaut de l'environnement, sans effet sur les vérifications. Aucune anomalie nouvelle. Restent : S11 sur Vercel (après déploiement), S10 (jeton expiré, M3), S12 (contenus, SHOULD).
+
+**Campagne 2 (04/12, M4, en local)** : application lancée avec `next start` sur le commit `7e28a1e` (branche `M4`), service d'auth et base partagés par `.env.local`. Passe HTTP sur les pages rendues côté serveur (pas encore de passe visuelle dans un navigateur) :
+
+| Cas | Résultat observé |
+|---|---|
+| Léa (`FUNCTIONAL_ADMIN`) connectée par `POST /api/session` | Cookie `pulse_session` posé en `HttpOnly`, corps sans jeton ; `/admin` et `/admin/defis/nouveau` affichent « Administration PULSE » ; `/api/admin/challenges` : 200 |
+| Alex (`USER`) | `/admin` et `/admin/defis/nouveau` affichent « Accès réservé » ; `/api/admin/challenges` : 403 `FORBIDDEN` |
+| Thomas (`DISABLED`) | Connexion refusée (403), aucun cookie ; `/admin` : « Connexion nécessaire » |
+| Sans cookie | `/admin` : « Connexion nécessaire » ; `/api/admin/challenges` : 401 `AUTH_INVALID_TOKEN` |
+
+Les pages de refus répondaient en HTTP 200 (le contenu admin n'était pas rendu) : corrigé dans la PR #37 (regroupée dans la PR #41, fusionnée dans `dev`), vérifié sur un build local : sans cookie ou cookie falsifié 401, USER 403, Léa 200. Autres vérifications du 04/12 : `scripts/recette-auth.mjs` 48/48, `npm test` 92/92, `next build` sans erreur. Non exécutés, comme en campagne 1 : REC-04, REC-13 en API (base commune), REC-S11 (journaux Vercel), REC-06 à 10 (routes de M2 alors absentes ; livrées depuis, voir campagne 3).
+
+**Écarts acceptés pour V1** : aucun au 04/12 (ANO-03 vérifiée en campagne 3). **Limites connues** : voir L5 (note technique, « Limites connues ») et L7.
+
+**Passe visuelle (04/12, bloc web Wave, application locale `M4` 58ea109)** : Léa se connecte et voit « Administration PULSE » avec 6 défis ; le défi clôturé `chl-004` est en « Consulter » (« n'est plus modifiable ») ; le formulaire de création propose des listes fermées (catégorie, statut, unité). Le cookie `pulse_session` n'est pas lisible par le JavaScript de la page (`sessionStorage` : un drapeau, pas de jeton). Déconnectée, `/admin` affiche « Connexion nécessaire » ; Alex (USER) obtient « Accès réservé ». Constats mineurs traités : bandeau de confidentialité rouge (PR #38, regroupée dans la PR #41) ; capture d'écran bloquée deux fois par le bloc masqué. Les REC-06 à 10 : route F2 des préférences livrée (PR #24), à rejouer sur la base, sans modifier les données partagées sans accord ; REC-07 à 10 : routes de M2 absentes.
+
+**Bilan des anomalies au 04/12** : ANO-01 et ANO-02 **vérifiées** ; ANO-03 **vérifiée** (campagne 3) ; refus admin en HTTP 401 ou 403 corrigé (PR #37, regroupée dans la PR #41) et vérifié en campagne 3. Aucune anomalie critique ouverte.
+
+**Campagne 3 (04/12, `dev` cf7930d, e2e navigateur sur la base commune, lecture seule)** : 32 vérifications sur 32 conformes, à 1280 et 375 px, avec 22 captures ; `npm test` 145/145. F2 à F5 s'appuient sur les routes de M2 (plus de données simulées) : objectif d'un autre utilisateur 404, thème hors liste 400, cible 0 400, défis CLOSED et UPCOMING 409. Admin : Léa 200, USER 403, sans session 401, défi CLOSED en lecture seule, aucune donnée personnelle. 503 : message distinct vérifié avec une seconde instance dont `AUTH_SERVICE_URL` est injoignable (l'interrupteur en base n'a pas été touché). **Non rejoué** (écritures sur la base commune) : REC-06 (enregistrer), REC-07 (créer, mettre à jour, suspendre), REC-08 (rejoindre), REC-13 (créer ou modifier un défi), S3, S5, S8, REC-04 par l'interrupteur, REC-S11 (journaux Vercel) : à jouer sur une base rejouée. Captures et résultats bruts : rapport d'audit du 04/12 (`resultats.json`, 22 PNG).

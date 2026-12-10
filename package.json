@@ -5,14 +5,18 @@
   "version": "0.1.0",
   "description": "PULSE V1 - Coach & Challenges (MSPR TPRE501)",
   "engines": {
-    "node": ">=20"
+    "node": "^22.13.0 || >=24.3.0"
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "predev": "node scripts/build-front.mjs --if-absent",
+    "build": "node scripts/build-front.mjs && next build",
+    "build:front": "node scripts/build-front.mjs",
+    "dev:front": "npm --prefix mobile run web",
     "start": "next start",
     "test": "node --test",
     "db:seed": "node --env-file=.env.local scripts/seed.mjs",
+    "db:reset-data": "node --env-file=.env.local scripts/reset-recette.mjs",
     "auth:503": "node --env-file=.env.local scripts/toggle-503.mjs"
   },
   "dependencies": {

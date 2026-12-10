@@ -12,7 +12,7 @@ import {
 } from '../../components/ui';
 import { LABELS, actionMessage, formatNumber, formatPeriod, percent } from '../../lib/labels';
 import { useLoad } from '../../session/useLoad';
-import { colors, tones } from '../../theme';
+import { colors, fonts, tones } from '../../theme';
 
 // Indicateurs affichés en état vide s'ils manquent (cas de démo : Alex n'en a aucun).
 const OPTIONAL_METRICS = [
@@ -37,14 +37,14 @@ export default function Progression() {
   );
 }
 
-function Kpi({ label, value, tone }) {
+// Chiffre du registre : filet d'encre, intitulé en capitales, grand chiffre en serif (plus de cartes colorées).
+function Kpi({ label, value }) {
   return (
-    <Card style={{ borderColor: tones[tone].decor }}>
-      <View accessible accessibilityLabel={`${label} : ${value}`}>
-        <P size="sm" muted bold>{label}</P>
-        <P bold style={{ fontSize: 26, color: tones[tone].text }}>{value}</P>
-      </View>
-    </Card>
+    <View accessible accessibilityLabel={`${label} : ${value}`}
+      style={{ borderTopWidth: 2, borderTopColor: colors.navy, paddingTop: 10, gap: 2 }}>
+      <P size="xs" bold style={{ textTransform: 'uppercase', letterSpacing: 1.4 }}>{label}</P>
+      <P style={{ fontFamily: fonts.serif, fontSize: 34, lineHeight: 40, fontWeight: '600' }}>{value}</P>
+    </View>
   );
 }
 
@@ -55,14 +55,14 @@ function Summary({ data }) {
   return (
     <>
       <Grid columns={4} minWidth={1024}>
-        <Kpi key="a" label="Jours actifs" value={show(metric('WEEKLY_ACTIVE_DAYS'))} tone="blue" />
-        <Kpi key="s" label="Série en cours" value={show(metric('STREAK_DAYS'))} tone="teal" />
-        <Kpi key="g" label="Objectifs actifs" value={String(data.counts.activeGoals)} tone="green" />
-        <Kpi key="d" label="Défis actifs" value={String(data.counts.activeParticipations)} tone="orange" />
+        <Kpi key="a" label="Jours actifs" value={show(metric('WEEKLY_ACTIVE_DAYS'))} />
+        <Kpi key="s" label="Série en cours" value={show(metric('STREAK_DAYS'))} />
+        <Kpi key="g" label="Objectifs actifs" value={String(data.counts.activeGoals)} />
+        <Kpi key="d" label="Défis actifs" value={String(data.counts.activeParticipations)} />
       </Grid>
 
       <Grid columns={2}>
-        <Card key="goals" tone="blue">
+        <Card key="goals">
           <H2>Mes objectifs</H2>
           {data.goals.length === 0 && (
             <P size="sm" muted>Aucun objectif pour le moment.{' '}
@@ -73,13 +73,13 @@ function Summary({ data }) {
             <View key={g.goalId} style={{ gap: 6 }}>
               <ProgressMeta
                 left={<Row><P size="sm">{g.label}</P><StatusBadge kind="goal" status={g.status} /></Row>}
-                right={<P size="sm" bold style={{ color: colors.blueStrong }}>{percent(g.currentValue, g.targetValue)} %</P>} />
-              <ProgressBar current={g.currentValue} target={g.targetValue} tone={g.status === 'CLOSED' ? 'green' : 'blue'} label={g.label} />
+                right={<P size="sm" bold style={{ color: colors.tealStrong }}>{percent(g.currentValue, g.targetValue)} %</P>} />
+              <ProgressBar current={g.currentValue} target={g.targetValue} tone={g.status === 'CLOSED' ? 'green' : 'teal'} label={g.label} />
             </View>
           ))}
         </Card>
 
-        <Card key="participations" tone="teal">
+        <Card key="participations">
           <H2>Mes participations</H2>
           {data.participations.length === 0 && (
             <P size="sm" muted>Aucune participation pour le moment.{' '}

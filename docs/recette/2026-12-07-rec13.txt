@@ -1,0 +1,10 @@
+OK  REC-13   jetons Léa et Alex obtenus
+OK  REC-13   (a) Léa modifie la description de chl-006 → HTTP 200
+OK  REC-13   (a) description conservée à la relecture
+OK  REC-13   (b) Léa crée « Marche du midi » → HTTP 201, chl-29096281
+OK  REC-13   (b) liste admin : 7 défis, le nouveau présent
+OK  REC-13   Alex voit « Marche du midi » en OPEN
+OK  REC-13   Alex rejoint le nouveau défi → HTTP 201
+OK  REC-S9   chl-004 (CLOSED) non modifiable → HTTP 409
+
+Toutes les vérifications sont conformes.

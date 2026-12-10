@@ -1,59 +1,63 @@
 /* =====================================================================
-   PULSE V1 – Charte graphique (design tokens)
-   Source : HAC-UX-001 (couleurs relevées sur les écrans de référence)
-            HAC-PROD-001 §8 (sobre, rassurant, accessible, responsive)
-   Règle : couleur "brand" = décor (aplats, bordures, barres, icônes)
-           couleur "strong" = texte et boutons (contraste WCAG AA >= 4.5:1)
+   PULSE V1 – Charte graphique (design tokens) · refonte « éditorial chaleureux »
+   Identité : logo HealthAI Coach (HAC-UX-001). Son vert-teal est l'unique couleur d'accent,
+   son hexagone et sa ligne de pouls sont les motifs. Papier crème, encre chaude, angles droits,
+   ombres décalées sans flou : pas de cartes arrondies ni de fonds pastel.
+   Règle : couleur "brand" = décor (filets, graduations, repères)
+           couleur "strong" = texte et boutons (contraste WCAG AA >= 4.5:1 sur le papier)
+   Les noms de variables historiques sont conservés ; seules leurs valeurs ont changé.
    ===================================================================== */
 :root {
-  /* --- Identité HealthAI Coach (relevé HAC-UX-001) --- */
-  --brand-teal: #1FA79E;        /* primaire : décor, toggles, barres */
-  --brand-teal-strong: #177C75; /* boutons / liens : blanc dessus 5.0:1 */
-  --brand-teal-hover: #12625D;
-  --brand-navy: #0E2B3C;        /* titres, barre de navigation */
-  --brand-navy-2: #163447;
+  /* --- Identité HealthAI Coach --- */
+  --brand-teal: #00A890;        /* vert-teal du logo : décor seulement (2,7:1) */
+  --brand-teal-strong: #0B6E5F; /* boutons / liens : 5,5:1 sur le papier, 6,2:1 pour le blanc dessus */
+  --brand-teal-hover: #085349;
+  --brand-navy: #1E1B16;        /* « encre » : titres, traits (15,3:1) */
+  --brand-navy-2: #3A352C;
 
   /* --- Couleurs sémantiques (décor / texte accessible) --- */
-  --blue: #1687D2;   --blue-strong: #1372B2;   --blue-bg: #EEF5FB;
-  --green: #278B70;  --green-strong: #237B63;  --green-bg: #EAF7F0;
-  --orange: #BE842A; --orange-strong: #946721; --orange-bg: #FFF6E5;
-  --red: #C75A5A;    --red-strong: #BD4040;    --red-bg: #FBEEEE;
-  --grey: #8A99A6;   --grey-strong: #5B6B78;   --grey-bg: #EEF2F5;
-  --teal-bg: #EEF8F7;
+  --blue: #0A3A8C;   --blue-strong: #0A3A8C;   --blue-bg: #E6EBF5;     /* bleu profond du logo : liens, focus */
+  --green: #2F7D5B;  --green-strong: #1E6A49;  --green-bg: #DDEFE5;
+  --orange: #B7791F; --orange-strong: #855614; --orange-bg: #F3E6C9;   /* ocre */
+  --red: #C0553A;    --red-strong: #A33C22;    --red-bg: #F4E3DC;      /* argile */
+  --grey: #8C8473;   --grey-strong: #5A5348;   --grey-bg: #EBE3D2;
+  --teal-bg: #DDEFE9;
 
   /* --- Surfaces et texte --- */
-  --bg-page: #F8FBFC;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F3F7F9;
-  --text: #0E2B3C;
-  --text-muted: #5B6B78;        /* 5.3:1 sur le fond de page */
+  --bg-page: #F6F1E7;           /* papier */
+  --bg-surface: #FBF8F1;        /* fiches */
+  --bg-subtle: #EBE3D2;         /* sable */
+  --text: #1E1B16;
+  --text-muted: #5A5348;        /* 6,8:1 sur le papier */
   --text-on-dark: #FFFFFF;
-  --border: #E3EAEE;            /* séparations décoratives */
-  --border-input: #7D8E9B;      /* contour de champ : >= 3:1 (WCAG 1.4.11) */
-  --focus: #1372B2;
+  --border: #CFC5B0;            /* filets */
+  --border-input: #1E1B16;      /* trait sous les champs : encre pleine (WCAG 1.4.11) */
+  --focus: #0A3A8C;
 
-  /* --- Typographie : pile système (aucune police externe chargée) --- */
+  /* --- Typographie : piles système (aucune police externe chargée) --- */
   --font: "Segoe UI", system-ui, -apple-system, Roboto, "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --fs-xs: 0.75rem;   /* 12 – mentions, légendes */
   --fs-sm: 0.875rem;  /* 14 – labels, texte secondaire */
   --fs-md: 1rem;      /* 16 – texte courant (jamais moins dans un champ) */
-  --fs-lg: 1.25rem;   /* 20 – titres de carte */
-  --fs-xl: 1.5rem;    /* 24 – titres de page (mobile) */
-  --fs-2xl: 2rem;     /* 32 – titres de page (desktop) */
+  --fs-lg: 1.375rem;  /* 22 – titres de fiche */
+  --fs-xl: 2rem;      /* 32 – titres de page (mobile) */
+  --fs-2xl: 2.75rem;  /* 44 – titres de page (desktop) */
   --fw-regular: 400; --fw-semibold: 600; --fw-bold: 700;
-  --lh-tight: 1.2; --lh: 1.5;
+  --lh-tight: 1.15; --lh: 1.5;
 
   /* --- Espacements (base 4 px) --- */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
   --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
 
-  /* --- Formes --- */
-  --radius-sm: 8px;    /* champs, boutons */
-  --radius-md: 12px;   /* cartes */
-  --radius-lg: 16px;   /* panneaux */
-  --radius-pill: 999px;/* badges, toggles */
-  --shadow-sm: 0 1px 2px rgba(14, 43, 60, .06);
-  --shadow-md: 0 4px 16px rgba(14, 43, 60, .08);
+  /* --- Formes : angles droits partout (l'hexagone du logo est la seule forme adoucie) --- */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
+  --shadow-sm: none;                          /* un filet suffit pour une fiche ordinaire */
+  --shadow-md: 4px 4px 0 var(--brand-navy);   /* ombre décalée sans flou : fiche active ou survolée */
+  --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);   /* hexagone du logo */
 
   /* --- Mise en page --- */
   --container: 1200px;
