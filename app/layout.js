@@ -6,7 +6,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
-      <body style={{ fontFamily: 'system-ui, sans-serif', margin: 0 }}>{children}</body>
+      <body style={{ fontFamily: 'system-ui, sans-serif', margin: 0, background: '#F6F1E7', color: '#1E1B16' }}>{children}</body>
     </html>
   );
 }

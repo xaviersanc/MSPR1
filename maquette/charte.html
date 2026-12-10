@@ -48,39 +48,39 @@
   <!-- ================= COULEURS ================= -->
   <section class="section" id="couleurs">
     <h2>Couleurs</h2>
-    <p class="lead">Teintes relevées sur HAC-UX-001. Règle d’accessibilité : la couleur de marque sert au décor (aplats, bordures, barres) et la variante « strong » sert au texte et aux boutons, avec un contraste d’au moins 4,5:1 (WCAG AA).</p>
+    <p class="lead">Refonte « éditorial chaleureux » : le logo HealthAI Coach reste la référence d’identité (son vert-teal est l’unique couleur d’accent ; son hexagone et sa ligne de pouls sont les motifs). Règle d’accessibilité : la couleur de marque sert au décor (filets, graduations, repères) et la variante « strong » sert au texte et aux boutons, avec un contraste d’au moins 4,5:1 (WCAG AA) sur le papier.</p>
 
     <h3 style="margin-bottom:12px">Identité</h3>
     <div class="grid grid-4">
-      <div class="sw"><div class="sw__c" style="background:#1FA79E;color:#0E2B3C">Teal</div><div class="sw__t"><code>--brand-teal</code> #1FA79E<br>Décor, barres, toggles, bordures</div></div>
-      <div class="sw"><div class="sw__c" style="background:#177C75;color:#fff">Teal strong · 5,0:1</div><div class="sw__t"><code>--brand-teal-strong</code> #177C75<br>Boutons primaires, liens</div></div>
-      <div class="sw"><div class="sw__c" style="background:#0E2B3C;color:#fff">Navy · 14,7:1</div><div class="sw__t"><code>--brand-navy</code> #0E2B3C<br>Titres, texte, barre de navigation</div></div>
-      <div class="sw"><div class="sw__c" style="background:#F8FBFC;color:#0E2B3C">Fond de page</div><div class="sw__t"><code>--bg-page</code> #F8FBFC<br>Cartes : blanc #FFFFFF</div></div>
+      <div class="sw"><div class="sw__c" style="background:#00A890;color:#1E1B16">Teal du logo</div><div class="sw__t"><code>--brand-teal</code> #00A890<br>Décor seulement : filets, graduations, repères (2,7:1)</div></div>
+      <div class="sw"><div class="sw__c" style="background:#0B6E5F;color:#fff">Teal strong · 5,5:1</div><div class="sw__t"><code>--brand-teal-strong</code> #0B6E5F<br>Boutons primaires, liens, statuts</div></div>
+      <div class="sw"><div class="sw__c" style="background:#1E1B16;color:#F6F1E7">Encre · 15,3:1</div><div class="sw__t"><code>--brand-navy</code> #1E1B16<br>Titres, texte, filets de structure (l’ancien bleu nuit)</div></div>
+      <div class="sw"><div class="sw__c" style="background:#F6F1E7;color:#1E1B16;border:1px solid #CFC5B0">Papier</div><div class="sw__t"><code>--bg-page</code> #F6F1E7<br>Fiches #FBF8F1 · sable #EBE3D2 · filets #CFC5B0</div></div>
     </div>
 
     <h3 style="margin:24px 0 12px">Sémantique (décor · texte · fond)</h3>
     <div class="grid grid-4">
-      <div class="sw"><div class="sw__c" style="background:#EEF5FB;color:#1372B2;border-bottom:4px solid #1687D2">Information · Objectifs</div><div class="sw__t">#1687D2 · <strong>#1372B2</strong> · #EEF5FB</div></div>
-      <div class="sw"><div class="sw__c" style="background:#EAF7F0;color:#237B63;border-bottom:4px solid #278B70">Succès · Terminé</div><div class="sw__t">#278B70 · <strong>#237B63</strong> · #EAF7F0</div></div>
-      <div class="sw"><div class="sw__c" style="background:#FFF6E5;color:#946721;border-bottom:4px solid #BE842A">Attention · À venir</div><div class="sw__t">#BE842A · <strong>#946721</strong> · #FFF6E5</div></div>
-      <div class="sw"><div class="sw__c" style="background:#FBEEEE;color:#BD4040;border-bottom:4px solid #C75A5A">Erreur</div><div class="sw__t">#C75A5A · <strong>#BD4040</strong> · #FBEEEE</div></div>
+      <div class="sw"><div class="sw__c" style="background:#E6EBF5;color:#0A3A8C;border-bottom:4px solid #0A3A8C">Liens · focus</div><div class="sw__t">#0A3A8C · <strong>#0A3A8C</strong> · #E6EBF5</div></div>
+      <div class="sw"><div class="sw__c" style="background:#DDEFE5;color:#1E6A49;border-bottom:4px solid #2F7D5B">Succès · Terminé</div><div class="sw__t">#2F7D5B · <strong>#1E6A49</strong> · #DDEFE5</div></div>
+      <div class="sw"><div class="sw__c" style="background:#F3E6C9;color:#855614;border-bottom:4px solid #B7791F">Attention · À venir (ocre)</div><div class="sw__t">#B7791F · <strong>#855614</strong> · #F3E6C9</div></div>
+      <div class="sw"><div class="sw__c" style="background:#F4E3DC;color:#A33C22;border-bottom:4px solid #C0553A">Erreur (argile)</div><div class="sw__t">#C0553A · <strong>#A33C22</strong> · #F4E3DC</div></div>
     </div>
     <div class="alert alert--info" style="margin-top:16px">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
-      <div><strong>Écart volontaire par rapport aux écrans de référence</strong>Dans HAC-UX-001, le texte blanc sur teal #1FA79E n’atteint que 2,97:1 (insuffisant). On garde la teinte pour le décor et on fonce les textes et boutons. HAC-UX-001 p.2 l’autorise : « pas une spécification pixel-perfect », et l’accessibilité y est une exigence fixée.</div>
+      <div><strong>Écart volontaire par rapport aux écrans de référence</strong>Les écrans de HAC-UX-001 (teal et bleu nuit, cartes pastel, pilules) sont une « cible fonctionnelle et visuelle, pas une spécification pixel-perfect » (p.2). Ce qui est fixé par Produit est conservé : parcours, informations, hiérarchie des actions, états, confidentialité, accessibilité, <strong>identité HealthAI Coach</strong> (logo, vert-teal). Ce qui est laissé à la squad (composants, interactions, micro-interactions) est redessiné : angles droits, hexagone du logo, filet de pouls, ombres décalées, titres en serif. Texte blanc sur teal du logo : 2,7:1 (insuffisant), d’où le teal « strong » pour les textes et boutons.</div>
     </div>
   </section>
 
   <!-- ================= TYPO ================= -->
   <section class="section" id="typo">
     <h2>Typographie</h2>
-    <p class="lead">Pile de polices système (Segoe UI, system-ui, Roboto…), proche du rendu des écrans de référence. Aucune police externe n’est chargée : pas d’appel à un service tiers, et un affichage immédiat.</p>
+    <p class="lead">Titres en serif système (Iowan Old Style, Palatino, Georgia), texte en sans système (Segoe UI, system-ui, Roboto…). Aucune police externe n’est chargée : pas d’appel à un service tiers, et un affichage immédiat. Embarquer une police libre (OFL) reste possible pour un rendu identique sur tous les postes.</p>
     <div class="card">
-      <div class="type-row"><span class="xs muted">Titre page<br>32 / 700</span><span style="font-size:2rem;font-weight:700;line-height:1.2">Bonjour Alex</span></div>
-      <div class="type-row"><span class="xs muted">Titre mobile<br>24 / 700</span><span style="font-size:1.5rem;font-weight:700">Mes objectifs</span></div>
-      <div class="type-row"><span class="xs muted">Titre carte<br>20 / 700</span><span style="font-size:1.25rem;font-weight:700">Créer un objectif</span></div>
+      <div class="type-row"><span class="xs muted">Titre page<br>serif 44 / 600</span><span style="font-family:var(--font-serif);font-size:2.75rem;font-weight:600;line-height:1.1">Bonjour Alex.</span></div>
+      <div class="type-row"><span class="xs muted">Titre mobile<br>serif 32 / 600</span><span style="font-family:var(--font-serif);font-size:2rem;font-weight:600">Mes objectifs</span></div>
+      <div class="type-row"><span class="xs muted">Titre de fiche<br>serif 22 / 600</span><span style="font-family:var(--font-serif);font-size:1.375rem;font-weight:600">Créer un objectif</span></div>
       <div class="type-row"><span class="xs muted">Texte<br>16 / 400</span><span>Votre espace personnel pour suivre vos objectifs, vos défis et votre progression.</span></div>
-      <div class="type-row"><span class="xs muted">Label<br>14 / 700</span><span class="label">Adresse e-mail</span></div>
+      <div class="type-row"><span class="xs muted">Label<br>12 / 700, capitales</span><span class="label">Adresse e-mail</span></div>
       <div class="type-row"><span class="xs muted">Mention<br>12 / 600</span><span class="cat">Activité · 1 → 28 févr. 2026</span></div>
     </div>
     <p class="small muted" style="margin-top:12px">Les champs de saisie restent en 16 px minimum pour éviter le zoom automatique sur smartphone.</p>
@@ -89,7 +89,7 @@
   <!-- ================= ESPACEMENTS ================= -->
   <section class="section">
     <h2>Espacements et formes</h2>
-    <p class="lead">Grille de 4 px. Rayons : 8 px pour les champs et boutons, 12 px pour les cartes, 16 px pour les panneaux, pilule pour les badges. Cible tactile minimale : 44 px.</p>
+    <p class="lead">Grille de 4 px. <strong>Angles droits partout</strong> : l’hexagone du logo est la seule forme adoucie (statuts, avatar, puces). Une fiche ordinaire est cernée d’un filet ; une fiche active ou survolée prend une ombre décalée sans flou (4 px). Boutons à contour net et ombre décalée : ils « se posent » au survol et « s’enfoncent » au clic. Progression en graduations, comme une règle. Filet de pouls (dégradé bleu profond → vert-teal du logo) en séparateur. Cible tactile minimale : 44 px.</p>
     <div class="card space">
       <div style="width:4px;height:4px"></div><div style="width:8px;height:8px"></div><div style="width:12px;height:12px"></div><div style="width:16px;height:16px"></div><div style="width:24px;height:24px"></div><div style="width:32px;height:32px"></div><div style="width:48px;height:48px"></div>
       <span class="xs muted">4 · 8 · 12 · 16 · 24 · 32 · 48</span>

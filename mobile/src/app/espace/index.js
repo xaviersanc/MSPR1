@@ -7,14 +7,27 @@ import { useCallback } from 'react';
 import { View } from 'react-native';
 import { challenges, goals, preferences, progress } from '../../api';
 import { EspaceScreen } from '../../components/EspaceScreen';
+import { Pulse } from '../../components/Motifs';
 import {
-  Card, Grid, H2, H3, LinkCard, LoadingCard, P, PageHead, ProgressBar, ProgressMeta, Row, StatusBadge, TextLink,
+  Card, Grid, H2, LedgerRow, LoadingCard, P, PageHead, ProgressBar, ProgressMeta, Row, StatusBadge, TextLink,
 } from '../../components/ui';
 import { LABELS, formatNumber, formatPeriod } from '../../lib/labels';
 import { settleDashboard } from '../../lib/dashboard';
 import { useLoad } from '../../session/useLoad';
 import { useSession } from '../../session/SessionProvider';
 import { tones } from '../../theme';
+
+// Phrase d'accueil construite sur les compteurs réels (jamais stockée), sans formule creuse.
+function welcomeLine(data) {
+  const goalsList = data.goals.value;
+  const challengesList = data.challenges.value;
+  if (!goalsList && !challengesList) return 'Votre espace personnel : objectifs, défis et progression.';
+  const nGoals = goalsList?.filter((g) => g.status === 'ACTIVE').length ?? 0;
+  const nChallenges = challengesList?.filter((c) => c.myParticipation?.status === 'ACTIVE').length ?? 0;
+  const goalsPart = nGoals === 0 ? 'Aucun objectif en cours' : `${nGoals} objectif${nGoals > 1 ? 's' : ''} en cours`;
+  const challengesPart = nChallenges === 0 ? 'aucun défi pour le moment' : `${nChallenges} défi${nChallenges > 1 ? 's' : ''} auquel${nChallenges > 1 ? 's' : ''} vous participez`;
+  return `${goalsPart}, ${challengesPart}. Votre espace reste personnel.`;
+}
 
 async function loadDashboard() {
   return settleDashboard({
@@ -38,7 +51,8 @@ export default function Dashboard() {
 
   return (
     <EspaceScreen>
-      <PageHead title={`Bonjour ${firstName}`} subtitle="Voici un aperçu de votre espace personnel." />
+      <PageHead kicker="Mon espace" title={`Bonjour ${firstName}.`}
+        subtitle={status === 'ready' ? welcomeLine(data) : 'Chargement de votre espace…'} />
       {status === 'loading' && <LoadingCard label="Chargement de votre espace…" />}
       {status === 'ready' && <Content data={data} />}
     </EspaceScreen>
@@ -46,16 +60,6 @@ export default function Dashboard() {
 }
 
 const UNAVAILABLE = 'Indisponible pour le moment';
-
-function Kpi({ tone, title, value, link, href }) {
-  return (
-    <LinkCard tone={tone} onPress={() => router.navigate(href)}>
-      <H3>{title}</H3>
-      <P bold style={{ fontSize: 22, color: tones[tone].text }}>{value}</P>
-      <P size="sm" bold style={{ color: tones[tone].text }}>{link}</P>
-    </LinkCard>
-  );
-}
 
 function Content({ data }) {
   const goalsList = data.goals.value;
@@ -65,30 +69,23 @@ function Content({ data }) {
   const streak = data.summary.value?.metrics.find((m) => m.metricType === 'STREAK_DAYS');
   const p = data.prefs.value;
 
-  const goalsKpi = goalsList ? `${activeGoals.length} ${activeGoals.length > 1 ? 'actifs' : 'actif'}` : UNAVAILABLE;
-  const challengesKpi = challengesList
-    ? `${activeChallenges.length} participation${activeChallenges.length > 1 ? 's actives' : ' active'}`
-    : UNAVAILABLE;
-  let progressKpi = UNAVAILABLE;
-  if (data.summary.ok) progressKpi = streak ? `${formatNumber(streak.value)} ${streak.unit} de suivi` : 'Pas encore de suivi';
-  let prefsKpi = UNAVAILABLE;
+  // Chaque ligne du registre : un grand chiffre (ou une phrase courte) et son unité.
+  const goalsRow = goalsList ? [String(activeGoals.length), activeGoals.length > 1 ? 'actifs' : 'actif'] : [UNAVAILABLE];
+  const challengesRow = challengesList ? [String(activeChallenges.length), activeChallenges.length > 1 ? 'participations' : 'participation'] : [UNAVAILABLE];
+  let progressRow = [UNAVAILABLE];
+  if (data.summary.ok) progressRow = streak ? [formatNumber(streak.value), streak.unit] : ['Pas encore de suivi'];
+  let prefsRow = [UNAVAILABLE];
   if (data.prefs.ok) {
-    prefsKpi = p
-      ? `${LABELS.category[p.themePrioritaire]} · rappels ${p.frequenceRappel === 'AUCUN' ? 'désactivés' : `le ${LABELS.moment[p.momentPrefere].toLowerCase()}`}`
-      : 'À définir';
+    prefsRow = p
+      ? [LABELS.category[p.themePrioritaire], `rappels ${p.frequenceRappel === 'AUCUN' ? 'désactivés' : `le ${LABELS.moment[p.momentPrefere].toLowerCase()}`}`]
+      : ['À définir'];
   }
+  const long = (row) => row.length === 1 || row[0].length > 4;
 
   return (
     <>
-      <Grid columns={4} minWidth={1024}>
-        <Kpi key="o" tone="blue" title="Objectifs" value={goalsKpi} link="Voir mes objectifs →" href="/espace/objectifs" />
-        <Kpi key="d" tone="teal" title="Défis" value={challengesKpi} link="Découvrir les défis →" href="/espace/defis" />
-        <Kpi key="p" tone="green" title="Progression" value={progressKpi} link="Voir ma progression →" href="/espace/progression" />
-        <Kpi key="f" tone="navy" title="Préférences" value={prefsKpi} link="Modifier mes préférences →" href="/espace/preferences" />
-      </Grid>
-
       <Grid columns={2}>
-        <Card key="goals">
+        <View key="goals" style={{ gap: 14 }}>
           <Row between>
             <H2>Mes objectifs en cours</H2>
             <TextLink label="Tout voir" accessibilityLabel="Tout voir : mes objectifs" onPress={() => router.navigate('/espace/objectifs')} />
@@ -101,30 +98,43 @@ function Content({ data }) {
           )}
           {activeGoals.map((g) => (
             <View key={g.goalId} style={{ gap: 6 }}>
-              <ProgressMeta left={<P size="sm" bold>{g.label}</P>} right={`${formatNumber(g.currentValue)} / ${formatNumber(g.targetValue)} ${g.unit}`} />
+              <ProgressMeta left={<P bold>{g.label}</P>} right={`${formatNumber(g.currentValue)} / ${formatNumber(g.targetValue)} ${g.unit}`} />
               <ProgressBar current={g.currentValue} target={g.targetValue} label={g.label} />
             </View>
           ))}
-        </Card>
+          <Pulse style={{ marginTop: 8 }} />
+        </View>
 
-        <Card key="challenges">
-          <H2>Mes défis en cours</H2>
-          {!challengesList && <P size="sm" muted>Vos défis ne peuvent pas être affichés pour le moment.</P>}
-          {challengesList && activeChallenges.length === 0 && (
-            <P size="sm" muted>Vous ne participez à aucun défi pour le moment.{' '}
-              <TextLink label="Découvrir les défis" onPress={() => router.navigate('/espace/defis')} />
-            </P>
-          )}
-          {activeChallenges.map((c) => (
-            <View key={c.challengeId} style={{ gap: 4 }}>
-              <Row between><P bold>{c.title}</P><StatusBadge kind="challenge" status={c.status} /></Row>
-              <P size="sm" muted>{LABELS.category[c.category]} · {formatPeriod(c.startDate, c.endDate)}</P>
-              <P bold style={{ fontSize: 20, color: tones.teal.text }}>{formatNumber(c.myParticipation.progressValue)} {c.unit}</P>
-            </View>
-          ))}
-          <P size="xs" muted>Votre progression personnelle. Aucun classement entre salariés.</P>
-        </Card>
+        <View key="ledger" style={{ borderTopWidth: 2, borderTopColor: tones.navy.decor }}>
+          <LedgerRow label="Objectifs" value={goalsRow[0]} unit={goalsRow[1]} small={long(goalsRow)} link="Voir →" onPress={() => router.navigate('/espace/objectifs')} />
+          <LedgerRow label="Défis" value={challengesRow[0]} unit={challengesRow[1]} small={long(challengesRow)} link="Découvrir →" onPress={() => router.navigate('/espace/defis')} />
+          <LedgerRow label="Suivi" value={progressRow[0]} unit={progressRow[1]} small={long(progressRow)} link="Ma progression →" onPress={() => router.navigate('/espace/progression')} />
+          <LedgerRow label="Préférences" value={prefsRow[0]} unit={prefsRow[1]} small link="Modifier →" onPress={() => router.navigate('/espace/preferences')} />
+        </View>
       </Grid>
+
+      <View style={{ gap: 12 }}>
+        <H2>Mes défis en cours</H2>
+        {!challengesList && <P size="sm" muted>Vos défis ne peuvent pas être affichés pour le moment.</P>}
+        {challengesList && activeChallenges.length === 0 && (
+          <P size="sm" muted>Vous ne participez à aucun défi pour le moment.{' '}
+            <TextLink label="Découvrir les défis" onPress={() => router.navigate('/espace/defis')} />
+          </P>
+        )}
+        <Grid columns={2}>
+          {activeChallenges.map((c) => (
+            <Card key={c.challengeId} raised>
+              <StatusBadge kind="challenge" status={c.status} />
+              <H2>{c.title}</H2>
+              <P size="sm" muted style={{ textTransform: 'uppercase', letterSpacing: 1 }}>{LABELS.category[c.category]} · {formatPeriod(c.startDate, c.endDate)}</P>
+              <P style={{ fontSize: 40, lineHeight: 44, fontWeight: '600', color: tones.teal.text }}>
+                {formatNumber(c.myParticipation.progressValue)} <P size="sm" muted>{c.unit}</P>
+              </P>
+              <P size="xs" muted>Votre progression personnelle. Aucun classement entre salariés.</P>
+            </Card>
+          ))}
+        </Grid>
+      </View>
     </>
   );
 }

@@ -13,7 +13,6 @@ import {
 import { LABELS, actionMessage, formatNumber, formatPeriod } from '../../lib/labels';
 import { useLoad } from '../../session/useLoad';
 import { useSession } from '../../session/SessionProvider';
-import { radius } from '../../theme';
 
 function participationLine(c) {
   const p = c.myParticipation;
@@ -71,7 +70,7 @@ export default function Defis() {
   }
 
   const detail = selected && (
-    <Card key="detail" style={{ gap: 16 }}>
+    <Card key="detail" raised style={{ gap: 16 }}>
       <Alert message={message} />
       <ChallengeDetail c={selected} busy={busy} confirmLeave={confirmLeave}
         onJoin={() => run(() => challenges.join(selected.challengeId),
@@ -93,7 +92,7 @@ export default function Defis() {
           <Pressable key={c.challengeId} onPress={() => select(c.challengeId)} accessibilityRole="button"
             aria-pressed={isSelected}
             accessibilityHint="Affiche le détail du défi"
-            style={({ hovered }) => [{ borderRadius: radius.md }, hovered && { opacity: 0.9 }]}>
+            style={({ hovered }) => hovered && { transform: [{ translateX: -1 }, { translateY: -1 }] }}>
             <Card selected={isSelected}>
               <Row between wrap={false}>
                 <View style={{ flexShrink: 1 }}><P bold>{c.title}</P></View>
@@ -112,7 +111,7 @@ export default function Defis() {
 
   return (
     <EspaceScreen scrollRef={scrollRef}>
-      <PageHead title="Défis collectifs" subtitle="Participation volontaire. Vous pouvez quitter un défi à tout moment." />
+      <PageHead kicker="Participation volontaire" title="Défis collectifs" subtitle="Vous pouvez quitter un défi à tout moment." />
       {status === 'loading' && <LoadingCard label="Chargement des défis…" />}
       {status === 'error' && <Alert message={actionMessage(error.code)} />}
       {status === 'ready' && data.length === 0 && (
