@@ -44,7 +44,9 @@ Comptes (mots de passe de démonstration de HAC-DATA-001, jamais d'autres) :
 | REC-11 | Accès admin (Léa Bernard) | M4 | OK (API), OK (écran, passe visuelle 04/12) | 04/12 | ANO-01 |
 | REC-12 | USER refusé en admin (accès direct) | M1 | OK (API), OK (écran, passe visuelle 04/12) | 04/12 |  |
 | REC-13 | Créer ou modifier un défi | M4 | OK (API et écran, base rejouée : chl-006 modifié, « Marche du midi » créé, vu en OPEN et rejoint par Alex) | 07/12 | ANO-01 |
-| REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | S1 à S5, S7 à S9 OK ; S11 OK en local, Vercel à faire ; S6 vu en campagne 3 (404) ; S10, S12 à faire | 07/12 |  |
+| REC-S1 à S12 | Scénarios complémentaires (§3.2) | voir §3.2 | S1, S3 à S10 OK à l’écran sur Vercel (campagne 5) ; S2 OK en campagne 3 ; S11 OK en local, **journaux Vercel non relus** (conforme par revue du code, §8.6) ; S12 non applicable (contenus non livrés) | 11/12 |  |
+
+**Campagne 5 (11/12, M4, e2e navigateur sur Vercel, `main` ed60af2)** : 52 vérifications sur 52 conformes à 1280 et 375 px (REC-01 à 03, 05 à 13, S1, S3 à S10), écritures comprises, base remise à l’identique après chaque largeur ; passe visuelle dans un bloc web Wave conforme. Détail et preuves : §8.6.
 
 **Campagne 4 (07/12, M4, en local, `dev` 90135c9, base commune remise à l'état du seed avant et après)** : contrat d'auth 48/48, REC-04 4/4, API métier 42/42 (données d'Alex remises en état), REC-13 en API 8/8, passe à l'écran REC-06, 07, 08, 13, S3, S5, S8 conforme, S11 en local conforme, `npm test` 145/145. Preuves : `docs/recette/2026-12-07-*.txt`. Restent : S11 sur Vercel, S10, S12.
 
@@ -195,3 +197,68 @@ Les pages de refus répondaient en HTTP 200 (le contenu admin n'était pas rendu
 **Bilan des anomalies au 04/12** : ANO-01 et ANO-02 **vérifiées** ; ANO-03 **vérifiée** (campagne 3) ; refus admin en HTTP 401 ou 403 corrigé (PR #37, regroupée dans la PR #41) et vérifié en campagne 3. Aucune anomalie critique ouverte.
 
 **Campagne 3 (04/12, `dev` cf7930d, e2e navigateur sur la base commune, lecture seule)** : 32 vérifications sur 32 conformes, à 1280 et 375 px, avec 22 captures ; `npm test` 145/145. F2 à F5 s'appuient sur les routes de M2 (plus de données simulées) : objectif d'un autre utilisateur 404, thème hors liste 400, cible 0 400, défis CLOSED et UPCOMING 409. Admin : Léa 200, USER 403, sans session 401, défi CLOSED en lecture seule, aucune donnée personnelle. 503 : message distinct vérifié avec une seconde instance dont `AUTH_SERVICE_URL` est injoignable (l'interrupteur en base n'a pas été touché). **Non rejoué** (écritures sur la base commune) : REC-06 (enregistrer), REC-07 (créer, mettre à jour, suspendre), REC-08 (rejoindre), REC-13 (créer ou modifier un défi), S3, S5, S8, REC-04 par l'interrupteur, REC-S11 (journaux Vercel) : à jouer sur une base rejouée. Captures et résultats bruts : rapport d'audit du 04/12 (`resultats.json`, 22 PNG).
+
+## 8. Campagne 5 : recette de bout en bout sur Vercel (plan)
+
+**Objectif** : rejouer à l'écran, sur la version déployée (`https://mspr-ten.vercel.app`), les parcours complets d'Alex, Thomas et Léa, écritures comprises, à 1280 et 375 px, avec des preuves rejouables. C'est la première campagne jouée sur Vercel : les campagnes 1 à 4 l'étaient en local.
+
+### 8.1 Conditions
+
+| Élément | Valeur |
+|---|---|
+| Cible | `https://mspr-ten.vercel.app` (production), `main` après la PR #52 (ed60af2) ; commit servi à confirmer dans Vercel (Deployments) au moment de la campagne |
+| Base | Base commune Supabase, **non remise au seed** avant la campagne : le script photographie les tables qu'il touche et les remet dans leur état exact après chaque largeur |
+| Outils | (1) `scripts/recette-e2e.mjs` (Playwright, Chromium sans fenêtre, 1280 puis 375 px) : verdict et captures rejouables ; (2) bloc web Wave piloté (`TOOLS/browser.mjs`) : passe visuelle suivie en direct, 1280 px seulement (la largeur d'un bloc ne se règle pas) |
+| Lancement | `npm install --no-save playwright && npx playwright install chromium`, puis `PULSE_URL=https://mspr-ten.vercel.app node --env-file=.env.local scripts/recette-e2e.mjs` |
+| Preuves | `docs/recette/AAAA-MM-JJ-e2e/` : `resultats.json` (une ligne par vérification) et 18 captures (9 écrans par largeur) |
+| Exclus volontairement | REC-04 (l'interrupteur 503 couperait la production ; couvert en campagne 4) ; REC-S2 (exige de changer `AUTH_SERVICE_URL` du déploiement ; couvert en campagne 3 par une seconde instance) ; REC-S12 (contenus : SHOULD non livré, aucune route ni écran) |
+
+**Remise en état de la base** : `db:reset-data` n'est **pas** utilisé (il supprime aussi les lignes hors seed de l'équipe, cf. campagne 4). Avant chaque largeur, le script lit `preferences`, `goals`, `participations` et `challenges` ; après, il supprime les lignes ajoutées et restaure les lignes modifiées, **uniquement** celles d'Alex, de Léa, de chl-006 et du défi « Marche du midi ». Une ligne écrite par un coéquipier pendant la passe n'est ni supprimée ni écrasée : elle apparaît comme écart dans la vérification `BASE` (KO), à examiner à la main. La remise en état s'exécute même si un parcours échoue. Les sessions créées par les connexions (table `sessions` du simulateur) ne sont pas nettoyées, comme lors des campagnes précédentes.
+
+### 8.2 Parcours (pour chaque largeur)
+
+| # | Qui | Parcours à l'écran | Vérifications | Scénarios |
+|---|---|---|---|---|
+| 1 | Anonyme | Connexion avec Alex et un mauvais mot de passe, puis une adresse inconnue | Même message « Adresse e-mail ou mot de passe incorrect », reste sur `/connexion` | REC-02 |
+| 2 | Thomas | Bons identifiants, puis mauvais mot de passe | « Compte désactivé » (403), puis le message du 401 | REC-03 |
+| 3 | Anonyme | Envoi du formulaire vide | « Saisissez votre adresse e-mail. », « Saisissez votre mot de passe. » | REC-S1 |
+| 4 | Alex | Connexion, rechargement | « Bonjour Alex. », aucun lien d'administration ; toujours connecté ; `GET /api/session` 200 sans jeton | REC-01, REC-05 |
+| 5 | Alex | Ma progression (avant toute écriture) | 5 jours actifs, série de 4 jours, états vides des check-ins et de l'hydratation, « Aucun classement entre salariés » | REC-10 |
+| 6 | Alex | Préférences : Matin → Soir, enregistrer, recharger ; thème `YOGA` par l'API | Matin coché au départ, « Préférences enregistrées », Soir conservé ; YOGA 400 | REC-06, REC-S7 |
+| 7 | Alex | Objectif « Marcher 30 minutes » : cible 0, -5, vide, puis 30 ; progression 10 ; suspendre ; recharger. Progression -3 sur goal-001 ; goal-009 | Messages près du champ ; « Objectif créé », 10 / 30, « Objectif suspendu », ordre goal-001, 002, 009, nouveau ; -3 refusé ; goal-009 sans action | REC-07, REC-S8 |
+| 8 | Alex | `goal-003` (Samira) par l'API | 404 en lecture et en modification | REC-S6 |
+| 9 | Alex | Défis : liste, rejoindre chl-005, renvoyer la requête ; chl-004 ; chl-003 ; chl-001 ; chl-002 rejoindre à nouveau puis quitter | 6 défis ; « Défi rejoint », 409, une seule participation active ; chl-004 sans bouton, 409 ; chl-003 « Les inscriptions ouvriront… », 409 ; chl-001 409 ; chl-002 rejoint puis « Vous avez quitté le défi » | REC-08, REC-09, REC-S3 à S5 |
+| 10 | Alex | `/admin` à l'écran ; `POST /api/admin/challenges` avec et sans session | Page 403 sans contenu admin ; API 403 puis 401 | REC-12 |
+| 11 | Alex | Cookie de session supprimé, puis navigation vers « Mes objectifs » | Retour à `/connexion` avec « Session expirée », sans trace technique | REC-S10 |
+| 12 | Léa | Connexion, « Ouvrir l'administration web », `/admin` | « Bonjour Léa. », ouverture de `/admin` ; « Administration PULSE », Léa Bernard • FUNCTIONAL_ADMIN, 6 défis, « Consulter » sur chl-004, aucun nom de salarié | REC-11 |
+| 13 | Léa | Création avec titre vide, cible 0, fin avant début ; chl-004 | Champs en erreur, aucun défi créé ; chl-004 « clôturé », sans formulaire | REC-S9 |
+| 14 | Léa, puis Alex | Modifier la description de chl-006 ; créer « Marche du midi » (ACTIVITE, 01/12 → 07/12, 20 min/jour, OPEN) ; recharger ; Alex le rejoint | « Le défi a été modifié. », « Le défi a été créé. », ligne OPEN avec « Modifier » ; Alex voit le défi et « Défi rejoint » | REC-13 |
+| 15 | Script | Remise en état | Les quatre tables sont identiques à la photo prise avant la largeur | `BASE` |
+
+### 8.3 Passe visuelle (bloc web Wave)
+
+Après la passe automatique, à 1280 px dans un bloc web Wave dédié (fermé à la fin) : parcours 4, 5, 6, 9 (chl-005), 12 et 14, en lecture de l'écran, pour une relecture humaine de la mise en page sur la vraie production. Passe en lecture seule : elle confirme aussi, à l’écran, que la remise en état n’a rien laissé.
+
+### 8.4 Journaux Vercel (REC-S11)
+
+Juste après la campagne (la rétention des journaux Vercel est courte) : Vercel, projet de l'équipe, onglet *Logs*, période de la campagne. Rechercher `DemoPassword`, `AdminDemo`, `password`, `Bearer`, `accessToken`, `pulse_session`, `sb_secret` et les valeurs de bien-être saisies (« Marcher 30 minutes », 10 / 30). Attendu : aucune occurrence. Si l'accès aux journaux n'est pas possible (la CLI Vercel de ce poste n'est pas connectée), S11 sur Vercel est noté *Bloqué*, pas conforme.
+
+### 8.5 Verdict
+
+Campagne conforme si toutes les vérifications du script sont OK aux deux largeurs (code de sortie 0), si la passe visuelle ne montre aucun écart et si S11 est conforme. Un KO ouvre une anomalie (§4). Si la vérification `BASE` échoue, comparer l'écart à la main avant toute autre action, sans lancer `db:reset-data` sans l'accord de l'équipe.
+
+**Couverture** : REC-01 à 03, 05 à 13 et REC-S1, S3 à S10 sont joués, S11 l’est si les journaux Vercel sont accessibles ; REC-04, S2 et S12 sont exclus pour les raisons du §8.1.
+
+### 8.6 Résultats (11/12)
+
+**Exécution** : 11/12 de 11:07 à 11:09, `PULSE_URL=https://mspr-ten.vercel.app`, Chromium sans fenêtre, 1280 puis 375 px. `/api/health` : `seeded` avant la campagne. Recette du contrat d’authentification contre Vercel le même jour : tout conforme ; recette métier API (`scripts/recette-metier.mjs`) contre Vercel : 42/42.
+
+| Passe | Résultat | Preuve |
+|---|---|---|
+| Script e2e, 1280 px (REC-01 à 03, 05 à 13, S1, S3 à S10, remise en état) | 26/26 | `2026-12-11-e2e/sortie.txt`, `resultats.json`, captures `1280-*.png` |
+| Script e2e, 375 px (mêmes parcours) | 26/26 | captures `375-*.png` |
+| Remise en état (`BASE`) | tables `preferences`, `goals`, `participations`, `challenges` identiques à la photo, aux deux largeurs | `sortie.txt` |
+| Passe visuelle, bloc web Wave, 1280 px, lecture seule | conforme : écrans d’Alex dans l’état du seed (moment « matin », pas d’objectif ni de participation laissés par la recette) ; Léa : « Bonjour Léa. » puis `/admin`, 6 défis, chl-004 en « Consulter », aucun nom de salarié | relevé à l’écran |
+| REC-S11 sur Vercel | **non relu** : journaux Vercel non consultés (pas d’accès depuis le poste de recette). Conforme par revue du code : `lib/logger.js` ne laisse sortir que `route`, `status`, `code`, `durationMs`, `reason`, aucun autre `console.*` dans `app/`, `lib/`, `auth/` ; les identifiants passent dans le corps et le jeton dans un cookie, jamais dans l’URL. Relecture des journaux à faire par Xavier si elle est demandée | §8.4 |
+
+Écarts de mise au point du script, sans anomalie de l’application : textes en capitales par CSS (comparaison sans casse) ; après connexion, Léa arrive sur `/administration` (application), qui ouvre `/admin` dans un nouvel onglet par « Ouvrir l’administration web ». **Aucune anomalie nouvelle.** Exclus : REC-04, S2, S12 (§8.1).
