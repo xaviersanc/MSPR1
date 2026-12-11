@@ -1,0 +1,371 @@
+{
+  "app": "https://mspr-ten.vercel.app",
+  "date": "2026-12-11T10:09:21.223Z",
+  "failed": 0,
+  "results": [
+    {
+      "viewport": "1280",
+      "id": "REC-02",
+      "label": "adresse connue / inconnue : même message, pas de session",
+      "ok": true,
+      "detail": "Connexion impossible Adresse e-mail ou mot de passe incorrect. Vérifiez votre saisie et ré"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-03",
+      "label": "Thomas : message « désactivé » ; mauvais mot de passe → message du 401",
+      "ok": true,
+      "detail": "Compte désactivé Ce compte n’est plus autorisé à se connecte"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S1",
+      "label": "champs vides : messages de formulaire",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-01",
+      "label": "Alex arrive dans son espace, sans lien d’administration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-05",
+      "label": "rechargement : toujours connecté ; /api/session 200 sans jeton",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-10",
+      "label": "métriques 5 et 4 jours, états vides explicites, aucun classement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-06",
+      "label": "Matin initial, « Préférences enregistrées », Soir conservé",
+      "ok": true,
+      "detail": "avant Matin=true, après Soir=true"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S7",
+      "label": "thème YOGA → 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S8",
+      "label": "cible 0, -5, vide : message près du champ",
+      "ok": true,
+      "detail": "true,true,true"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-07",
+      "label": "créé, 10 / 30, suspendu et conservé au rechargement, ordre de la liste",
+      "ok": true,
+      "detail": "positions 156,300,441,620"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S8",
+      "label": "progression -3 refusée ; goal-009 sans action",
+      "ok": true,
+      "detail": "actions sur goal-009 : 0"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S6",
+      "label": "goal-003 : lecture et modification refusées (403/404)",
+      "ok": true,
+      "detail": "PATCH 404, GET 404"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-08",
+      "label": "6 défis listés",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-08",
+      "label": "chl-005 rejoint ; second envoi 409 ; une seule participation active",
+      "ok": true,
+      "detail": "HTTP 409, actives 1"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-09",
+      "label": "chl-004 consultable, sans bouton, inscription refusée",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S4",
+      "label": "chl-003 : « inscriptions ouvriront », refus 409",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S3",
+      "label": "chl-001 : seule « Quitter » proposée, doublon refusé 409",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S5",
+      "label": "chl-002 : rejoint puis quitté",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-12",
+      "label": "/admin 403 sans contenu admin ; API 403 (Alex), 401 (sans session)",
+      "ok": true,
+      "detail": "écran 403, API 403/401"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S10",
+      "label": "retour à la connexion avec « Session expirée », sans trace technique",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-11",
+      "label": "Léa : « Bonjour Léa. » puis « Ouvrir l’administration web » vers /admin",
+      "ok": true,
+      "detail": "https://mspr-ten.vercel.app/admin"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-11",
+      "label": "Administration PULSE, Léa Bernard, 6 défis, « Consulter » sur CLOSED, aucune donnée personnelle",
+      "ok": true,
+      "detail": "6 lignes"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-S9",
+      "label": "titre vide, cible 0, fin avant début refusés champ par champ ; chl-004 non modifiable",
+      "ok": true,
+      "detail": "6 champs en erreur, défis 6→6"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-13",
+      "label": "chl-006 modifié ; « Marche du midi » créé, présent après rechargement",
+      "ok": true,
+      "detail": "Marche du midi ACTIVITE OPEN 01/12 → 07/12 Modifier Marche du midi"
+    },
+    {
+      "viewport": "1280",
+      "id": "REC-13",
+      "label": "Alex voit « Marche du midi » ouvert et le rejoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1280",
+      "id": "BASE",
+      "label": "base remise dans son état d’avant la passe",
+      "ok": true,
+      "detail": "tables identiques à la photo"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-02",
+      "label": "adresse connue / inconnue : même message, pas de session",
+      "ok": true,
+      "detail": "Connexion impossible Adresse e-mail ou mot de passe incorrect. Vérifiez votre saisie et ré"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-03",
+      "label": "Thomas : message « désactivé » ; mauvais mot de passe → message du 401",
+      "ok": true,
+      "detail": "Compte désactivé Ce compte n’est plus autorisé à se connecte"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S1",
+      "label": "champs vides : messages de formulaire",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "375",
+      "id": "REC-01",
+      "label": "Alex arrive dans son espace, sans lien d’administration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "375",
+      "id": "REC-05",
+      "label": "rechargement : toujours connecté ; /api/session 200 sans jeton",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-10",
+      "label": "métriques 5 et 4 jours, états vides explicites, aucun classement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "375",
+      "id": "REC-06",
+      "label": "Matin initial, « Préférences enregistrées », Soir conservé",
+      "ok": true,
+      "detail": "avant Matin=true, après Soir=true"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S7",
+      "label": "thème YOGA → 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S8",
+      "label": "cible 0, -5, vide : message près du champ",
+      "ok": true,
+      "detail": "true,true,true"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-07",
+      "label": "créé, 10 / 30, suspendu et conservé au rechargement, ordre de la liste",
+      "ok": true,
+      "detail": "positions 103,247,388,567"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S8",
+      "label": "progression -3 refusée ; goal-009 sans action",
+      "ok": true,
+      "detail": "actions sur goal-009 : 0"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S6",
+      "label": "goal-003 : lecture et modification refusées (403/404)",
+      "ok": true,
+      "detail": "PATCH 404, GET 404"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-08",
+      "label": "6 défis listés",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "375",
+      "id": "REC-08",
+      "label": "chl-005 rejoint ; second envoi 409 ; une seule participation active",
+      "ok": true,
+      "detail": "HTTP 409, actives 1"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-09",
+      "label": "chl-004 consultable, sans bouton, inscription refusée",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S4",
+      "label": "chl-003 : « inscriptions ouvriront », refus 409",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S3",
+      "label": "chl-001 : seule « Quitter » proposée, doublon refusé 409",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S5",
+      "label": "chl-002 : rejoint puis quitté",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "375",
+      "id": "REC-12",
+      "label": "/admin 403 sans contenu admin ; API 403 (Alex), 401 (sans session)",
+      "ok": true,
+      "detail": "écran 403, API 403/401"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S10",
+      "label": "retour à la connexion avec « Session expirée », sans trace technique",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "375",
+      "id": "REC-11",
+      "label": "Léa : « Bonjour Léa. » puis « Ouvrir l’administration web » vers /admin",
+      "ok": true,
+      "detail": "https://mspr-ten.vercel.app/admin"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-11",
+      "label": "Administration PULSE, Léa Bernard, 6 défis, « Consulter » sur CLOSED, aucune donnée personnelle",
+      "ok": true,
+      "detail": "6 lignes"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-S9",
+      "label": "titre vide, cible 0, fin avant début refusés champ par champ ; chl-004 non modifiable",
+      "ok": true,
+      "detail": "6 champs en erreur, défis 6→6"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-13",
+      "label": "chl-006 modifié ; « Marche du midi » créé, présent après rechargement",
+      "ok": true,
+      "detail": "Marche du midi ACTIVITE OPEN 01/12 → 07/12 Modifier Marche du midi"
+    },
+    {
+      "viewport": "375",
+      "id": "REC-13",
+      "label": "Alex voit « Marche du midi » ouvert et le rejoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "375",
+      "id": "BASE",
+      "label": "base remise dans son état d’avant la passe",
+      "ok": true,
+      "detail": "tables identiques à la photo"
+    }
+  ]
+}

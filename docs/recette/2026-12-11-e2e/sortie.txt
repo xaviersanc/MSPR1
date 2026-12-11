@@ -1,0 +1,55 @@
+PULSE https://mspr-ten.vercel.app · santé {"status":"ok","database":"up","data":"seeded"} · captures docs/recette/2026-12-11-e2e
+OK  1280 REC-02  adresse connue / inconnue : même message, pas de session — Connexion impossible Adresse e-mail ou mot de passe incorrect. Vérifiez votre saisie et ré
+OK  1280 REC-03  Thomas : message « désactivé » ; mauvais mot de passe → message du 401 — Compte désactivé Ce compte n’est plus autorisé à se connecte
+OK  1280 REC-S1  champs vides : messages de formulaire
+OK  1280 REC-01  Alex arrive dans son espace, sans lien d’administration
+OK  1280 REC-05  rechargement : toujours connecté ; /api/session 200 sans jeton — HTTP 200
+OK  1280 REC-10  métriques 5 et 4 jours, états vides explicites, aucun classement
+OK  1280 REC-06  Matin initial, « Préférences enregistrées », Soir conservé — avant Matin=true, après Soir=true
+OK  1280 REC-S7  thème YOGA → 400 — HTTP 400
+OK  1280 REC-S8  cible 0, -5, vide : message près du champ — true,true,true
+OK  1280 REC-07  créé, 10 / 30, suspendu et conservé au rechargement, ordre de la liste — positions 156,300,441,620
+OK  1280 REC-S8  progression -3 refusée ; goal-009 sans action — actions sur goal-009 : 0
+OK  1280 REC-S6  goal-003 : lecture et modification refusées (403/404) — PATCH 404, GET 404
+OK  1280 REC-08  6 défis listés
+OK  1280 REC-08  chl-005 rejoint ; second envoi 409 ; une seule participation active — HTTP 409, actives 1
+OK  1280 REC-09  chl-004 consultable, sans bouton, inscription refusée — HTTP 409
+OK  1280 REC-S4  chl-003 : « inscriptions ouvriront », refus 409 — HTTP 409
+OK  1280 REC-S3  chl-001 : seule « Quitter » proposée, doublon refusé 409 — HTTP 409
+OK  1280 REC-S5  chl-002 : rejoint puis quitté
+OK  1280 REC-12  /admin 403 sans contenu admin ; API 403 (Alex), 401 (sans session) — écran 403, API 403/401
+OK  1280 REC-S10 retour à la connexion avec « Session expirée », sans trace technique
+OK  1280 REC-11  Léa : « Bonjour Léa. » puis « Ouvrir l’administration web » vers /admin — https://mspr-ten.vercel.app/admin
+OK  1280 REC-11  Administration PULSE, Léa Bernard, 6 défis, « Consulter » sur CLOSED, aucune donnée personnelle — 6 lignes
+OK  1280 REC-S9  titre vide, cible 0, fin avant début refusés champ par champ ; chl-004 non modifiable — 6 champs en erreur, défis 6→6
+OK  1280 REC-13  chl-006 modifié ; « Marche du midi » créé, présent après rechargement — Marche du midi ACTIVITE OPEN 01/12 → 07/12 Modifier Marche du midi
+OK  1280 REC-13  Alex voit « Marche du midi » ouvert et le rejoint
+OK  1280 BASE    base remise dans son état d’avant la passe — tables identiques à la photo
+OK  375  REC-02  adresse connue / inconnue : même message, pas de session — Connexion impossible Adresse e-mail ou mot de passe incorrect. Vérifiez votre saisie et ré
+OK  375  REC-03  Thomas : message « désactivé » ; mauvais mot de passe → message du 401 — Compte désactivé Ce compte n’est plus autorisé à se connecte
+OK  375  REC-S1  champs vides : messages de formulaire
+OK  375  REC-01  Alex arrive dans son espace, sans lien d’administration
+OK  375  REC-05  rechargement : toujours connecté ; /api/session 200 sans jeton — HTTP 200
+OK  375  REC-10  métriques 5 et 4 jours, états vides explicites, aucun classement
+OK  375  REC-06  Matin initial, « Préférences enregistrées », Soir conservé — avant Matin=true, après Soir=true
+OK  375  REC-S7  thème YOGA → 400 — HTTP 400
+OK  375  REC-S8  cible 0, -5, vide : message près du champ — true,true,true
+OK  375  REC-07  créé, 10 / 30, suspendu et conservé au rechargement, ordre de la liste — positions 103,247,388,567
+OK  375  REC-S8  progression -3 refusée ; goal-009 sans action — actions sur goal-009 : 0
+OK  375  REC-S6  goal-003 : lecture et modification refusées (403/404) — PATCH 404, GET 404
+OK  375  REC-08  6 défis listés
+OK  375  REC-08  chl-005 rejoint ; second envoi 409 ; une seule participation active — HTTP 409, actives 1
+OK  375  REC-09  chl-004 consultable, sans bouton, inscription refusée — HTTP 409
+OK  375  REC-S4  chl-003 : « inscriptions ouvriront », refus 409 — HTTP 409
+OK  375  REC-S3  chl-001 : seule « Quitter » proposée, doublon refusé 409 — HTTP 409
+OK  375  REC-S5  chl-002 : rejoint puis quitté
+OK  375  REC-12  /admin 403 sans contenu admin ; API 403 (Alex), 401 (sans session) — écran 403, API 403/401
+OK  375  REC-S10 retour à la connexion avec « Session expirée », sans trace technique
+OK  375  REC-11  Léa : « Bonjour Léa. » puis « Ouvrir l’administration web » vers /admin — https://mspr-ten.vercel.app/admin
+OK  375  REC-11  Administration PULSE, Léa Bernard, 6 défis, « Consulter » sur CLOSED, aucune donnée personnelle — 6 lignes
+OK  375  REC-S9  titre vide, cible 0, fin avant début refusés champ par champ ; chl-004 non modifiable — 6 champs en erreur, défis 6→6
+OK  375  REC-13  chl-006 modifié ; « Marche du midi » créé, présent après rechargement — Marche du midi ACTIVITE OPEN 01/12 → 07/12 Modifier Marche du midi
+OK  375  REC-13  Alex voit « Marche du midi » ouvert et le rejoint
+OK  375  BASE    base remise dans son état d’avant la passe — tables identiques à la photo
+
+Toutes les vérifications sont conformes.
